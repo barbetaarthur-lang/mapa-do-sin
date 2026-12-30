@@ -1,6 +1,6 @@
 # Mapa do Sistema Interligado Nacional
 
-Mapa interativo do SIN: linhas de transmissão de 230 kV ou mais, usinas acompanhadas pelo ONS, geração e carga diárias de 2026, reservatórios, cascatas hidráulicas, crescimento do sistema ano a ano e grandes blecautes e déficits de energia.
+Mapa interativo do SIN: linhas de transmissão de 230 kV ou mais, usinas acompanhadas pelo ONS, geração e carga diárias dos últimos 12 meses, reservatórios, cascatas hidráulicas, crescimento do sistema ano a ano e grandes blecautes e déficits de energia.
 
 Página estática, sem dependências externas. Para rodar no computador:
 
@@ -15,6 +15,19 @@ e abra http://localhost:8000.
 - Cadastro de hidrelétricas do NEWAVE (HIDR)
 - Natural Earth: contornos geográficos
 
-Os dados vão até 28/12/2026. Causas e providências dos blecautes vêm de relatórios e reportagens ligados em cada evento. Os limites de cada conjunto estão descritos dentro do próprio mapa.
+Causas e providências dos blecautes vêm de relatórios e reportagens ligados em cada evento. Os limites de cada conjunto estão descritos dentro do próprio mapa.
+
+## Atualização diária
+
+O arquivo `.github/workflows/atualiza.yml` roda `atualizador/atualiza.py` duas vezes por dia, no horário de Brasília:
+
+- 17h07: nessa hora o ONS acaba de publicar os dados dos reservatórios
+- 19h23: o ONS publica geração, carga e intercâmbio do dia anterior por volta das 19h
+
+O script refaz geração, carga, intercâmbio, curva horária, energia armazenada e níveis dos reservatórios, confere a soma das usinas com o balanço do SIN e só grava se algo mudou. Se o ONS estiver fora do ar ou a conferência falhar, o mapa fica com os dados anteriores. O mapa mostra os últimos 12 meses.
+
+Para rodar fora de hora: aba Actions, "Atualiza os dados do ONS", Run workflow.
+
+Não se atualizam sozinhos: o cadastro de usinas, linhas e subestações, a aba Histórico e a aba Blecautes, que são um retrato de 29/12/2026.
 
 A fonte Archivo é distribuída sob a SIL Open Font License (`archivo-LICENSE.txt`).
