@@ -1,0 +1,43 @@
+Wed Dec 30 01:30:34 UTC 2026
+anos lidos: [2026]
+período 2026-01-01 a 2026-12-28, 362 dias; carga 94869 MW médios; usinas 95108 de 95179 MW
+  usinas do ONS que ainda não estão no mapa: [('MGRIA1', 10)]
+sistema: 171 diferenças, 171 numéricas, 0 acima de 1%
+    sistema.hr.SE[14][12][2] 7 -> 6
+    sistema.hr.SE[19][18][2] 11 -> 10
+    sistema.hr.SE[22][6][2] 3 -> 2
+    sistema.hr.SE[43][18][2] 41 -> 40
+    sistema.hr.S[50][2][3] 1 -> 0
+    sistema.hr.SIN[3][2][1] 12237 -> 12236
+geracao: 725 diferenças, 725 numéricas, 0 acima de 1%
+    geracao[0].d[341] 96 -> 97
+    geracao[0].d[353] 100 -> 99
+    geracao[0].d[360] 32 -> 33
+    geracao[2].d[304] 28 -> 27
+    geracao[2].d[310] 42 -> 41
+    geracao[2].d[316] 52 -> 51
+hidro: 825 diferenças, 813 numéricas, 0 acima de 1%
+    hidro[0].afl[8] 133 -> 132
+    hidro[0].nat[317] 217 -> 216
+    hidro[1].afl[31] 1339 -> 1338
+    hidro[1].afl[146] 771 -> 770
+    hidro[1].vol[54] 66.3 -> 66.2
+    hidro[1].vol[242] 38.3 -> 38.2
+usinas: 258 diferenças, 58 numéricas, 39 acima de 1%
+    usinas[3].mx[0] 36 -> 1
+    usinas[6].mx[0] 53 -> 40
+    usinas[36].mx[0] 245 -> 195
+    usinas[56].mx[0] 342 -> 102
+    usinas[64].mx[0] 176 -> 111
+    usinas[157].mx[0] 272 -> 231
+    usinas[174].mx[0] 123 -> 12
+    usinas[196].mx[0] 347 -> 302
+    usinas[210].mx[0] 82 -> 54
+    usinas[238].mx[0] 104 -> 97
+    usinas[244].mx[0] 358 -> 48
+    usinas[248].mx[0] 193 -> 1
+reservatorios: 0 diferenças, 0 numéricas, 0 acima de 1%
+
+real	0m12.960s
+user	0m6.522s
+sys	0m0.303s
