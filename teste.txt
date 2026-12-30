@@ -1,45 +1,175 @@
-== pastas do ONS
- ../ acesso_consumidor/ acesso_distribuidor/ acesso_gerador/ acesso_provisorio/ bacia_contorno/ balanco_dessem_detalhe/ balanco_dessem_geral/ balanco_energia_subsistema_ho/ capacidade-geracao/ capacidade-transformacao/ carga_energia_di/ carga_energia_me/ carga_programada_tm/ carga_verificada_tm/ cargaglobal_roraima/ classificacao_evt/ cmo_se/ cmo_tm/ cophi/ curva-carga-ho/ cvu_usitermica_se/ dados_gt_novomodelo_ct_pmo_pld/ dados_hidrologicos_di/ dados_hidrologicos_ho/ demanda_maxima_di/ deprec_fluv/ deprec_hidro/ dessem_operacaohidro/ disponibilidade_usina_ho/ ear_bacia_di/ ear_ree_di/ ear_reservatorio_di/ ear_subsistema_di/ ena_bacia_di/ ena_ree_di/ ena_reservatorio_di/ ena_subsistema_di/ energia_vertida_turbinavel_ho/ equipamento_controle_reativo/ fator_capacidade_2_di/ geracao_exportacao_internacional_ho/ geracao_itaipu/ geracao_termica_despacho_2_ho/ geracao_usina_2_ho/ grandezas_fluviometricas_di/ hist_despacho_energia/ importacaoenergia-comercial-2-ho/ ind-disponibilidade-geracao-sin/ ind_confiarb_atls/ ind_confiarb_ccal/ ind_confiarb_ccat/ ind_confiarb_ciper/ ind_confiarb_dreq_freq/ ind_confiarb_energianaosuprida/ ind_confiarb_robustez/ ind_confiarb_severidade/ ind_disponibilidade_fgeracao_uge_an/ ind_disponibilidade_fgeracao_uge_me/ ind_disponibilidade_ft_conversor_me/ ind_disponibilidade_ft_reativo_me/ ind_disponibilidade_ft_trlt_me/ ind_providencia_ecpa_pcpa/ ind_qualid_dfd_evento/ ind_qualid_dfd_meano/ ind_qualid_dfp_regime/ intercambio_internacional_ho/ intercambio_modalidade_ho/ intercambio_nacional_ho/ interrupcao_carga/ liberacao_oper_uge/ linha_transmissao/ modalidade_usina/ newave_matriz_pmo/ newave_previsao_unsi_pmo/ newave_resultados_pmo/ oferta_respostademanda/ ofertapreco-importacao-se/ pequenoreforcotr/ precipitacao_estacao_di/ previsaocargaglobalpmo/ previsaocargasemanal/ programacao_diaria/ programacao_fluxo_controlado/ programacao_x_previsao/ res_cotaareavolume/ res_volumeespera/ reservatorio/ restricao_coff_eolica_detail_tm/ restricao_coff_eolica_intrasemihora/ restricao_coff_eolica_tm/ restricao_coff_fotovoltaica_detail_tm/ restricao_coff_fotovoltaica_intrasemihora/ restricao_coff_fotovoltaica_tm/ subestacao/ taxa_teif_teip/ taxa_teif_teip_oper/ taxa_teif_teip_parametro/ uge_opera_csi/ usi_servicoancilar_sandbox/ usina_conjunto/ usina_pqu/ 
-== cmo
-2026-01-31T22:01:11.000Z 9651 dataset/cmo_se/CMO_SEMANAL_2025.csv
-2026-12-29T22:01:06.000Z 9841 dataset/cmo_se/CMO_SEMANAL_2026.csv
-2026-01-31T22:01:32.000Z 2483299 dataset/cmo_tm/CMO_SEMIHORARIO_2025.csv
-2026-12-29T22:01:13.000Z 2450204 dataset/cmo_tm/CMO_SEMIHORARIO_2026.csv
-== cmo_tm/CMO_SEMIHORARIO_2026.csv
-200
-id_subsistema;nom_subsistema;din_instante;val_cmo
-NE;NORDESTE;2026-01-01 00:00:00;170.16
-N;NORTE;2026-01-01 00:00:00;176.03
-N;NORTE;2026-12-30 23:30:00;89.46
-SE;SUDESTE;2026-12-30 23:30:00;0.19
-S;SUL;2026-12-30 23:30:00;0.18
-== cmo_se/CMO_SEMANAL_2026.csv
-200
-id_subsistema;nom_subsistema;din_instante;val_cmomediasemanal;val_cmoleve;val_cmomedia;val_cmopesada
-N;NORTE;2026-01-02;289.25;289.25;289.25;289.25
-NE;NORDESTE;2026-01-02;163.88;162.82;164.14;166.44
-NE;NORDESTE;2026-12-25;0.00;0.00;0.00;0.00
-S;SUL;2026-12-25;0.00;0.00;0.00;0.00
+== newave_resultados_pmo
+55 arquivos
+2026-12-09T20:37 52295744 dataset/newave_resultados_pmo/NEWAVE_RESULTADOS_MEDIA_PMO_2026_08.csv
+2026-12-09T20:39 51312960 dataset/newave_resultados_pmo/NEWAVE_RESULTADOS_MEDIA_PMO_2026_09.csv
+2026-12-09T20:40 50340654 dataset/newave_resultados_pmo/NEWAVE_RESULTADOS_MEDIA_PMO_2026_10.csv
+2026-12-11T15:11 238037 dataset/newave_resultados_pmo/DicionarioDados_NEWAVE_ResultadosPMO.pdf
+2026-12-11T15:11 1486 dataset/newave_resultados_pmo/DicionarioDados_NEWAVE_ResultadosPMO.json
+2026-12-29T22:06 48505737 dataset/newave_resultados_pmo/NEWAVE_RESULTADOS_MEDIA_PMO_2026_12.csv
+2026-12-29T22:08 49345606 dataset/newave_resultados_pmo/NEWAVE_RESULTADOS_MEDIA_PMO_2026_11.csv
+cod_pmo;dat_inicio;nom_cenario;tip_agregacao;cod_elemento;nom_elemento;cod_variavel;nom_variavel;nom_patamar;val_variavel
+2026-11;2026-11-01;mean;REE;1;SUDESTE;EARMF;Energia Armazenada Absoluta Final [MWmes];0_Média;23852.899
+2026-11;2026-12-01;mean;REE;1;SUDESTE;EARMF;Energia Armazenada Absoluta Final [MWmes];0_Média;25988.5625
+2026-11;2027-01-01;mean;REE;1;SUDESTE;EARMF;Energia Armazenada Absoluta Final [MWmes];0_Média;29460.227
+...
+2026-11;2030-11-01;mean;UTE;98;PERNAMBU_III;GTER;Geração Térmica [MWmes];3_Leve;0.0
+2026-11;2030-12-01;mean;UTE;98;PERNAMBU_III;GTER;Geração Térmica [MWmes];3_Leve;0.0
+== newave_matriz_pmo
+42 arquivos
+2026-12-09T20:24 799445 dataset/newave_matriz_pmo/NEWAVE_MATRIZ_PMO_2026_07.csv
+2026-12-09T20:24 795926 dataset/newave_matriz_pmo/NEWAVE_MATRIZ_PMO_2026_08.csv
+2026-12-09T20:24 780560 dataset/newave_matriz_pmo/NEWAVE_MATRIZ_PMO_2026_09.csv
+2026-12-09T20:24 776334 dataset/newave_matriz_pmo/NEWAVE_MATRIZ_PMO_2026_10.csv
+2026-12-10T19:10 204435 dataset/newave_matriz_pmo/DicionarioDados_NEWAVE_MatrizPMO.pdf
+2026-12-29T22:06 773628 dataset/newave_matriz_pmo/NEWAVE_MATRIZ_PMO_2026_12.csv
+2026-12-29T22:06 775368 dataset/newave_matriz_pmo/NEWAVE_MATRIZ_PMO_2026_11.csv
+cod_pmo;sgl_subsistema;nom_usina;cod_unidadegeradora;val_potenciamw;dat_cronograma;nom_combustivel;tip_usina;cod_ceg;sgl_uf;tip_simulacao
+2026-11;N;Delta 3 Viii;1;27.6;2026-10-31;Eólica;EOL;EOL.CV.MA.033686-6.01;MA;Não Simuladas
+2026-11;N;Delta 5 I I5;1;27.0;2026-10-31;Eólica;EOL;EOL.CV.MA.037976-0.01;MA;Não Simuladas
+2026-11;N;Delta 5 Ii;1;27.0;2026-10-31;Eólica;EOL;EOL.CV.MA.037972-7.01;MA;Não Simuladas
+...
+2026-11;SE/CO;ANGRA 1;1;640.0;2026-10-31;Nuclear;UTN;UTN.UR.RJ.000100-7.01;RJ;Simuladas
+2026-11;SE/CO;ANGRA 2;1;1350.0;2026-10-31;Nuclear;UTN;UTN.UR.RJ.000101-5.01;RJ;Simuladas
+== newave_previsao_unsi_pmo
+42 arquivos
+2026-12-09T20:36 54213198 dataset/newave_previsao_unsi_pmo/NEWAVE_PREVISAO_UNSI_PMO_2026_07.csv
+2026-12-09T20:37 53264591 dataset/newave_previsao_unsi_pmo/NEWAVE_PREVISAO_UNSI_PMO_2026_08.csv
+2026-12-09T20:40 52660700 dataset/newave_previsao_unsi_pmo/NEWAVE_PREVISAO_UNSI_PMO_2026_09.csv
+2026-12-09T20:41 51773147 dataset/newave_previsao_unsi_pmo/NEWAVE_PREVISAO_UNSI_PMO_2026_10.csv
+2026-12-10T19:10 203063 dataset/newave_previsao_unsi_pmo/DicionarioDados_NEWAVE_PrevisaoUNSIPMO.pdf
+2026-12-29T22:06 50121990 dataset/newave_previsao_unsi_pmo/NEWAVE_PREVISAO_UNSI_PMO_2026_12.csv
+2026-12-29T22:08 51035404 dataset/newave_previsao_unsi_pmo/NEWAVE_PREVISAO_UNSI_PMO_2026_11.csv
+cod_pmo;tip_fonte;sgl_subsistema;nom_usina;cod_ceg;sgl_uf;nom_patamar;dat_referencia;val_geracaomwmed
+2026-11;EOL;N;DELTA 3 VIII;EOL.CV.MA.033686-6.01;MA;0_Medio;2026-11-01;
+2026-11;EOL;N;DELTA 3 VIII;EOL.CV.MA.033686-6.01;MA;0_Medio;2026-12-01;16.27636511
+2026-11;EOL;N;DELTA 3 VIII;EOL.CV.MA.033686-6.01;MA;0_Medio;2027-01-01;9.97615555
+...
+2026-11;UFV MMGD;SE/CO;MMGD - SP - UFV;MMGD.UFV.SP.999998-D.VV;SP;0_Medio;2030-11-01;1744.69
+2026-11;UFV MMGD;SE/CO;MMGD - SP - UFV;MMGD.UFV.SP.999998-D.VV;SP;0_Medio;2030-12-01;1822.66
+== dessem_operacaohidro
+3 arquivos
+2026-08-25T14:56 1316 dataset/dessem_operacaohidro/DicionarioDados_Dessem_OperacaoHidraulica.json
+2026-08-25T15:09 293102 dataset/dessem_operacaohidro/DicionarioDados_Dessem_OperacaoHidraulica.pdf
+== balanco_dessem_geral
+1000 arquivos
+2026-04-15T17:44 11381 dataset/balanco_dessem_geral/BALANCO_DESSEM_GERAL_2026_04_16.csv
+2026-04-16T17:21 11377 dataset/balanco_dessem_geral/BALANCO_DESSEM_GERAL_2026_04_17.csv
+2026-04-17T19:07 11369 dataset/balanco_dessem_geral/BALANCO_DESSEM_GERAL_2026_04_18.csv
+2026-04-18T17:43 11345 dataset/balanco_dessem_geral/BALANCO_DESSEM_GERAL_2026_04_19.csv
+2026-04-19T19:33 11363 dataset/balanco_dessem_geral/BALANCO_DESSEM_GERAL_2026_04_20.csv
+2026-04-20T17:05 11364 dataset/balanco_dessem_geral/BALANCO_DESSEM_GERAL_2026_04_21.csv
+2026-08-18T18:42 11409 dataset/balanco_dessem_geral/BALANCO_DESSEM_GERAL_2026_03_14.csv
+din_programacaodia;num_patamar;cod_subsistema;val_demanda;val_geracao_renovavel;val_geracao_hidraulica;val_geracao_termica;val_cons_elevatoria
+2026-03-14;1;N;8808.780;259.000;17286.170;3108.500;0.00
+2026-03-14;1;NE;14984.580;5853.000;5344.520;190.400;0.00
+2026-03-14;1;S;14618.660;1154.000;2305.350;1106.600;0.00
+...
+2026-03-14;48;S;13544.690;1063.000;2010.600;1063.000;0.00
+2026-03-14;48;SE;44350.650;3764.000;37522.930;6894.300;115.60
+== balanco_dessem_detalhe
+1000 arquivos
+2026-04-15T17:45 17175 dataset/balanco_dessem_detalhe/BALANCO_DESSEM_DETALHE_2026_04_16.csv
+2026-04-16T17:22 17167 dataset/balanco_dessem_detalhe/BALANCO_DESSEM_DETALHE_2026_04_17.csv
+2026-04-17T19:07 17120 dataset/balanco_dessem_detalhe/BALANCO_DESSEM_DETALHE_2026_04_18.csv
+2026-04-18T17:43 17096 dataset/balanco_dessem_detalhe/BALANCO_DESSEM_DETALHE_2026_04_19.csv
+2026-04-19T19:34 17108 dataset/balanco_dessem_detalhe/BALANCO_DESSEM_DETALHE_2026_04_20.csv
+2026-04-20T17:04 17122 dataset/balanco_dessem_detalhe/BALANCO_DESSEM_DETALHE_2026_04_21.csv
+2026-08-18T18:45 17160 dataset/balanco_dessem_detalhe/BALANCO_DESSEM_DETALHE_2026_03_14.csv
+din_programacaodia;num_patamar;cod_subsistema;val_demanda;val_ger_hidraulica;val_ger_pch;val_ger_termica;val_ger_pct;val_ger_eolica;val_ger_fotovoltaica;val_ger_mmgd;val_cons_elevatoria
+2026-03-14;1;N;8808.780;17286.170;67.000;3108.500;106.000;86.000;0.000;0.000;0.000
+2026-03-14;1;NE;14984.580;5344.520;110.000;190.400;415.000;5299.000;0.000;0.000;0.000
+2026-03-14;1;S;14618.660;2305.350;715.000;1106.600;57.000;382.000;0.000;0.000;0.000
+...
+2026-03-14;48;S;13544.690;2010.600;715.000;1063.000;66.000;282.000;0.000;0.000;0.000
+2026-03-14;48;SE;44350.650;37522.930;2785.000;6894.300;961.000;18.000;0.000;0.000;115.600
+== previsaocargasemanal
+6 arquivos
+2026-12-28T15:05 184032 dataset/previsaocargasemanal/DicionarioDados_PrevisaoCarga_Semanal.pdf
+2026-12-28T15:05 3446 dataset/previsaocargasemanal/DicionarioDados_PrevisaoCarga_Semanal.json
+2026-12-29T22:05 98098 dataset/previsaocargasemanal/PREVISAOCARGASEMANAL.csv
+ano_referencia;mes_referencia;cod_sissubsistema;num_semana1;num_semana2;num_semana3;num_semana4;num_semana5;num_semana6;nom_estudo;val_pmo;val_pmorevisado;val_desviopmo;val_desviosemanal1;val_desviosemanal2;val_desviosemanal3;val_desviosemanal4;val_desviosemanal5;val_desviosemanal6
+2024;Dezembro;N;8289.71428571429;8198.0;8150.0;8023.0;8077.0;0.0;REV1;8143.0;8149.78341013825;0.0008330357531929344;0.0044485987779341;0.0;0.0;0.0;0.0;0.0
+2024;Dezembro;N;8253.0;8198.0;8150.0;8023.0;8077.0;0.0;REV0;8143.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0
+2024;Dezembro;N;8240.380574107143;7897.585255059524;7908.272940178571;7811.0;7803.0;0.0;REV3;8143.0;7934.590026171275;-0.025593758298996;-0.0015290713550051;-0.0366448822811023;0.0024430143463773;0.0;0.0;0.0
+...
+2026;Setembro;SIN;85733.29617113096;81191.9734547619;81931.82514285715;86995.77506005223;87012.13667885118;0.0;REV3;85117.66261;84285.25279629932;-0.0097795191758811;0.0028177879306787;-0.0188357372828419;0.0064332293804432;-0.0071801079951416;-0.0018311806937157;0.0
+2026;Setembro;SIN;85733.29617113096;81191.9734547619;81931.82514285715;86995.77506005223;87012.13667885118;0.0;REV2;85117.66261;84294.36278941594;-0.0096724909418193;0.0263527291472844;-0.0204332451878545;-0.0472046476624629;0.0028793841796996;0.0015209102077713;0.0
+== previsaocargaglobalpmo
+6 arquivos
+2026-12-28T19:45 169253 dataset/previsaocargaglobalpmo/DicionarioDados_PrevisaoCargaGlobalPMO.pdf
+2026-12-28T19:45 1274 dataset/previsaocargaglobalpmo/DicionarioDados_PrevisaoCargaGlobalPMO.json
+2026-12-29T22:05 15996 dataset/previsaocargaglobalpmo/PREVISAOCARGAGLOBALPMO.csv
+ano_referencia;mes_referencia;cod_sissubsistema;val_verificado;val_previsto;val_taxacgverificada;val_taxacgajustada
+2024;ABR;N;7463.46866748892;;5.768099632607937;4.648099632607937
+2024;ABR;NE;13192.564711444456;;8.307456665064784;6.427456665064782
+2024;ABR;S;13921.660114199896;;10.738237023901554;7.228237023901553
+...
+2027;SET;SECO;;49400.059989396526;;
+2027;SET;SIN;;89075.35657317942;;
+== programacao_diaria
+1000 arquivos
+2025-08-24T22:36 33673127 dataset/programacao_diaria/PROGRAMACAO_DIARIA_2025_08_25.csv
+2025-08-25T22:04 33644050 dataset/programacao_diaria/PROGRAMACAO_DIARIA_2025_08_26.csv
+2025-08-26T23:58 33696076 dataset/programacao_diaria/PROGRAMACAO_DIARIA_2025_08_27.csv
+2025-08-27T23:06 33680755 dataset/programacao_diaria/PROGRAMACAO_DIARIA_2025_08_28.csv
+2025-08-28T23:48 33672872 dataset/programacao_diaria/PROGRAMACAO_DIARIA_2025_08_29.csv
+2025-08-30T00:04 33681859 dataset/programacao_diaria/PROGRAMACAO_DIARIA_2025_08_30.csv
+2025-10-08T22:34 2817 dataset/programacao_diaria/DicionarioDados_Valores_Programacao_Diaria.json
+din_programacaodia;num_patamar;cod_exibicaousina;nom_usina;tip_geracao;nom_modalidadeoperacao;id_subsistema;nom_subsistema;id_estado;nom_estado;val_geracaoprogramada;val_disponibilidade;val_ordemmerito;val_inflexibilidade;val_uc;val_razaoeletrica;val_geracaoenergetica;val_gesubgsub;val_exportacao;val_reposicaoexportacao;val_faltacombustivel
+2025-08-30;1;CEUCZ;EOL ICARAIZINHO;EÓLICA;TIPO I;NE;SUBSISTEMA NORDESTE                                         ;CE;CEARA                         ;43.00;0.00;;;;;;;;;
+2025-08-30;2;CEUCZ;EOL ICARAIZINHO;EÓLICA;TIPO I;NE;SUBSISTEMA NORDESTE                                         ;CE;CEARA                         ;42.00;0.00;;;;;;;;;
+2025-08-30;3;CEUCZ;EOL ICARAIZINHO;EÓLICA;TIPO I;NE;SUBSISTEMA NORDESTE                                         ;CE;CEARA                         ;40.00;0.00;;;;;;;;;
+...
+2025-08-30;47;UYBRRSCTA--TGE-9;CI MELO-TGE-9;TÉRMICA;;S ;SUBSISTEMA SUL                                              ;UY;DADOS REF. URUGUAI            ;0.00;0.00;0.00;0.00;0.00;0.00;0.00;0.00;0.00;0.00;0.00
+2025-08-30;48;UYBRRSCTA--TGE-9;CI MELO-TGE-9;TÉRMICA;;S ;SUBSISTEMA SUL                                              ;UY;DADOS REF. URUGUAI            ;0.00;0.00;0.00;0.00;0.00;0.00;0.00;0.00;0.00;0.00;0.00
+== cvu_usitermica_se
+69 arquivos
+2025-10-09T18:55 513894 dataset/cvu_usitermica_se/CVU_USINA_TERMICA_2022.csv
+2025-10-09T18:55 490086 dataset/cvu_usitermica_se/CVU_USINA_TERMICA_2023.csv
+2025-10-09T18:56 456603 dataset/cvu_usitermica_se/CVU_USINA_TERMICA_2024.csv
+2025-10-09T19:27 191480 dataset/cvu_usitermica_se/CVU_USINA_TERMICA_2006.csv
+2025-10-09T19:28 209069 dataset/cvu_usitermica_se/CVU_USINA_TERMICA_2007.csv
+2026-12-11T15:04 473448 dataset/cvu_usitermica_se/CVU_USINA_TERMICA_2025.csv
+2026-12-29T22:01 491278 dataset/cvu_usitermica_se/CVU_USINA_TERMICA_2026.csv
+dat_iniciosemana;dat_fimsemana;ano_referencia;mes_referencia;num_revisao;nom_semanaoperativa;cod_usinaplanejamento;id_subsistema;nom_subsistema;nom_usina;val_cvu
+2025-12-27;2026-01-02;2026;1;0;PMO Janeiro 2026;240;N;Norte;BARCARENA;0.0
+2025-12-27;2026-01-02;2026;1;0;PMO Janeiro 2026;212;N;Norte;MARANHAO3;116.1
+2025-12-27;2026-01-02;2026;1;0;PMO Janeiro 2026;140;N;Norte;UTE MAUA 3;140.29
+...
+2026-12-19;2026-12-25;2026;12;3;PMO Dezembro 2026 - Revisão 3;250;SE;Sudeste/Centro-Oeste;PORSUD II;3205.19
+2026-12-19;2026-12-25;2026;12;3;PMO Dezembro 2026 - Revisão 3;108;SE;Sudeste/Centro-Oeste;XAVANTES;3394.4
+== dados_gt_novomodelo_ct_pmo_pld
+3 arquivos
+== CMO
+SE;SUDESTE;2026-09-25;97.89;89.23;101.86;108.66
+SE;SUDESTE;2026-10-02;42.43;38.72;44.44;46.32
+SE;SUDESTE;2026-10-09;24.92;23.52;25.41;27.02
+SE;SUDESTE;2026-10-16;25.20;22.55;27.01;29.04
+SE;SUDESTE;2026-10-23;15.09;14.34;15.43;16.02
+SE;SUDESTE;2026-10-30;13.95;13.21;14.20;15.05
+SE;SUDESTE;2026-11-06;24.90;17.06;30.55;33.18
+SE;SUDESTE;2026-11-13;22.23;20.94;22.72;23.78
+SE;SUDESTE;2026-11-20;11.64;11.26;11.80;12.38
+SE;SUDESTE;2026-11-27;9.20;8.75;9.37;9.76
+SE;SUDESTE;2026-12-04;8.48;5.45;9.25;13.05
+SE;SUDESTE;2026-12-11;3.37;0.61;4.63;6.15
+SE;SUDESTE;2026-12-18;2.70;0.15;4.22;4.39
 SE;SUDESTE;2026-12-25;0.00;0.00;0.00;0.00
-== CCEE
-403 1075
-<meta charset="UTF-8"><title>Acesso bloqueado</title><link rel=icon href=data:,>
-<style>body{font:13px Arial;color:#555;max-width:580px;margin:12px auto;padding:10px}b{color:#0d0a6e}i{color:#888;font-style:normal}h1{font-size:24px;color:#0d0a6e;margin:0}h3{font-size:13px;color:#c0392b;margin:2px 0 12px}</style>
-<h1>CCEE</h1><h3>● acesso bloqueado · <i>access blocked</i></h3>
-<p>Seu acesso foi bloqueado por não atender às políticas de segurança da CCEE. Solicite ao seu time de Segurança/TI a revisão das chamadas HTTPS/API e, se necessário, abra um chamado informando o Error Code e o IP abaixo.<br>
-<i>Access was blocked for not meeting CCEE security policies. Ask your Security/IT team to review HTTPS/API requests and, if needed, open a ticket with the Error Code and IP below.</i></p>
-<p><b>Error code:</b> 0.50ed2c17.1798595605.8d523a8<br>
-<b>Date/time:</b> <span id=d></span><br>
-<b>IP:</b> 172.203.198.161</p>
-<p>0800 591 4185 · atendimento@ccee.org.br</p>
-<script>d.textContent=new Date().toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo'})</script>
--- pld_horario
-erro Expecting value: line 1 column 1 (char 0)
--- pld_media_mensal
-erro Expecting value: line 1 column 1 (char 0)
--- pld_media_diaria
-erro Expecting value: line 1 column 1 (char 0)
--- pld_media_semanal
-erro Expecting value: line 1 column 1 (char 0)
--- pld_horario_submercado
-erro Expecting value: line 1 column 1 (char 0)
+2026-12-25 {'SE': (5.0, 18.69, 48), 'S': (5.0, 18.68, 48), 'NE': (5.0, 18.68, 48), 'N': (20.7, 66.74, 48)}
+2026-12-26 {'SE': (0.0, 0.19, 48), 'S': (0.0, 0.18, 48), 'NE': (0.0, 0.19, 48), 'N': (28.1, 85.7, 48)}
+2026-12-27 {'SE': (0.0, 0.12, 48), 'S': (0.0, 0.11, 48), 'NE': (0.0, 0.12, 48), 'N': (24.3, 85.63, 48)}
+2026-12-28 {'SE': (0.1, 0.27, 48), 'S': (0.1, 0.26, 48), 'NE': (0.1, 0.26, 48), 'N': (30.6, 88.85, 48)}
+2026-12-29 {'SE': (10.1, 127.21, 48), 'S': (6.2, 53.47, 48), 'NE': (5.2, 26.05, 48), 'N': (38.0, 102.51, 48)}
+2026-12-30 {'SE': (0.4, 1.92, 48), 'S': (0.4, 1.91, 48), 'NE': (0.4, 1.92, 48), 'N': (39.3, 90.58, 48)}
+2026-01 {'SE': (237.9, 1137.2, 1440), 'S': (246.7, 1103.2, 1440), 'NE': (215.6, 404.2, 1440), 'N': (226.7, 400.8, 1440)}
+2026-02 {'SE': (336.2, 4870.9, 1344), 'S': (358.6, 4870.9, 1344), 'NE': (333.1, 4870.9, 1344), 'N': (333.5, 4870.9, 1344)}
+2026-03 {'SE': (308.9, 1366.7, 1488), 'S': (466.9, 1366.7, 1488), 'NE': (243.0, 1366.7, 1488), 'N': (234.6, 1366.7, 1488)}
+2026-04 {'SE': (247.7, 1121.9, 1440), 'S': (308.8, 1121.9, 1440), 'NE': (174.5, 1121.9, 1440), 'N': (169.4, 1121.9, 1440)}
+2026-05 {'SE': (170.5, 365.3, 1440), 'S': (202.2, 365.2, 1440), 'NE': (123.7, 347.5, 1440), 'N': (132.2, 350.0, 1440)}
+2026-06 {'SE': (181.0, 281.9, 1440), 'S': (189.3, 281.9, 1440), 'NE': (169.2, 281.9, 1440), 'N': (179.7, 300.7, 1440)}
+2026-07 {'SE': (111.5, 565.4, 1488), 'S': (103.5, 565.4, 1488), 'NE': (108.6, 565.4, 1488), 'N': (118.2, 565.4, 1488)}
+2026-08 {'SE': (129.1, 7848.9, 1440), 'S': (127.2, 7854.6, 1440), 'NE': (118.1, 6072.5, 1440), 'N': (151.5, 7116.5, 1440)}
+2026-09 {'SE': (87.9, 2902.0, 1392), 'S': (83.1, 2902.0, 1392), 'NE': (79.9, 2902.0, 1392), 'N': (105.7, 2902.0, 1392)}
+2026-10 {'SE': (39.5, 1753.5, 1488), 'S': (37.8, 1753.5, 1488), 'NE': (40.0, 1753.5, 1488), 'N': (74.7, 1753.5, 1488)}
+2026-11 {'SE': (61.9, 2352.7, 1440), 'S': (44.1, 2352.7, 1440), 'NE': (47.2, 2352.7, 1440), 'N': (90.6, 2970.4, 1440)}
+2026-12 {'SE': (32.1, 1515.5, 1392), 'S': (31.8, 1515.6, 1392), 'NE': (31.7, 1515.6, 1392), 'N': (62.0, 1515.6, 1392)}
