@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Mapa do Sistema Interligado Nacional</title>
+<meta name="description" content="Mapa interativo do Sistema Interligado Nacional: linhas, usinas, geração e carga, reservatórios, cascatas, histórico e grandes blecautes.">
+<meta property="og:title" content="Mapa do Sistema Interligado Nacional">
+<meta property="og:description" content="Mapa interativo do Sistema Interligado Nacional: linhas, usinas, geração e carga, reservatórios, cascatas, histórico e grandes blecautes.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%230f5468%22/%3E%3Cpath d=%22M18 4 8 18h7l-2 10 11-15h-7z%22 fill=%22%23ffd23f%22/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>@font-face{font-family:Archivo;font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(archivo.woff2) format('woff2')}</style>
+<style>
+/* Cor: placa de alta tensão. Mar petróleo, terra branca, amarelo só para o que está ativo ou selecionado. */
+:root{color-scheme:light dark;
+--sea:light-dark(#0f5468,#071f28);--nb:light-dark(#1a667b,#0c2e3a);--land:light-dark(#ffffff,#131c20);--st:light-dark(#d3dbd9,#2d3b41);
+--riv:light-dark(#9ccbe0,#28566b);--water:light-dark(#1f78b4,#4aa3dc);--pan:light-dark(#ffffff,#0e1619);--ink:light-dark(#10262d,#eaf1f2);--mut:light-dark(#52656b,#9db0b5);
+--line:light-dark(#dfe6e5,#25333a);--soft:light-dark(#f1f5f4,#17232a);--hi:#ffd23f;--hiink:#10262d;--on:#ffffff;
+--h:light-dark(#2a78d6,#52a2f4);--e:light-dark(#1baf7a,#10a078);--s:light-dark(#eda100,#cf9016);--t:light-dark(#e34948,#e2555a);--n:light-dark(#4a3aa7,#7458e4);
+--k230:light-dark(#7d9691,#6d827e);--k345:light-dark(#e39a00,#d28e05);--k440:light-dark(#1baf7a,#00a888);--k500:light-dark(#e34948,#eb6263);--k765:light-dark(#4a3aa7,#9887ef);--kcc:light-dark(#10262d,#ffffff);
+--load:light-dark(#8a5fa8,#9b74bd)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}[hidden]{display:none!important}
+body{margin:0;background:var(--sea);color:var(--ink);font:400 15px/1.45 Archivo,"Helvetica Neue",Arial,sans-serif;overflow:hidden}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+h1,h2,h3{margin:0;line-height:1.1;font-stretch:88%;font-weight:750}
+.num{font-variant-numeric:tabular-nums}
+.app{display:grid;height:100dvh;grid-template:auto minmax(0,1fr)/minmax(0,1fr) 392px;grid-template-areas:"top top" "map pan"}
+.app.cas{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head><body><div class="app" id="app">
+
+<style>
+header{grid-area:top;background:var(--sea);color:var(--on);display:flex;align-items:center;gap:10px 16px;padding:10px 18px;flex-wrap:wrap}
+header h1{font-size:22px;font-stretch:80%;font-weight:800;white-space:nowrap}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav button{flex:none;border:0;background:transparent;color:var(--on);padding:10px 12px;border-radius:6px;white-space:nowrap;font-weight:600;min-height:44px}
+nav button:hover{background:rgb(255 255 255/.12)}nav button[aria-current=true]{background:var(--hi);color:var(--hiink)}
+.busca{position:relative;margin-left:auto;flex:0 1 270px}
+.busca input{width:100%;height:44px;border:0;border-radius:6px;padding:0 14px;font-size:16px;background:rgb(255 255 255/.14);color:var(--on)}
+.busca input::placeholder{color:rgb(255 255 255/.8)}
+#res{position:absolute;z-index:30;inset:48px 0 auto 0;margin:0;padding:4px;list-style:none;background:var(--pan);color:var(--ink);border-radius:8px;box-shadow:0 10px 30px rgb(0 0 0/.35);max-height:360px;overflow:auto}
+#res button{display:block;width:100%;text-align:left;border:0;background:none;padding:9px 10px;border-radius:5px}#res button:hover,#res button:focus{background:var(--soft)}#res small{display:block;color:var(--mut);font-size:13px}
+</style>
+<header>
+<h1>Mapa do SIN</h1>
+<nav aria-label="Visões do mapa"><button data-v="rede">Rede e usinas</button><button data-v="geracao">Geração e carga</button><button data-v="reservatorios">Reservatórios</button><button data-v="cascatas">Cascatas</button><button data-v="historico">Histórico</button><button data-v="blecautes">Blecautes e déficits</button></nav>
+<div class="busca"><input id="q" type="search" placeholder="Buscar linha ou usina" aria-label="Buscar linha, usina, reservatório ou subestação" autocomplete="off"><ul id="res" hidden></ul></div>
+</header>
+
+<style>
+.map{grid-area:map;position:relative;overflow:hidden;background:var(--sea);touch-action:none;display:grid;grid-template-rows:minmax(0,1fr) auto}
+.stage{position:relative;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#load{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:var(--on);font-size:18px;gap:10px}
+#load i{display:block;height:4px;width:240px;background:rgb(255 255 255/.25);border-radius:2px;overflow:hidden}#load i b{display:block;height:100%;width:0;background:var(--hi)}
+.leg{position:absolute;left:14px;bottom:14px;z-index:5;background:var(--pan);border-radius:8px;padding:10px 12px;max-width:min(270px,70%);box-shadow:0 4px 16px rgb(0 0 0/.25);font-size:14px;max-height:calc(100% - 28px);overflow:auto}
+.leg h3{font-size:14px;margin:0 0 4px}.leg h3:not(:first-child){margin-top:10px}
+.leg label{display:grid;grid-template-columns:20px 34px 1fr auto;align-items:center;gap:6px;padding:3px 0;cursor:pointer}
+.leg label span:last-child{color:var(--mut)}.leg input{margin:0;width:16px;height:16px;accent-color:var(--h)}
+.leg p{margin:6px 0 0;color:var(--mut);font-size:13px;line-height:1.35}
+.leg summary{cursor:pointer;font-weight:700;list-style-position:inside}
+.zoom{position:absolute;right:14px;top:14px;z-index:5;display:grid;gap:6px}
+.zoom button{width:44px;height:44px;border:0;border-radius:8px;background:var(--pan);color:var(--ink);font-size:22px;line-height:1;outline:1px solid var(--line);outline-offset:-1px;box-shadow:0 2px 8px rgb(0 0 0/.25)}
+#tip{position:absolute;z-index:20;width:330px;max-width:calc(100% - 20px);background:var(--pan);color:var(--ink);border-radius:10px;padding:12px 14px;box-shadow:0 10px 34px rgb(0 0 0/.38);pointer-events:none;font-size:14px}
+#tip h3{font-size:18px}#tip .sub{color:var(--mut);margin:2px 0 8px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:0}.kv dt{color:var(--mut)}.kv dd{margin:0;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+#tip .cur{margin:10px 0 0;padding:8px 10px;background:var(--hi);color:var(--hiink);border-radius:6px;line-height:1.35}
+#tip .dica{margin:8px 0 0;color:var(--mut);font-size:13px}
+.sw{display:inline-block;width:34px;height:14px}
+</style>
+<section class="map" aria-label="Mapa"><div class="stage" id="stage">
+<canvas id="c0" role="img" aria-label="Mapa do Brasil com linhas de transmissão, usinas e reservatórios"></canvas><canvas id="c1" aria-hidden="true"></canvas>
+<div id="load"><span>Carregando a rede elétrica do Brasil</span><i><b id="bar"></b></i></div>
+<div class="zoom" hidden><button id="zi" aria-label="Aproximar">+</button><button id="zo" aria-label="Afastar">−</button><button id="zh" aria-label="Ver o Brasil inteiro" title="Ver o Brasil inteiro"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 7V2h5M13 2h5v5M18 13v5h-5M7 18H2v-5"/></svg></button></div>
+<div class="leg" id="leg" hidden></div>
+<div id="tip" hidden></div>
+</div>
+<style>
+.tempo{background:var(--pan);padding:8px 16px 10px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center}
+.tempo .cab{grid-column:1/-1;display:flex;gap:6px 18px;flex-wrap:wrap;align-items:baseline;font-size:14px}.tempo .cab b{font-size:18px;font-stretch:88%}
+.tempo .cab span i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+#play{width:44px;height:44px;border-radius:50%;border:0;background:light-dark(#0f5468,#1d5f75);color:#fff;display:grid;place-content:center}
+.trilho{position:relative;height:84px}.trilho svg{position:absolute;inset:0;width:100%;height:100%}
+.trilho input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:ew-resize}
+.trilho input:focus-visible+svg,.trilho:has(input:focus-visible){outline:3px solid var(--hi);outline-offset:2px}
+</style>
+<div class="tempo" id="tempo" hidden><div class="cab" id="tcab"></div><button id="play" aria-label="Reproduzir o ano"></button><div class="trilho"><svg id="tsvg" aria-hidden="true"></svg><input type="range" id="dia" min="0" max="361" step="1" aria-label="Dia de 2026"></div></div>
+</section>
+
+<style>
+aside{grid-area:pan;background:var(--pan);overflow:auto;padding:18px 20px 28px;border-left:1px solid var(--line)}
+aside h2{font-size:27px;text-wrap:balance}aside h3{font-size:17px;margin:22px 0 8px}aside p{margin:8px 0;max-width:68ch}
+.mut{color:var(--mut)}.peq{font-size:13px;color:var(--mut)}
+.volta{border:0;background:none;padding:0 0 10px;color:var(--mut);font-weight:600;min-height:32px}.volta:hover{color:var(--ink)}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:12px 14px;margin:14px 0}
+.kpi div b{display:block;font-size:26px;font-stretch:84%;font-weight:750;line-height:1.05;font-variant-numeric:tabular-nums}.kpi div span{font-size:13px;color:var(--mut)}
+.bar{display:grid;grid-template-columns:118px 1fr auto;gap:8px;align-items:center;padding:4px 0;font-size:14px}.bar i{display:block;height:14px;background:var(--soft);border-radius:0 4px 4px 0}.bar i b{display:block;height:100%;border-radius:0 4px 4px 0;min-width:2px}.bar span:last-child{font-variant-numeric:tabular-nums;font-weight:600;text-align:right}
+.lista{list-style:none;margin:0;padding:0}.lista li{border-top:1px solid var(--line)}.lista button{display:grid;grid-template-columns:1fr auto;gap:0 10px;width:100%;border:0;background:none;text-align:left;padding:9px 0;min-height:44px;align-items:center}.lista button:hover{background:var(--soft)}.lista small{color:var(--mut);font-size:13px;grid-column:1/-1}.lista b{font-weight:600}
+.fatos{list-style:none;margin:0;padding:0;display:grid;gap:8px}.fatos li{background:var(--soft);border-radius:8px;padding:10px 12px}.fatos small{display:block;margin-top:4px;font-size:13px;color:var(--mut)}.fatos a{color:inherit}
+.g{margin:6px 0 4px}.g .ro{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--mut);min-height:20px;font-variant-numeric:tabular-nums}.g .ro b{color:var(--ink);font-weight:600}.g svg{display:block;width:100%;overflow:visible;touch-action:pan-y}
+.g .lg{display:flex;gap:4px 14px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-top:2px}.g .lg .v{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}.g .lg i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}th{font-weight:600;color:var(--mut);text-align:right;padding:4px 6px;font-size:13px}td{text-align:right;padding:6px;border-top:1px solid var(--line)}th:first-child,td:first-child{text-align:left;padding-left:0}
+.seg{display:inline-flex;background:var(--soft);border-radius:8px;padding:3px;gap:2px;flex-wrap:wrap}.seg button{border:0;background:none;padding:8px 12px;border-radius:6px;min-height:38px;font-weight:600;font-size:14px}.seg button[aria-pressed=true]{background:var(--hi);color:var(--hiink)}
+.tag{display:inline-block;padding:2px 8px;border-radius:4px;font-size:13px;font-weight:650;color:#fff}
+.viz{display:flex;flex-wrap:wrap;gap:8px}.viz button{border:1px solid var(--line);background:none;border-radius:6px;padding:8px 12px;text-align:left;min-height:44px}.viz button:hover{background:var(--soft)}
+.dia{overflow:auto;margin:10px -20px 0;padding:0 20px 8px}.dia svg{display:block}.dia text{font-size:13px;fill:var(--ink)}.dia .no{cursor:pointer}.dia .no:hover .f,.dia .no:focus .f{stroke:var(--hi);stroke-width:5}.dia .no:focus{outline:none}
+.flui{animation:fl 1.6s linear infinite}@keyframes fl{to{stroke-dashoffset:-20}}
+/* histórico e blecautes */
+.fase{border-top:4px solid var(--hi);background:var(--soft);padding:10px 12px;margin:12px 0}.fase b{display:block;font-size:16px;font-stretch:88%}.fase p{margin:4px 0 0}
+.marco{margin:12px 0;padding:0 0 0 14px;border-left:4px solid var(--ink)}.marco h3{margin:0 0 4px;font-size:18px}.marco p{margin:4px 0}
+.linhat{list-style:none;margin:0;padding:0}.linhat li{border-top:1px solid var(--line)}.linhat .a{white-space:nowrap}.marco a,.prov a,.peq a{color:inherit}.linhat button{display:grid;grid-template-columns:62px 1fr auto;gap:0 10px;align-items:baseline;width:100%;border:0;background:none;text-align:left;padding:10px 0;min-height:44px}.linhat button:hover{background:var(--soft)}.linhat button[aria-current=true]{background:var(--hi);color:var(--hiink);padding-inline:8px}.linhat .a{font-weight:750;font-variant-numeric:tabular-nums;font-stretch:88%}.linhat small{grid-column:2/-1;font-size:13px;color:var(--mut)}.linhat button[aria-current=true] small{color:inherit}.linhat .v{font-variant-numeric:tabular-nums;font-weight:600}.linhat .v i{font-style:normal;font-weight:400;color:var(--mut)}
+.prov{margin:0;padding:0;list-style:none}.prov li{border-top:1px solid var(--line);padding:9px 0}.prov b{display:block}.licao{background:var(--hi);color:var(--hiink);border-radius:8px;padding:12px 14px;margin:18px 0;font-weight:550;line-height:1.4}
+.fontes{margin:0;padding-left:18px;font-size:14px}.fontes a{color:inherit}.fontes li{margin:3px 0}
+.pas{display:flex;justify-content:space-between;gap:8px;margin-top:20px}.pas button{border:1px solid var(--line);background:none;border-radius:6px;padding:8px 12px;min-height:44px;text-align:left}.pas button:hover{background:var(--soft)}
+.tempo.ble{grid-template-columns:1fr}.tempo.ble .trilho{height:84px}#tsvg [data-ev]{cursor:pointer}#tsvg [data-ev]:focus{outline:none}#tsvg [data-ev]:focus-visible .m{stroke:var(--hi);stroke-width:4}
+aside details{margin-top:18px;border-top:1px solid var(--line);padding-top:10px}aside summary{cursor:pointer;font-weight:650;min-height:32px}
+@media(max-width:940px){body{font-size:15px}.app,.app.cas{grid-template:auto minmax(0,54fr) minmax(0,46fr)/minmax(0,1fr);grid-template-areas:"top" "map" "pan"}header{padding:8px 12px;gap:6px 12px}header h1{font-size:19px}.busca{order:2;flex:1 1 150px;margin-left:0}nav{order:3;width:100%}nav button{padding:8px 11px;font-size:14px}aside{border-left:0;padding:14px 16px 24px}.dia{margin-inline:-16px;padding-inline:16px}.trilho{height:46px}.tempo{padding:6px 12px 8px}.tempo .cab span{display:none}.leg{left:10px;bottom:10px}.zoom{right:10px;top:10px}#tip{width:290px}aside h2{font-size:24px}}
+</style>
+<aside id="pan" aria-live="off"></aside>
+</div>
+<script src="app.js"></script>
+</body></html>
