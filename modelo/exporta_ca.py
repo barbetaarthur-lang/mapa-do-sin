@@ -1,6 +1,7 @@
 """24 fotos do dia: V, θ, P, Q, carregamento e curvas PV → data/fluxo.json e data/pv.json"""
 from pv import *
 from multiprocessing import get_context
+import nr
 DT='/home/claude/mapa-do-sin/data/'; ML=json.load(open(DT+'linhas.json')); D0=sys.argv[1] if len(sys.argv)>1 else '2026-12-28'; HB=19
 por=collections.defaultdict(list)
 for k,l in enumerate(LN): z=l['r']; por[frozenset((z['nom_subestacao_de'],z['nom_subestacao_para'])),nk(z['kv'])].append(k)
@@ -37,9 +38,10 @@ def hora(h):
     o['lin']=li; fE=max(x['cc'][nEMA],0)/max(x['cc'][nEMA]+x['cc'][nTRI],1); bi=r['bip']+r['dcc']
     o['cc']=dict(mad=round(x['cc'][nARA]),ita=round(DIA.it[h]),est=round(bi*fE),rio=round(bi*(1-fE)))
     # relatório de convergência: da tensão plana até a solução, com os controles já ajustados
-    Vp=np.where(at,1.,1.); Vp[REFB]=V[REFB]; tp=np.zeros(NT); _,_,okp,hp=nrc.solve(*r['arg'],Vp,tp,r['nb'],it=40,vmax=.3)
-    if not okp: Sl=r['Sl']/100; tp[kdc]=LUdc.solve((r['PP']/100-Sl.real*(r['PP'].sum()/r['Sl'].real.sum())+PSH)[kdc]); _,_,okp,hp=nrc.solve(*r['arg'],Vp,tp,r['nb'],it=40,vmax=.3)
-    pe=(r['Sf']+r['St']); o['res']=dict(nb=int(at.sum()),nr=int((at[f_]&at[t_]).sum()),conv=[float('%.3g'%(v*100)) for v in hp] if okp else None,plana=bool(okp),per=round(pe.real.sum()),car=round(r['Sl'].real.sum()),qcar=round(r['Sl'].imag.sum()),qlin=round(float((RA[:nL_,4]*100*(V[f_[:nL_]]**2+V[t_[:nL_]]**2)/2).sum())),rea=round(float(ban[ban<0].sum())),cap=round(float(ban[ban>0].sum())),din=round(float(dyn.sum())),dcc=round(r['dcc']),bip=round(r['bip']),med=[round(x['med'][k]) for k in('ne','ns','ts','ss')],mv=int((r['MV']!=np.arange(NT)).sum()))
+    ct=(((r['qm']-r['qn'])>.5)&at); ct[REFB]=False; pv_=np.where(ct)[0]; pq_=r['nb'][~ct[r['nb']]]; Vp=np.ones(NT); Vp[pv_]=V[pv_]; Vp[REFB]=V[REFB]
+    Sl=r['Sl']/100; tp=np.zeros(NT); tp[kdc]=LUdc.solve((r['PP']/100-Sl.real*(r['PP'].sum()/r['Sl'].real.sum())+PSH)[kdc]); Vp=np.where(ct,Vp,nivel(np.where(at,Vp,1.),r['RAx'],at)); Vp[REFB]=V[REFB]
+    V9,_,okp,hp=nr.solve(r['Y'],r['PP']/100+1j*np.where(ct,0,r['q']),Vp,tp,pv_,pq_,tol=1e-7,it=30,vmax=9.,Sl=Sl); okp=okp and abs(V9-V)[at].max()<.01
+    pe=(r['Sf']+r['St']); o['res']=dict(nb=int(at.sum()),nr=int((at[f_]&at[t_]).sum()),conv=[float('%.3g'%(v*100)) for v in hp] if okp else None,per=round(pe.real.sum()),car=round(r['Sl'].real.sum()),qcar=round(r['Sl'].imag.sum()),qlin=round(float((RA[:nL_,4]*100*(V[f_[:nL_]]**2+V[t_[:nL_]]**2)/2).sum())),rea=round(float(ban[ban<0].sum())),cap=round(float(ban[ban>0].sum())),din=round(float(dyn.sum())),dcc=round(r['dcc']),bip=round(r['bip']),med=[round(x['med'][k]) for k in('ne','ns','ts','ss')],mv=int((r['MV']!=np.arange(NT)).sum()))
     f=lambda a,b:(r['Sf'].real[(SI==a)&(SJ==b)].sum()+r['St'].real[(SI==b)&(SJ==a)].sum()); o['res']['cal']=[round(f('N','NE')),round(f('N','SE')+bi),round(f('NE','SE')),round(f('S','SE'))]
     pv={}
     for u in UFS:
@@ -48,7 +50,7 @@ def hora(h):
         try: dS,P0=direcao(r,u); L,VV,_,k=continuado(r,dS,obs)
         except Exception as e: print(h,u,repr(e)[:80]); continue
         j=int(L.argmax()); fim=j<len(L)-1; kk=list(obs).index(k) if k is not None else int((VV[0]-VV[j]).argmax()); ii=amostra(L,VV[:,kk])
-        pv[u]=dict(p=round(P0),l=[round(float(L[i])*P0) for i in ii],n=ii.index(j) if fim else None,k=int(obs[kk]),b=[int(i) for i in obs],v=[[int(round(v*1000)) for v in VV[ii][:,z]] for z in range(len(obs))])
+        pv[u]=dict(p=round(float(r['Sl'].real[UFN==u].sum())),l=[round(float(L[i])*P0) for i in ii],n=ii.index(j) if fim else None,k=int(obs[kk]),b=[int(i) for i in obs],v=[[int(round(v*1000)) for v in VV[ii][:,z]] for z in range(len(obs))])
     o['pv']=pv
     if h==HB: pickle.dump({k:r[k] for k in r if k not in('Y','Yf','Yt')}|dict(Y=r['Y']),open('/tmp/ac/fb.pkl','wb'))
     return h,o
@@ -57,9 +59,9 @@ def so_barra(i):
     except Exception as e: return i,None
     j=int(L.argmax()); ii=amostra(L,VV[:,0],11); return i,[[round(float(L[z])*100) for z in ii],[int(round(VV[z,0]*1000)) for z in ii],ii.index(j) if j<len(L)-1 else None]
 if __name__=='__main__':
-    DIA=Dia(D0); T=time.time(); HS=[int(h) for h in sys.argv[2].split(',')] if len(sys.argv)>2 else list(range(24)); nc_=int(sys.argv[3]) if len(sys.argv)>3 else 2
+    DIA=Dia(D0); REFU.update({u:.3*max(DIA.C.get((u,h),0) for h in range(24)) for u in UFS}); T=time.time(); HS=[int(h) for h in sys.argv[2].split(',')] if len(sys.argv)>2 else list(range(24)); nc_=int(sys.argv[3]) if len(sys.argv)>3 else 2
     with get_context('fork').Pool(nc_) as p: R_=dict(p.imap_unordered(hora,HS))
-    print('fotos',round(time.time()-T),'s; sem solução',[h for h in R_ if R_[h] is None],flush=True); pickle.dump(R_,open('/tmp/ac/saida.pkl','wb'))
+    pickle.dump(R_,open('/tmp/ac/saida.pkl','wb')); print('fotos',round(time.time()-T),'s; sem solução',[h for h in R_ if R_[h] is None],flush=True); pickle.dump(R_,open('/tmp/ac/saida.pkl','wb'))
     RB=pickle.load(open('/tmp/ac/fb.pkl','rb')); T=time.time(); obsb=[i for i in range(nN) if PR[i]]
     with get_context('fork').Pool(nc_) as p: PB=dict(p.imap_unordered(so_barra,obsb,chunksize=8))
     print('barras',round(time.time()-T),'s; sem curva',sum(v is None for v in PB.values()),flush=True); pickle.dump(PB,open('/tmp/ac/barras.pkl','wb'))

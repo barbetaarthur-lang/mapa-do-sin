@@ -5,8 +5,9 @@ def qctl(V,lo,hi,Vr,ep):
     """lo e hi = (parte constante, parte que varia com V² — bancos de reatores e capacitores)"""
     L=lo[0]+lo[1]*V*V; H=hi[0]+hi[1]*V*V; dL=2*lo[1]*V; dH=2*hi[1]*V
     u=np.clip((Vr-V)/ep,-40,40); s=1/(1+np.exp(-u)); return L+(H-L)*s,dL+(dH-dL)*s-(H-L)*s*(1-s)/ep
-def cargaV(V,Sl,vz=.8):
-    r=V/vz; z=V<vz; return np.where(z,Sl*r**2*(3-2*r),Sl),np.where(z,Sl*6*r*(1-r)/vz,0)
+VZ=.8                                 # abaixo desta tensão a carga passa de potência para impedância constante
+def cargaV(V,Sl,vz=None):
+    vz=vz or VZ; r=V/vz; z=V<vz; return np.where(z,Sl*r**2*(3-2*r),Sl),np.where(z,Sl*6*r*(1-r)/vz,0)
 def residuo(Y,Sg,Sl,lo,hi,Vr,ep,V,th):
     U=V*np.exp(1j*th); q,_=qctl(V,lo,hi,Vr,ep); l,_=cargaV(V,Sl); return U*np.conj(Y@U)-Sg-1j*q+l
 def jac(Y,Sg,Sl,lo,hi,Vr,ep,V,th,nb):
