@@ -1,391 +1,150 @@
-82 csv 11.5 GB
-[('2000.csv', 134), ('2001.csv', 142), ('2002.csv', 186), ('2003.csv', 224), ('2004.csv', 231), ('2005.csv', 227), ('2006.csv', 192), ('2007.csv', 200), ('2008.csv', 222), ('2009.csv', 235), ('2010.csv', 270), ('2011.csv', 300), ('2012.csv', 344), ('2013.csv', 383), ('2014.csv', 454), ('2015.csv', 512), ('2016.csv', 555), ('2017.csv', 542), ('2018.csv', 551), ('2019.csv', 565), ('2020.csv', 576), ('2021.csv', 636), ('2022_01.csv', 56), ('2022_02.csv', 51), ('2022_03.csv', 56), ('2022_04.csv', 55), ('2022_05.csv', 57), ('2022_06.csv', 55), ('2022_07.csv', 58), ('2022_08.csv', 58), ('2022_09.csv', 57), ('2022_10.csv', 60), ('2022_11.csv', 58), ('2022_12.csv', 60), ('2023_01.csv', 61), ('2023_02.csv', 54), ('2023_03.csv', 60), ('2023_04.csv', 59), ('2023_05.csv', 64), ('2023_06.csv', 63), ('2023_07.csv', 65), ('2023_08.csv', 66), ('2023_09.csv', 63), ('2023_10.csv', 66), ('2023_11.csv', 64), ('2023_12.csv', 66), ('2024_01.csv', 66), ('2024_02.csv', 62), ('2024_03.csv', 67), ('2024_04.csv', 65), ('2024_05.csv', 67), ('2024_06.csv', 65), ('2024_07.csv', 68), ('2024_08.csv', 68), ('2024_09.csv', 66), ('2024_10.csv', 68), ('2024_11.csv', 66), ('2024_12.csv', 68), ('2025_01.csv', 68), ('2025_02.csv', 61), ('2025_03.csv', 68), ('2025_04.csv', 67), ('2025_05.csv', 69), ('2025_06.csv', 67), ('2025_07.csv', 69), ('2025_08.csv', 69), ('2025_09.csv', 64), ('2025_10.csv', 64), ('2025_11.csv', 62), ('2025_12.csv', 64), ('2026_01.csv', 65), ('2026_02.csv', 59), ('2026_03.csv', 64), ('2026_04.csv', 62), ('2026_05.csv', 71), ('2026_06.csv', 67), ('2026_07.csv', 69), ('2026_08.csv', 70), ('2026_09.csv', 67), ('2026_10.csv', 70), ('2026_11.csv', 65), ('2026_12.csv', 61)]
-2026 12 horas 672
-   ('HIDROELÉTRICA', 'Hidráulica', 'despachada') 46141.3
-   ('EOLIELÉTRICA', 'Eólica', 'despachada') 13546.7
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'despachada') 5843.5
-   ('TÉRMICA', 'Gás', 'despachada') 4916.6
-   ('NUCLEAR', 'Nuclear', 'despachada') 1670.6
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU SPSP MMGD') 1544.0
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU MGMG MMGD') 1474.5
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU PRPR MMGD') 1249.7
-   ('TÉRMICA', 'Carvão', 'despachada') 1038.7
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU RSRS MMGD') 758.5
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU MTMT MMGD') 704.1
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU GOGO MMGD') 681.4
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU BSSBA MMGD') 670.8
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU SCSC HID') 609.0
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU PRPR HID') 607.4
-   ('TÉRMICA', 'Outras Multi-Combustível', 'PQU/PQU SPSP TERM') 598.4
-   ('TÉRMICA', 'Resíduos Industriais', 'despachada') 551.5
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU MGMG HID') 516.2
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU CECE MMGD') 498.8
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU MTMT HID') 478.4
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU RJRJ MMGD') 434.2
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU SCSC MMGD') 432.6
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU MSMS MMGD') 402.2
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU RSRS HID') 400.8
-   ('TÉRMICA', 'Biomassa', 'despachada') 343.5
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU PAPA MMGD') 343.5
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU ALPAL MMGD') 340.9
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU ESES MMGD') 323.2
-   ('TÉRMICA', 'Outras Multi-Combustível', 'PQU/PQU MGMG TERM') 298.9
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU PBRRN MMGD') 284.8
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU MAMA MMGD') 237.0
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU RJRJ HID') 220.7
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU PIPI MMGD') 192.9
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU MATO MMGD') 179.1
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU MSMS HID') 162.4
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU BOEBA MMGD') 160.1
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU ALPPE MMGD') 157.1
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU ESES HID') 155.2
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU DFDF MMGD') 138.4
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU SPSP HID') 128.2
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU RORO MMGD') 125.5
-   ('EOLIELÉTRICA', 'Eólica', 'PQU/PQU PIPI EOL') 114.5
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU MGMG FOTOV') 110.2
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU PRSC HID') 96.7
-   ('EOLIELÉTRICA', 'Eólica', 'PQU/PQU ALPEPE EOL') 77.7
-   ('EOLIELÉTRICA', 'Eólica', 'PQU/PQU CECE EOL') 77.7
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU GOGO HID') 68.5
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU MMAM MMGD') 68.5
-   ('EOLIELÉTRICA', 'Eólica', 'PQU/PQU BAOEBA EOL') 65.7
-   ('TÉRMICA', 'Outras Multi-Combustível', 'PQU/PQU PRPR TERM') 58.2
-   ('TÉRMICA', 'Outras Multi-Combustível', 'PQU/PQU MTMT TERM') 58.2
-   ('TÉRMICA', 'Outras Multi-Combustível', 'PQU/PQU ALPEAL TERM') 56.7
-   ('EOLIELÉTRICA', 'Eólica', 'PQU/PQU PBRNRN EOL') 55.2
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU DFGO HID') 54.1
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU RORO HID') 50.1
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU TON HID') 48.8
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU BAOETO HID') 47.3
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU PIPI FOTOV') 47.2
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU MTPA HID') 44.1
-   ('TÉRMICA', 'Outras Multi-Combustível', 'PQU/PQU ESES TERM') 44.0
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU PBRPB MMGD') 39.1
-   ('TÉRMICA', 'Outras Multi-Combustível', 'PQU/PQU GOGO TERM') 38.7
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU ACRAC MMGD') 36.8
-   ('EOLIELÉTRICA', 'Eólica', 'PQU/PQU PBRNPB EOL') 36.3
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU ALPEPE FOTV') 36.2
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU MMAP MMGD') 32.7
-   ('TÉRMICA', 'Outras Multi-Combustível', 'PQU/PQU MSMS TERM') 31.7
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU SCRS HID') 31.1
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU CEPB FOTOV') 30.3
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU MSGO HID') 26.1
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU PRMS MMGD') 24.6
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU RJMG HID') 24.5
-   ('TÉRMICA', 'Outras Multi-Combustível', 'PQU/PQU BASEBA TERM') 24.1
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU BAOEBA FOTV') 24.0
-   ('EOLIELÉTRICA', 'Eólica', 'PQU/PQU CEPB EOL') 22.9
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU BAOEBA HID') 22.4
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU RRRR MMGD') 21.8
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU BASEBA HID') 21.4
-   ('TÉRMICA', 'Outras Multi-Combustível', 'PQU/PQU RSRS TERM') 21.2
-   ('TÉRMICA', 'Óleo Combustível', 'despachada') 19.4
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU MGGO HID') 18.7
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU SPMS MMGD') 17.7
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU RJES HID') 17.0
-   ('EOLIELÉTRICA', 'Eólica', 'PQU/PQU RSRS EOL') 16.1
-   ('TÉRMICA', 'Outras Multi-Combustível', 'PQU/PQU ALPEPE TERM') 12.9
-   ('TÉRMICA', 'Outras Multi-Combustível', 'PQU/PQU RJRJ TERM') 12.8
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU BSCAL MMGD') 11.9
-   ('TÉRMICA', 'Outras Multi-Combustível', 'PQU/PQU PBRNRN TERM') 11.8
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU DFDF HID') 11.5
-   ('TÉRMICA', 'Outras Multi-Combustível', 'PQU/PQU SCSC TERM') 11.3
-   ('EOLIELÉTRICA', 'Eólica', 'PQU/PQU BASESE EOL') 10.3
-   ('TÉRMICA', 'Outras Multi-Combustível', 'PQU/PQU BASESE TERM') 10.0
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU DFGO MMGD') 8.4
-   ('TÉRMICA', 'Outras Multi-Combustível', 'PQU/PQU MTMS TERM') 8.2
-   ('EOLIELÉTRICA', 'Eólica', 'PQU/PQU CERN EOL') 7.9
-   ('TÉRMICA', 'Outras Multi-Combustível', 'PQU/PQU MAMA TERM -') 7.7
-   ('TÉRMICA', 'Outras Multi-Combustível', 'PQU/PQU ALPEPB TERM') 7.5
-   ('TÉRMICA', 'Multi-Combustível Diesel/Óleo', 'despachada') 6.5
-   ('TÉRMICA', 'Óleo Diesel', 'despachada') 4.8
-   ('EOLIELÉTRICA', 'Eólica', 'PQU/PQU RJRJ EOL') 4.4
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU MTMS HID') 4.0
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU ALPEPE HID') 3.7
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU SPMG MMGD') 3.5
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU MMPA MMGD') 2.8
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU SPMG HID') 2.0
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU ALPEAL HID') 1.6
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU SPSP FOTOV') 1.6
-   ('EOLIELÉTRICA', 'Eólica', 'PQU/PQU PRSC EOL') 1.5
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU ROMT HID') 1.0
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU TON FOTOV') 1.0
-   ('TÉRMICA', 'Outras Multi-Combustível', 'PQU/PQU TON TERM') 0.9
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU SCSC FOTOV') 0.5
-   ('TÉRMICA', 'Outras Multi-Combustível', 'PQU/PQU BAOEBA TERM') 0.4
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU PBRNRN FOTV') 0.4
-   ('TÉRMICA', 'Outras Multi-Combustível', 'PQU/PQU PIPI TERM') 0.3
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU MTMT FOTOV') 0.2
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU PATR MMGD') 0.0
-   ('TÉRMICA', 'Outras Multi-Combustível', 'PQU/PQU PA TERM') 0.0
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU CECE FOTOV') 0.0
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU CEPB MMGD') 0.0
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU CEPB HID') 0.0
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU CEPE MMGD') 0.0
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU CERN MMGD') 0.0
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU BSSES MMGD') 0.0
-   ('EOLIELÉTRICA', 'Eólica', 'PQU/PQU PRPR EOL') 0.0
-   ('EOLIELÉTRICA', 'Eólica', 'PQU/PQU SCSC EOL') 0.0
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU MTGO HID') 0.0
-   ('TÉRMICA', 'Outras Multi-Combustível', 'PQU/PQU MTGO TERM') 0.0
-termica balanço x usinas [('01', 9869, 9889), ('02', 9996, 10014), ('03', 10645, 10662), ('04', 10109, 10128), ('05', 9168, 9184), ('06', 8763, 8775), ('07', 8391, 8408), ('08', 8209, 8222), ('09', 8240, 8260), ('10', 8469, 8488), ('11', 8528, 8544), ('12', 8659, 8672)]
-2026 8 horas 744
-   ('HIDROELÉTRICA', 'Hidráulica', 'despachada') 39622.4
-   ('EOLIELÉTRICA', 'Eólica', 'despachada') 15062.1
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'despachada') 4479.0
-   ('TÉRMICA', 'Gás', 'despachada') 4181.4
-   ('NUCLEAR', 'Nuclear', 'despachada') 2006.9
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU SPSP MMGD') 1148.8
-   ('TÉRMICA', 'Outras Multi-Combustível', 'PQU/PQU SPSP TERM') 1126.1
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU MGMG MMGD') 1103.3
-   ('TÉRMICA', 'Carvão', 'despachada') 919.2
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU MTMT MMGD') 675.2
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU PRPR MMGD') 610.3
-   ('TÉRMICA', 'Resíduos Industriais', 'despachada') 520.2
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU SCSC HID') 504.7
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU PRPR HID') 482.6
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU BSSBA MMGD') 481.0
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU GOGO MMGD') 462.2
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU RSRS HID') 444.7
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU CECE MMGD') 440.1
-   ('TÉRMICA', 'Outras Multi-Combustível', 'PQU/PQU MGMG TERM') 426.3
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU RSRS MMGD') 418.3
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU MTMT HID') 369.3
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU PAPA MMGD') 350.6
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU MSMS MMGD') 335.6
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU MATO MMGD') 294.1
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU PBRRN MMGD') 286.2
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU ALPAL MMGD') 265.1
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU RJRJ MMGD') 264.7
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU ESES MMGD') 243.8
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU SCSC MMGD') 239.2
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU MAMA MMGD') 221.1
-   ('TÉRMICA', 'Biomassa', 'despachada') 212.5
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU MGMG HID') 207.4
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU PIPI MMGD') 178.2
-   ('TÉRMICA', 'Outras Multi-Combustível', 'PQU/PQU PRPR TERM') 130.4
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU ALPPE MMGD') 127.9
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU BOEBA MMGD') 125.0
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU RORO MMGD') 119.6
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU MSMS HID') 112.6
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU DFDF MMGD') 103.1
-   ('EOLIELÉTRICA', 'Eólica', 'PQU/PQU BAOEBA EOL') 91.6
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU PRSC HID') 90.8
-   ('TÉRMICA', 'Outras Multi-Combustível', 'PQU/PQU GOGO TERM') 90.2
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU RJRJ HID') 88.4
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU SPSP HID') 87.6
-   ('EOLIELÉTRICA', 'Eólica', 'PQU/PQU CECE EOL') 81.2
-   ('EOLIELÉTRICA', 'Eólica', 'PQU/PQU ALPEPE EOL') 78.3
-   ('EOLIELÉTRICA', 'Eólica', 'PQU/PQU PIPI EOL') 77.9
-   ('TÉRMICA', 'Outras Multi-Combustível', 'PQU/PQU MTMT TERM') 70.2
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU MMAM MMGD') 64.2
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU MGMG FOTOV') 58.8
-   ('EOLIELÉTRICA', 'Eólica', 'PQU/PQU PBRNRN EOL') 53.9
-   ('EOLIELÉTRICA', 'Eólica', 'PQU/PQU PBRNPB EOL') 52.4
-   ('TÉRMICA', 'Outras Multi-Combustível', 'PQU/PQU MSMS TERM') 49.0
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU ESES HID') 46.0
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU DFGO HID') 44.9
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU BSSES MMGD') 43.8
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU BAOETO HID') 41.5
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU TON HID') 41.2
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU RORO HID') 38.7
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU MMAP MMGD') 34.7
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU ACRAC MMGD') 33.0
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU SCRS HID') 32.3
-   ('EOLIELÉTRICA', 'Eólica', 'PQU/PQU CEPB EOL') 31.9
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU GOGO HID') 29.8
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU MTPA HID') 29.0
-   ('TÉRMICA', 'Outras Multi-Combustível', 'PQU/PQU TON TERM') 28.1
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU BASEBA HID') 26.7
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU RRRR MMGD') 24.7
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU PBRPB MMGD') 20.2
-   ('TÉRMICA', 'Outras Multi-Combustível', 'PQU/PQU BASEBA TERM') 19.1
-   ('TÉRMICA', 'Outras Multi-Combustível', 'PQU/PQU SCSC TERM') 19.0
-   ('EOLIELÉTRICA', 'Eólica', 'PQU/PQU RSRS EOL') 16.5
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU BAOEBA HID') 14.9
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU PRMS MMGD') 14.8
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU ALPEPE HID') 14.2
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU MSGO HID') 14.0
-   ('TÉRMICA', 'Outras Multi-Combustível', 'PQU/PQU RJRJ TERM') 12.5
-   ('TÉRMICA', 'Outras Multi-Combustível', 'PQU/PQU MTMS TERM') 11.7
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU SPMS MMGD') 11.6
-   ('TÉRMICA', 'Outras Multi-Combustível', 'PQU/PQU PBRNRN TERM') 11.3
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU DFGO MMGD') 11.2
-   ('TÉRMICA', 'Óleo Diesel', 'despachada') 8.9
-   ('TÉRMICA', 'Outras Multi-Combustível', 'PQU/PQU RSRS TERM') 8.8
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU MGGO HID') 8.6
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU BSCAL MMGD') 8.1
-   ('EOLIELÉTRICA', 'Eólica', 'PQU/PQU CERN EOL') 7.7
-   ('TÉRMICA', 'Outras Multi-Combustível', 'PQU/PQU ESES TERM') 7.2
-   ('EOLIELÉTRICA', 'Eólica', 'PQU/PQU BASESE EOL') 7.2
-   ('EOLIELÉTRICA', 'Eólica', 'PQU/PQU RJRJ EOL') 7.0
-   ('TÉRMICA', 'Óleo Combustível', 'despachada') 7.0
-   ('TÉRMICA', 'Multi-Combustível Diesel/Óleo', 'despachada') 6.8
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU RJMG HID') 6.1
-   ('TÉRMICA', 'Outras Multi-Combustível', 'PQU/PQU MAMA TERM -') 5.9
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU RJES HID') 5.4
-   ('TÉRMICA', 'Outras Multi-Combustível', 'PQU/PQU PIPI TERM') 4.9
-   ('TÉRMICA', 'Outras Multi-Combustível', 'PQU/PQU ALPEPE TERM') 4.3
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU DFDF HID') 4.2
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU MTMS HID') 4.0
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU SPMG MMGD') 3.0
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU MMPA MMGD') 2.8
-   ('TÉRMICA', 'Outras Multi-Combustível', 'PQU/PQU ALPEPB TERM') 2.2
-   ('EOLIELÉTRICA', 'Eólica', 'PQU/PQU PRSC EOL') 2.2
-   ('TÉRMICA', 'Outras Multi-Combustível', 'PQU/PQU BAOEBA TERM') 1.6
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU SPSP FOTOV') 1.4
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU TON FOTOV') 1.4
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU SPMG HID') 1.2
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU ROMT HID') 1.1
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU ALPEAL HID') 1.0
-   ('TÉRMICA', 'Outras Multi-Combustível', 'PQU/PQU ALPEAL TERM') 0.1
-   ('EOLIELÉTRICA', 'Eólica', 'PQU/PQU PRPR EOL') 0.0
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU PATR MMGD') 0.0
-   ('TÉRMICA', 'Outras Multi-Combustível', 'PQU/PQU PA TERM') 0.0
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU BAOEBA FOTV') 0.0
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU CECE FOTOV') 0.0
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU CEPB MMGD') 0.0
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU CEPB FOTOV') 0.0
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU CEPB HID') 0.0
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU CEPE MMGD') 0.0
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU ALPEPE FOTV') 0.0
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU PIPI FOTOV') 0.0
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU CERN MMGD') 0.0
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU PBRNRN FOTV') 0.0
-   ('TÉRMICA', 'Outras Multi-Combustível', 'PQU/PQU BASESE TERM') 0.0
-   ('EOLIELÉTRICA', 'Eólica', 'PQU/PQU SCSC EOL') 0.0
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU SCSC FOTOV') 0.0
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU MTGO HID') 0.0
-   ('TÉRMICA', 'Outras Multi-Combustível', 'PQU/PQU MTGO TERM') 0.0
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU MTMT FOTOV') 0.0
-termica balanço x usinas [('01', 10557, 10569), ('02', 9141, 9151), ('03', 10477, 10491), ('04', 10071, 10090), ('05', 10065, 10079), ('06', 10589, 10604), ('07', 11018, 11035), ('08', 8261, 8273), ('09', 8111, 8122), ('10', 8745, 8767), ('11', 8284, 8308), ('12', 8253, 8280)]
-2023 6 horas 720
-   ('HIDROELÉTRICA', 'Hidráulica', 'despachada') 41143.0
-   ('EOLIELÉTRICA', 'Eólica', 'despachada') 11582.2
-   ('TÉRMICA', 'Gás', 'despachada') 3050.8
-   ('NUCLEAR', 'Nuclear', 'despachada') 2009.9
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'despachada') 1848.7
-   ('TÉRMICA', 'Biomassa', 'despachada') 1361.1
-   ('TÉRMICA', 'Outras Multi-Combustível', 'PQU/PQU SPSP TERM - CARGA GLOBAL') 1141.4
-   ('TÉRMICA', 'Carvão', 'despachada') 993.2
-   ('TÉRMICA', 'Resíduos Industriais', 'despachada') 773.2
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU MTMT HID - CARGA GLOBAL') 429.1
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU MGMG FOTOV MMGD') 397.7
-   ('TÉRMICA', 'Outras Multi-Combustível', 'PQU/PQU MGMG TERM - CARGA GLOBAL') 371.7
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU SPSP FOTOV MMGD') 371.6
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU MGMG HID - CARGA GLOBAL') 334.9
-   ('EOLIELÉTRICA', 'Fotovoltaica', 'despachada') 249.5
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU SCSC HID - CARGA GLOBAL') 223.7
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU PRPR FOTOV MMGD') 218.6
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU MTMT FOTOV MMGD') 196.0
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU RSRS FOTOV MMGD') 193.2
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU PRPR HID - CARGA GLOBAL') 185.1
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU MSMS HID - CARGA GLOBAL') 159.5
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU RSRS HID - CARGA GLOBAL') 151.0
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU SCSC FOTOV MMGD') 142.1
-   ('TÉRMICA', 'Outras Multi-Combustível', 'PQU/PQU ESES TERM - CARGA GLOBAL') 140.6
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU RJRJ HID - CARGA GLOBAL') 136.3
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU SPSP HID - CARGA GLOBAL') 134.2
-   ('TÉRMICA', 'Outras Multi-Combustível', 'PQU/PQU PRPR TERM - CARGA GLOBAL') 124.3
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU GOGO FOTOV MMGD') 118.5
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU CECE FOTOV MMGD') 117.3
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU MSMS FOTOV MMGD') 108.6
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU RJRJ FOTOV MMGD') 97.4
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU BSSBA FOTOV MMGD') 95.8
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU PAPA FOTOV MMGD') 91.0
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU RORO HID - CARGA GLOBAL') 87.7
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU MAMA FOTOV MMGD') 83.4
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU ALPPE FOTOV MMGD') 83.0
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU ESES HID - CARGA GLOBAL') 82.6
-   ('EOLIELÉTRICA', 'Eólica', 'PQU/PQU BAOEBA EOL - CARGA GLOBAL') 71.8
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU PBRRN FOTOV MMGD') 67.7
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU PIPI FOTOV MMGD') 64.8
-   ('TÉRMICA', 'Outras Multi-Combustível', 'PQU/PQU MTMT TERM - CARGA GLOBAL') 64.6
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU ESES FOTOV MMGD') 59.6
-   ('TÉRMICA', 'Outras Multi-Combustível', 'PQU/PQU MSMS TERM - CARGA GLOBAL') 54.4
-   ('EOLIELÉTRICA', 'Eólica', 'PQU/PQU PIPI EOL - CARGA GLOBAL') 52.9
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU MTPA HID - CARGA GLOBAL') 52.8
-   ('TÉRMICA', 'Outras Multi-Combustível', 'PQU/PQU GOGO TERM - CARGA GLOBAL') 52.7
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU TO NORTE HIDRA - CARGA GLOBAL') 49.8
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU BAOETO HID - CARGA GLOBAL') 49.7
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU MATO FOTOV MMGD') 49.2
-   ('EOLIELÉTRICA', 'Eólica', 'PQU/PQU PBRNPB EOL - CARGA GLOBAL') 46.5
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU DFGO HID - CARGA GLOBAL') 46.1
-   ('EOLIELÉTRICA', 'Eólica', 'PQU/PQU PBRNRN EOL - CARGA GLOBAL') 45.9
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU PBRPB FOTOV MMGD') 45.8
-   ('EOLIELÉTRICA', 'Eólica', 'PQU/PQU CECE EOL - CARGA GLOBAL') 42.4
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU PRSC HID - CARGA GLOBAL') 41.3
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU MTGO HID - CARGA GLOBAL') 36.8
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU RORO FOTOV MMGD') 36.1
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU DFDF FOTOV MMGD') 30.6
-   ('TÉRMICA', 'Óleo Combustível', 'despachada') 29.9
-   ('TÉRMICA', 'Outras Multi-Combustível', 'PQU/PQU BASEBA TERM - CARGA GLOBAL') 29.1
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU BASEBA HID - CARGA GLOBAL') 28.8
-   ('TÉRMICA', 'Outras Multi-Combustível', 'PQU/PQU TO NORTE TER - CARGA GLOBAL') 27.0
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU GOGO HID - CARGA GLOBAL') 26.1
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU BOEBA FOTOV MMGD') 25.9
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU BAOEBA HID - CARGA GLOBAL') 24.9
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU PATR FOTOV MMGD') 22.7
-   ('TÉRMICA', 'Outras Multi-Combustível', 'PQU/PQU ALPEPE TERM - CARGA GLOBAL') 22.6
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU MSGO HID - CARGA GLOBAL') 22.0
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU ALPAL FOTOV MMGD') 20.7
-   ('EOLIELÉTRICA', 'Eólica', 'PQU/PQU CEPB EOL - CARGA GLOBAL') 19.7
-   ('EOLIELÉTRICA', 'Eólica', 'PQU/PQU ALPEPE EOL - CARGA GLOBAL') 19.6
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU RJMG HID - CARGA GLOBAL') 19.5
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU MGMG FOTOV - CARGA GLOBAL') 18.9
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU BAOEBA FOTOV - CARGA GLOBAL') 18.0
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU MMAM FOTOV MMGD') 17.1
-   ('TÉRMICA', 'Outras Multi-Combustível', 'PQU/PQU RSRS TERM - CARGA GLOBAL') 16.5
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU PIPI FOTOV - CARGA GLOBAL') 15.6
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU BSSES FOTOV MMGD') 14.4
-   ('TÉRMICA', 'Outras Multi-Combustível', 'PQU/PQU RJRJ TERM - CARGA GLOBAL') 13.5
-   ('EOLIELÉTRICA', 'Eólica', 'PQU/PQU RSRS EOL - CARGA GLOBAL') 13.2
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU DFGO FOTOV MMGD') 12.8
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU ALPEPE HID - CARGA GLOBAL') 12.6
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU CEPB FOTOV - CARGA GLOBAL') 12.5
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU MGGO HID - CARGA GLOBAL') 12.2
-   ('TÉRMICA', 'Outras Multi-Combustível', 'PQU/PQU MTMS TERM - CARGA GLOBAL') 11.6
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU RJES HID - CARGA GLOBAL') 9.3
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU PRMS FOTOV MMGD') 8.3
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU ACRAC FOTOV MMGD') 7.5
-   ('EOLIELÉTRICA', 'Eólica', 'PQU/PQU BASESE EOL - CARGA GLOBAL') 7.0
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU SCRS HID - CARGA GLOBAL') 7.0
-   ('TÉRMICA', 'Multi-Combustível Diesel/Óleo', 'despachada') 5.8
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU BSCAL FOTOV MMGD') 5.5
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU MMAP FOTOV MMGD') 5.4
-   ('EOLIELÉTRICA', 'Eólica', 'PQU/PQU CERN EOL - CARGA GLOBAL') 5.4
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU ALPEPE FOTOV - CARGA GLOBAL') 5.2
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU MTMS HID - CARGA GLOBAL') 4.0
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU SPMS FOTOV MMGD') 3.9
-   ('TÉRMICA', 'Óleo Diesel', 'despachada') 3.9
-   ('EOLIELÉTRICA', 'Eólica', 'PQU/PQU RJRJ EOL - CARGA GLOBAL') 3.2
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU DFDF HID - CARGA GLOBAL') 3.1
-   ('TÉRMICA', 'Outras Multi-Combustível', 'PQU/PQU BAOEBA TERM - CARGA GLOBAL') 2.9
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU SPMG HID - CARGA GLOBAL') 2.0
-   ('EOLIELÉTRICA', 'Eólica', 'PQU/PQU PRSC EOL - CARGA GLOBAL') 1.8
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU MMPA FOTOV MMGD') 1.4
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU TO NORTE FOTOV - CARGA GLOBAL') 1.3
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU SCSC FOTOV - CARGA GLOBAL') 1.3
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU SPSP FOTOV - CARGA GLOBAL') 1.2
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU ALPEAL HID - CARGA GLOBAL') 1.1
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU ROMT HID - CARGA GLOBAL') 1.0
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU SPMG FOTOV MMGD') 0.8
-   ('TÉRMICA', 'Outras Multi-Combustível', 'PQU/PQU PA TERM - CARGA GLOBAL') 0.7
-   ('TÉRMICA', 'Outras Multi-Combustível', 'PQU/PQU MAMA TERM - CARGA GLOBAL') 0.2
-   ('TÉRMICA', 'Outras Multi-Combustível', 'PQU/PQU BASESE TERM - CARGA GLOBAL') 0.1
-   ('TÉRMICA', 'Outras Multi-Combustível', 'PQU/PQU ALPEAL TERM - CARGA GLOBAL') 0.0
-   ('TÉRMICA', 'Outras Multi-Combustível', 'PQU/PQU PIPI TERM - CARGA GLOBAL') 0.0
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU PBRNRN FOTOV - CARGA GLOBAL') 0.0
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU CECE FOTOV - CARGA GLOBAL') 0.0
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU CEPB FOTOV MMGD') 0.0
-   ('HIDROELÉTRICA', 'Hidráulica', 'PQU/PQU CEPB HID - CARGA GLOBAL') 0.0
-   ('TÉRMICA', 'Outras Multi-Combustível', 'PQU/PQU ALPEPB TERM - CARGA GLOBAL') 0.0
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU CEPE FOTOV MMGD') 0.0
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU CERN FOTOV MMGD') 0.0
-   ('TÉRMICA', 'Outras Multi-Combustível', 'PQU/PQU PBRNRN TERM - CARGA GLOBAL') 0.0
-   ('EOLIELÉTRICA', 'Eólica', 'PQU/PQU PRPR EOL - CARGA GLOBAL') 0.0
-   ('EOLIELÉTRICA', 'Eólica', 'PQU/PQU SCSC EOL - CARGA GLOBAL') 0.0
-   ('TÉRMICA', 'Outras Multi-Combustível', 'PQU/PQU SCSC TERM - CARGA GLOBAL') 0.0
-   ('TÉRMICA', 'Outras Multi-Combustível', 'PQU/PQU MTGO TERM - CARGA GLOBAL') 0.0
-   ('FOTOVOLTAICA', 'Fotovoltaica', 'PQU/PQU MTMT FOTOV - CARGA GLOBAL') 0.0
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import sys; from multiprocessing.forkserver import main; main(10, 11, ['__main__'], sys_argv=sys.argv[1:], **{'sys_path': ['atualizador', '/home/runner/work/mapa-do-sin/mapa-do-sin/atualizador', '/usr/lib/python314.zip', '/usr/lib/python3.14', '/usr/lib/python3.14/lib-dynload', '/usr/local/lib/python3.14/dist-packages', '/usr/lib/python3/dist-packages'], 'main_path': '/home/runner/work/mapa-do-sin/mapa-do-sin/atualizador/semeia.py', 'authkey_r': 13})
+                                                             ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/multiprocessing/forkserver.py", line 230, in main
+    spawn.import_main_path(main_path)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/usr/lib/python3.14/multiprocessing/spawn.py", line 307, in import_main_path
+    _fixup_main_from_path(main_path)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/usr/lib/python3.14/multiprocessing/spawn.py", line 297, in _fixup_main_from_path
+    main_content = runpy.run_path(main_path,
+                                  run_name="__mp_main__")
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/runner/work/mapa-do-sin/mapa-do-sin/atualizador/semeia.py", line 27, in <module>
+    with Pool(4) as p:
+         ~~~~^^^
+  File "/usr/lib/python3.14/multiprocessing/context.py", line 119, in Pool
+    return Pool(processes, initializer, initargs, maxtasksperchild,
+                context=self.get_context())
+  File "/usr/lib/python3.14/multiprocessing/pool.py", line 215, in __init__
+    self._repopulate_pool()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/multiprocessing/pool.py", line 306, in _repopulate_pool
+    return self._repopulate_pool_static(self._ctx, self.Process,
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+                                        self._processes,
+                                        ^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+                                        self._maxtasksperchild,
+                                        ^^^^^^^^^^^^^^^^^^^^^^^
+                                        self._wrap_exception)
+                                        ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/multiprocessing/pool.py", line 329, in _repopulate_pool_static
+    w.start()
+    ~~~~~~~^^
+  File "/usr/lib/python3.14/multiprocessing/process.py", line 121, in start
+    self._popen = self._Popen(self)
+                  ~~~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.14/multiprocessing/context.py", line 306, in _Popen
+    return Popen(process_obj)
+  File "/usr/lib/python3.14/multiprocessing/popen_forkserver.py", line 35, in __init__
+    super().__init__(process_obj)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/multiprocessing/popen_fork.py", line 20, in __init__
+    self._launch(process_obj)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/multiprocessing/popen_forkserver.py", line 42, in _launch
+    prep_data = spawn.get_preparation_data(process_obj._name)
+  File "/usr/lib/python3.14/multiprocessing/spawn.py", line 164, in get_preparation_data
+    _check_not_importing_main()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/multiprocessing/spawn.py", line 140, in _check_not_importing_main
+    raise RuntimeError('''
+    ...<16 lines>...
+    ''')
+RuntimeError: 
+        An attempt has been made to start a new process before the
+        current process has finished its bootstrapping phase.
+
+        This probably means that you are not using fork to start your
+        child processes and you have forgotten to use the proper idiom
+        in the main module:
+
+            if __name__ == '__main__':
+                freeze_support()
+                ...
+
+        The "freeze_support()" line can be omitted if the program
+        is not going to be frozen to produce an executable.
+
+        To fix this issue, refer to the "Safe importing of main module"
+        section in https://docs.python.org/3/library/multiprocessing.html
+        
+Traceback (most recent call last):
+  File "/home/runner/work/mapa-do-sin/mapa-do-sin/atualizador/semeia.py", line 27, in <module>
+    with Pool(4) as p:
+         ~~~~^^^
+  File "/usr/lib/python3.14/multiprocessing/context.py", line 119, in Pool
+    return Pool(processes, initializer, initargs, maxtasksperchild,
+                context=self.get_context())
+  File "/usr/lib/python3.14/multiprocessing/pool.py", line 215, in __init__
+    self._repopulate_pool()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/multiprocessing/pool.py", line 306, in _repopulate_pool
+    return self._repopulate_pool_static(self._ctx, self.Process,
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+                                        self._processes,
+                                        ^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+                                        self._maxtasksperchild,
+                                        ^^^^^^^^^^^^^^^^^^^^^^^
+                                        self._wrap_exception)
+                                        ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/multiprocessing/pool.py", line 329, in _repopulate_pool_static
+    w.start()
+    ~~~~~~~^^
+  File "/usr/lib/python3.14/multiprocessing/process.py", line 121, in start
+    self._popen = self._Popen(self)
+                  ~~~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.14/multiprocessing/context.py", line 306, in _Popen
+    return Popen(process_obj)
+  File "/usr/lib/python3.14/multiprocessing/popen_forkserver.py", line 35, in __init__
+    super().__init__(process_obj)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/multiprocessing/popen_fork.py", line 20, in __init__
+    self._launch(process_obj)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/multiprocessing/popen_forkserver.py", line 51, in _launch
+    self.sentinel, w = forkserver.connect_to_new_process(self._fds)
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/usr/lib/python3.14/multiprocessing/forkserver.py", line 106, in connect_to_new_process
+    connection.answer_challenge(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+            wrapped_client, self._forkserver_authkey)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/multiprocessing/connection.py", line 992, in answer_challenge
+    message = connection.recv_bytes(256)         # reject large message
+  File "/usr/lib/python3.14/multiprocessing/connection.py", line 223, in recv_bytes
+    buf = self._recv_bytes(maxlength)
+  File "/usr/lib/python3.14/multiprocessing/connection.py", line 448, in _recv_bytes
+    buf = self._recv(4)
+  File "/usr/lib/python3.14/multiprocessing/connection.py", line 413, in _recv
+    chunk = read(handle, to_read)
+ConnectionResetError: [Errno 104] Connection reset by peer
+
+real	0m0.292s
+user	0m0.114s
+sys	0m0.022s
+anos lidos: [2026]
+Traceback (most recent call last):
+  File "/home/runner/work/mapa-do-sin/mapa-do-sin/atualizador/atualiza.py", line 358, in <module>
+    principal()
+    ~~~~~~~~~^^
+  File "/home/runner/work/mapa-do-sin/mapa-do-sin/atualizador/atualiza.py", line 345, in principal
+    print('anos lidos:', anos); novo, fim = monta(coleta(anos), os.environ.get('LIMITE'))
+                                            ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/mapa-do-sin/mapa-do-sin/atualizador/atualiza.py", line 224, in monta
+    sis['hx'] = [[[round(a), round(b)] for a, b in C['hx'][d]] if d in C['dias_ger'] else (sis['hx'][hv[d]] if d in hv else None) for d in hd]
+                                                                                           ~~~^^^^^^
+KeyError: 'hx'
+
+real	0m10.765s
+user	0m5.409s
+sys	0m0.275s
+Traceback (most recent call last):
+  File "<stdin>", line 3, in <module>
+KeyError: 'bio'
