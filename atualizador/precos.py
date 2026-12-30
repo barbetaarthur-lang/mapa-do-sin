@@ -44,7 +44,7 @@ def dessem(P, hoje):
     d0 = dia_(P.get('d0', '2026-01-01')); ini = max(d0, dia_(fim) - dt.timedelta(JANELA - 1))
     dias = [iso(ini + dt.timedelta(i)) for i in range((dia_(fim) - ini).days + 1)]
     vel = lambda k, s, d: (lambda i: P[k][s][i] if k in P and 0 <= i < len(P[k][s]) else None)((dia_(d) - d0).days)
-    r = lambda v: round(v, 1)
+    r = lambda v: round(v, 2)
     P['cmo'], P['pld'] = ({s: [r(media(f(ok[s, d], d))) if (s, d) in ok else vel(k, s, d) for d in dias] for s in S4} for k, f in (('cmo', lambda v, d: v), ('pld', pld)))
     hd = dias[-HORAS:]; P['hr'] = {s: [[round(x, 2) for x in ok[s, d]] if (s, d) in ok else None for d in hd] for s in S4}
     P['d0'], P['n'], P['hd0'] = dias[0], len(dias), hd[0]
@@ -112,7 +112,7 @@ def newave(P, hoje):
             for r in json.load(open(os.path.join(DATA, 'reservatorios.json'), encoding='utf-8')):
                 a = A.get(r['cod'])
                 # R$/hm³ dividido pela energia que 1 hm³ gera descendo a cascata até a foz
-                if r['t'] and a and r['aj'][1]: ag[r['cod']] = [round(max(0, -(a.get(m) or 0)) / (r['aj'][1] * 1e6 / 3600), 1) for m in ms[:25]]
+                if r['t'] and a and r['aj'][1]: ag[r['cod']] = [round(max(0, -(a.get(m) or 0)) / (r['aj'][1] * 1e6 / 3600), 1) for m in ms]
             P['agua'] = ag
     for m in sorted(ant)[:-13]: del ant[m]
 
