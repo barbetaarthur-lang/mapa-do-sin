@@ -38,6 +38,7 @@ def hora(h):
         if ks is None: li.append(None); continue
         s=np.array([NO[f_[k]][0]==ML[q]['o'][0] for k in ks]); sd=np.where(s,r['Sf'][ks],r['St'][ks]).sum(); sp_=np.where(s,r['St'][ks],r['Sf'][ks]).sum(); g=I[ks]
         li.append([int(round(sd.real)),int(round(sd.imag)),int(round(sp_.imag)),round(float((sd+sp_).real),1),round(float(np.nanmax(g)),1) if not np.all(np.isnan(g)) else None])
+    qr=r['qg'][REFB]; o['ref']=[int(round(V[REFB]*1000)),int(round(r['PP'][REFB]+r['folga'])),int(round(qr))]      # o que a barra de referência gera
     o['fl']=[round(float(v),1) for v in r['Sf'].real[:nL_]]; o['lin']=li; fE=max(x['cc'][nEMA],0)/max(x['cc'][nEMA]+x['cc'][nTRI],1); bi=r['bip']+r['dcc']
     o['cc']=dict(mad=round(x['cc'][nARA]),ita=round(DIA.it[h]),est=round(bi*fE),rio=round(bi*(1-fE)))
     # relatório de convergência: da tensão plana até a solução, com os controles já ajustados

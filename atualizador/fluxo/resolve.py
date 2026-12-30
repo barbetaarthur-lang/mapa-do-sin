@@ -1,6 +1,8 @@
 from foto import *
 import nrc,nr
-MA=np.where(PR)[0]; REFB=no2('ITUMBIARA',500,'MG'); MORTA=~PR
+MA=np.where(PR)[0]; REFB=ps(2041)                            # referência angular (Vθ): geradores da UHE Ilha Solteira, a mesma da rede principal no caso da EPE
+assert REFB is not None and PR[REFB]
+MORTA=~PR
 kdc=np.setdiff1d(MA,[REFB])
 Bdc=sp.csr_matrix((np.r_[1/RA[:,3],1/RA[:,3],-1/RA[:,3],-1/RA[:,3]],(np.r_[f_,t_,f_,t_],np.r_[f_,t_,t_,f_])),(NT,NT)).tocsc(); LUdc=sl.splu(Bdc[kdc][:,kdc])
 PSH=np.bincount(f_,np.radians(RA[:,7])/RA[:,3],minlength=NT)-np.bincount(t_,np.radians(RA[:,7])/RA[:,3],minlength=NT)
@@ -123,6 +125,8 @@ def foto(x,log=0,maxr=26,rec=0,MV=None):
         nsAC=(Sf.real[(SI=='N')&(SJ=='SE')].sum()+St.real[(SI=='SE')&(SJ=='N')].sum())*100; er=nsAC+bip+dcc-x['med']['ns']
         if 1<=it<=9 and abs(er)>15 and bip>300:
             d_=float(np.clip(-er/.6,-700,700)); d_=float(np.clip(dcc+d_,-.95*bip,7900-bip))-dcc; dcc+=d_; fE=w_[1]/max(w_[1]+w_[2],1); PP[nXIN]-=d_/100; PP[nEMA]+=d_*fE/100; PP[nTRI]+=d_*(1-fE)/100; expx['N']-=d_; expx['SE']+=d_
+        qr=(S.imag+Sl.imag)[REFB]*100; xr=qr-float(np.clip(qr,q0n[REFB],q0m[REFB]))     # reativo da referência além da faixa das máquinas: muda a tensão dela
+        if it>=2 and abs(xr)>10: Vr[REFB]=float(np.clip(Vr[REFB]-np.clip(xr/12e3,-.008,.008),.93,1.05))
         nt=ns=0
         if it>=6 and it<maxr-3:
             if c not in SENS: SENS[c]=sens_tap(arg,RAx,V,th,nb)
@@ -153,6 +157,6 @@ def foto(x,log=0,maxr=26,rec=0,MV=None):
                 if not J1: continue
                 j=min(J1,key=lambda j:abs(chq[j])); on[j]=~on[j]; ns+=1; mex[i]+=1; bl|={i}|viz2[i]
         if log: print(it,'fase',fase,'NR',len(h)-1,'folga %.0f'%folga,{s:round(float(dif[s])) for s in dif},'tap',nt,'manobra',ns)
-        if fase==2 and ns==0 and gr<15 and nt<=10: break
+        if fase==2 and ns==0 and gr<15 and nt<=10 and abs(xr)<40: break
     qg=q*100; qg[REFB]=(S.imag+Sl.imag)[REFB]*100
     return dict(ok=True,dcc=dcc,bip=bip,er=er,MV=MV,V=V,th=th,H=H,it=it,on=on,qg=qg,qn=qn,qm=qm,Sf=Sf*100,St=St*100,Sl=Sl*100,PP=PP*100,fs=fs,S=S*100,RAx=RAx,Y=Y,Yf=Yf,Yt=Yt,Vr=Vr2,ep=EP,folga=folga,dif=dif,h=h,ysh=ysh,at=at,nb=nb,arg=arg,q=q,lo=l2,hi=h2,x=x,ordem=ordem,par=par)

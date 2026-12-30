@@ -13,9 +13,9 @@ import cam
 def principal():
     s=json.load(open(cam.DT+'sistema.json',encoding='utf-8')); ult=(dt.date.fromisoformat(s['d0'])+dt.timedelta(s['n']-1)).isoformat()
     arg=[a for a in sys.argv[1:] if a[0]!='-']; d=arg[0] if arg else ult
-    try: feito=json.load(open(cam.DT+'fluxo.json',encoding='utf-8'))['dia']
+    try: feito=json.load(open(cam.DT+'fluxo.json',encoding='utf-8'))
     except (OSError,ValueError,KeyError): feito=None
-    if not arg and feito==d: print('as fotos de',d,'já estão no site'); return
+    if not arg and feito and (feito['dia'],feito.get('ver'))==(d,cam.VER): print('as fotos de',d,'já estão no site'); return
     os.environ['FLUXO_DIA']=d; cam.D0=d; import baixa; baixa.dia(d)
     import grava; R_,PB,hb=grava.calcula(d,int(os.environ.get('FLUXO_CPU') or os.cpu_count() or 2))
     try: grava.grava(d,R_,PB,hb)

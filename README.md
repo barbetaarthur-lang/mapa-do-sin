@@ -31,7 +31,7 @@ O balanço do ONS junta a MMGD na solar e a biomassa na térmica. O script separ
 
 `atualizador/fluxo/fluxo.py` roda por último e refaz a aba Fluxos: 24 fotos do último dia fechado, cada uma com um fluxo de potência CA completo (Newton-Raphson em coordenadas polares, cerca de 8.400 barras), e as curvas PV por estado e por barra. Leva cerca de meia hora, então a aba muda por volta das 20h.
 
-- **Referência angular:** Itumbiara 500 kV (barra Vθ, θ = 0°). É uma só porque a rede simulada forma um único sistema síncrono. Itaipu 50 Hz e o Madeira entram como potência entregue nas conversoras.
+- **Referência angular:** geradores da UHE Ilha Solteira (barra Vθ I.SOLTUHE014, nº 2041, θ = 0°), a mesma da rede principal no caso da EPE. É uma só porque a rede simulada forma um único sistema síncrono. Itaipu 50 Hz e o Madeira entram como potência entregue nas conversoras.
 - **Medido:** geração por usina, carga por estado e intercâmbio, do ONS. **Suposto:** tensões de controle, tapes, reatores e capacitores ligados.
 - **Conferência:** uma hora que não converge, ou cujo intercâmbio se afasta mais de 150 MW do medido, repete a mais próxima, com aviso na aba. Se forem muitas, ficam as fotos do dia anterior.
 - `atualizador/fluxo/dados/` guarda o cadastro de rede do ONS e os casos da EPE, de 29/12/2026.
