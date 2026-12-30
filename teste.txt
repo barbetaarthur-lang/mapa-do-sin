@@ -1,0 +1,104 @@
++ python3 atualizador/atualiza.py
+anos lidos: [2026]
+período 2026-01-01 a 2026-12-28, 362 dias; carga 94869 MW médios; usinas 95108 de 95179 MW
+  usinas do ONS que ainda não estão no mapa: [('MGRIA1', 10)]
+arquivos alterados: sistema, geracao, hidro, usinas
++ cp -r data /tmp/certo
++ python3 atualizador/atualiza.py
++ tail -1
+arquivos alterados: nenhum
++ python3 atualizador/prepara_teste.py corta
++ python3 atualizador/atualiza.py
+anos lidos: [2026]
+período 2026-01-01 a 2026-12-28, 362 dias; carga 94869 MW médios; usinas 95108 de 95179 MW
+  usinas do ONS que ainda não estão no mapa: [('MGRIA1', 10)]
+arquivos alterados: sistema, geracao, hidro
++ for f in data/*.json
+++ basename data/eventos.json
++ cmp data/eventos.json /tmp/certo/eventos.json
++ echo igual data/eventos.json
+igual data/eventos.json
++ for f in data/*.json
+++ basename data/geo.json
++ cmp data/geo.json /tmp/certo/geo.json
++ echo igual data/geo.json
+igual data/geo.json
++ for f in data/*.json
+++ basename data/geracao.json
++ cmp data/geracao.json /tmp/certo/geracao.json
++ echo igual data/geracao.json
+igual data/geracao.json
++ for f in data/*.json
+++ basename data/hidro.json
++ cmp data/hidro.json /tmp/certo/hidro.json
++ echo igual data/hidro.json
+igual data/hidro.json
++ for f in data/*.json
+++ basename data/historico.json
++ cmp data/historico.json /tmp/certo/historico.json
++ echo igual data/historico.json
+igual data/historico.json
++ for f in data/*.json
+++ basename data/linhas.json
++ cmp data/linhas.json /tmp/certo/linhas.json
++ echo igual data/linhas.json
+igual data/linhas.json
++ for f in data/*.json
+++ basename data/reservatorios.json
++ cmp data/reservatorios.json /tmp/certo/reservatorios.json
++ echo igual data/reservatorios.json
+igual data/reservatorios.json
++ for f in data/*.json
+++ basename data/sistema.json
++ cmp data/sistema.json /tmp/certo/sistema.json
++ echo igual data/sistema.json
+igual data/sistema.json
++ for f in data/*.json
+++ basename data/subestacoes.json
++ cmp data/subestacoes.json /tmp/certo/subestacoes.json
++ echo igual data/subestacoes.json
+igual data/subestacoes.json
++ for f in data/*.json
+++ basename data/usinas.json
++ cmp data/usinas.json /tmp/certo/usinas.json
++ echo igual data/usinas.json
+igual data/usinas.json
++ python3 atualizador/prepara_teste.py virada
++ ls -la mock
+total 96088
+drwxr-xr-x 2 runner runner     4096 Dec 30 01:32 .
+drwxr-xr-x 7 runner runner     4096 Dec 30 01:32 ..
+-rw-r--r-- 1 runner runner  4608703 Dec 30 01:32 BALANCO_ENERGIA_SUBSISTEMA_2026.csv
+-rw-r--r-- 1 runner runner    38500 Dec 30 01:32 BALANCO_ENERGIA_SUBSISTEMA_2027.csv
+-rw-r--r-- 1 runner runner 10573389 Dec 30 01:32 DADOS_HIDROLOGICOS_RES_2026.csv
+-rw-r--r-- 1 runner runner    93482 Dec 30 01:32 DADOS_HIDROLOGICOS_RES_2027.csv
+-rw-r--r-- 1 runner runner  6378731 Dec 30 01:32 EAR_DIARIO_RESERVATORIOS_2026.csv
+-rw-r--r-- 1 runner runner    53186 Dec 30 01:32 EAR_DIARIO_RESERVATORIOS_2027.csv
+-rw-r--r-- 1 runner runner    71457 Dec 30 01:32 EAR_DIARIO_SUBSISTEMA_2026.csv
+-rw-r--r-- 1 runner runner      700 Dec 30 01:32 EAR_DIARIO_SUBSISTEMA_2027.csv
+-rw-r--r-- 1 runner runner    92568 Dec 30 01:32 ENA_DIARIO_SUBSISTEMA_2026.csv
+-rw-r--r-- 1 runner runner      888 Dec 30 01:32 ENA_DIARIO_SUBSISTEMA_2027.csv
+-rw-r--r-- 1 runner runner 67772533 Dec 30 01:32 GERACAO_USINA-2_2026_12.csv
+-rw-r--r-- 1 runner runner  6563106 Dec 30 01:32 GERACAO_USINA-2_2027_01.csv
+-rw-r--r-- 1 runner runner  2085272 Dec 30 01:32 INTERCAMBIO_NACIONAL_2026.csv
+-rw-r--r-- 1 runner runner    17260 Dec 30 01:32 INTERCAMBIO_NACIONAL_2027.csv
++ ONS_DIR=mock
++ HOJE=2027-01-04
++ python3 atualizador/atualiza.py
+anos lidos: [2026, 2027]
+período 2026-01-04 a 2027-01-03, 365 dias; carga 82491 MW médios; usinas 82362 de 82492 MW
+  usinas do ONS que ainda não estão no mapa: [('MGRIA1', 10)]
+arquivos alterados: sistema, geracao, hidro, usinas, reservatorios
++ python3 -
+2026-01-04 365 2026-11-05 {'day': 365, 'hr': 60, 'mon': 325, 'eh': 325} {'N>NE': 365, 'N>SE': 365, 'NE>SE': 365, 'S>SE': 365} [[50490, 9926, 13928, 17684, 91934], [47009, 10542, 13797, 16138, 87485]] [59.0, 61.9, 61.9] [61.5, 61.6, 61.7, 61.8] [[72040.0, 151.0], [72226.0, 152.0]]
+:366,2025:1490:365,2026:1968:365,2027:1270:3 :62.8,2026-11:53.9,2026-12:54.2,2027-01:53.6 365 .5,54.4,54.4,54.2,54,53.8,53.6
+365 ['58', '32', '56', '60', '27'] ['58', '32', '56', '60', '27']
+['No melhor dia dos últimos 12 meses (10/09) entregou em média 94% da potência instalada, 24 horas somadas.', 'Ficou desligada em 180 dos 365 dias com registro nos últimos 12 meses: papel de reserva do sistema.', 'Ficou desligada em 330 dos 365 dias com registro nos últimos 12 meses: papel de reserva do sistema.'] [8, 64]
+Traceback (most recent call last):
+  File "<stdin>", line 6, in <module>
+KeyError: 'ear'
++ mkdir virada
++ cp data/eventos.json data/geo.json data/geracao.json data/hidro.json data/historico.json data/linhas.json data/reservatorios.json data/sistema.json data/subestacoes.json data/usinas.json virada/
++ rm -rf mock
++ cp /tmp/certo/eventos.json /tmp/certo/geo.json /tmp/certo/geracao.json /tmp/certo/hidro.json /tmp/certo/historico.json /tmp/certo/linhas.json /tmp/certo/reservatorios.json /tmp/certo/sistema.json /tmp/certo/subestacoes.json /tmp/certo/usinas.json data/
++ git add -f virada data
