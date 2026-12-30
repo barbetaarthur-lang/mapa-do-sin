@@ -21,4 +21,5 @@ t("const l=[...D.P.filter(ok)","const l=[...(S.v==='fluxo'&&D.fl?D.fl.N.filter(n
 t("const nm={P:o=>","const nm={B:o=>`Barra · ${o.kb} kV · ${o.uf}${o.cod?' · '+o.cod:''}`,P:o=>")
 t("esc(o.tipo==='L'?o.n.join(' – '):o.nome)}<small>","esc(o.tipo==='L'?o.n.join(' – '):o.tipo==='B'?nomB(o):o.nome)}<small>")
 t("${o.tipo}:${esc(o.tipo==='L'?o.i:","${o.tipo}:${esc(o.tipo==='L'||o.tipo==='B'?o.i:")
+t("function tudo(topo){","function tudo(topo){$('#q').placeholder=S.v==='fluxo'?'Buscar barra, linha ou usina':'Buscar linha ou usina';")
 open('app.js','w',encoding='utf-8').write(s)
