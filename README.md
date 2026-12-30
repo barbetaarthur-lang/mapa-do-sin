@@ -24,6 +24,7 @@ O arquivo `.github/workflows/atualiza.yml` roda `atualizador/atualiza.py` duas v
 
 - 17h07: nessa hora o ONS acaba de publicar os dados dos reservatórios
 - 19h23: o ONS publica geração, carga e intercâmbio do dia anterior por volta das 19h
+- 17h38, 19h52, 20h41, 23h13 e 6h49: horários de reserva, porque o GitHub às vezes atrasa ou descarta um disparo agendado. Sem dado novo, a execução não muda nada
 
 O balanço do ONS junta a MMGD na solar e a biomassa na térmica. O script separa as duas a partir da geração por usina: biomassa são as usinas com esse combustível no ONS ou com código de biomassa na ANEEL (o que inclui o licor negro das fábricas de celulose), e as pequenas centrais térmicas (PCT), sem combustível informado, aparecem somadas a ela.
 

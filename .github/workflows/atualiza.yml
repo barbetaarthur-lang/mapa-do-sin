@@ -4,6 +4,12 @@ on:
   schedule:
     - cron: "7 20 * * *"    # 17h07 em Brasília: reservatórios do dia
     - cron: "23 22 * * *"   # 19h23 em Brasília: geração, carga e intercâmbio do dia anterior e CMO do dia seguinte
+    # O GitHub atrasa ou descarta disparos agendados. Estes são de reserva: se não há dado novo, a execução termina sem mudar nada.
+    - cron: "38 20 * * *"   # 17h38
+    - cron: "52 22 * * *"   # 19h52
+    - cron: "41 23 * * *"   # 20h41
+    - cron: "13 2 * * *"    # 23h13
+    - cron: "49 9 * * *"    # 6h49
   workflow_dispatch:
   push:
     branches: [main]
