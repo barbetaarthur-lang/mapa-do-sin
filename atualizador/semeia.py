@@ -1,6 +1,6 @@
 import sys,json,collections,datetime as dt,os
 sys.path.insert(0,'atualizador'); import atualiza as A
-from multiprocessing import Pool
+from multiprocessing import get_context
 sis=A.le('sistema.json'); D0,DF=sis['d0'],A.iso(A.dia_(sis['d0'])+dt.timedelta(sis['n']-1)); H0=sis['hd0']
 def le(ch):
     M=collections.defaultdict(collections.Counter); N=collections.defaultdict(set); B=collections.defaultdict(lambda:collections.defaultdict(lambda:[0.0,0])); H={}; cache={}
@@ -24,7 +24,7 @@ def le(ch):
     return ch,({m:dict(v) for m,v in M.items()},{m:len(s) for m,s in N.items()},{d:sum(s/n for s,n in q.values()) for d,q in B.items()},H)
 ar=[str(y) for y in range(2000,2022)]+[f'{y}_{m:02d}' for y in range(2022,2027) for m in range(1,13)]
 M,N,B,H={},{},{},{}
-with Pool(4) as p:
+with get_context("fork").Pool(4) as p:
     for ch,r in p.imap_unordered(le,ar):
         if r is None: print('faltou',ch); continue
         M.update(r[0]); N.update(r[1]); B.update(r[2]); H.update(r[3])
