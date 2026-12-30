@@ -40,10 +40,7 @@ def grava(d,R_,PB,hb):
         if ks is None: lin.append(None); continue
         s0=NO[f_[ks[0]]][0]==M1['o'][0]; a,b=(f_[ks[0]],t_[ks[0]]) if s0 else (t_[ks[0]],f_[ks[0]]); L_=[o['lin'][q] for o in O_]
         cap=np.nansum(CAPM[ks]); lin.append(dict(p=[z[0] for z in L_],q=[z[1] for z in L_],r=[z[2] for z in L_],d=[z[3] for z in L_],g=[z[4] for z in L_] if L_[0][4] is not None else None,c=int(round(cap)) if not np.any(np.isnan(CAPM[ks])) else None,a=int(a),b=int(b),n=len(ks)))
-    J_=dict(dia=d,nos=nos,V=[o['V'] for o in O_],A=[o['A'] for o in O_],P=[o['P'] for o in O_],Q=[o['Q'] for o in O_],B=[o['B'] for o in O_],C=[o['C'] for o in O_],lin=lin,res=[o['res'] for o in O_],ref=int(REFB),cv=[int(i) for i in(nCPV,nARA,nXIN,nEMA,nTRI,nIBI,nGAR)],reg=reg)
-    for h,o in enumerate(O_):                          # reativo da referência: o que fecha o balanço da barra
-        J_['C'][h][REFB]=int(sum((x['q'][h] if x['a']==REFB else 0)+(x['r'][h] if x['b']==REFB else 0) for x in lin if x and x.get('q'))-o['Q'][REFB]-o['B'][REFB])
-    PB.pop(int(REFB),None)                             # na referência a tensão é fixa e o reativo não tem limite: a curva não vale
+    kr=int(no_alta(REFB)); J_=dict(dia=d,ver=VER,nos=nos,V=[o['V'] for o in O_],A=[o['A'] for o in O_],P=[o['P'] for o in O_],Q=[o['Q'] for o in O_],B=[o['B'] for o in O_],C=[o['C'] for o in O_],lin=lin,res=[o['res'] for o in O_],ref=dict(no=kr,nome='UHE '+nos[kr][0],cod=B[PO[REFB-nN]]['nome'],num=PO[REFB-nN],kv=float(KV[REFB]),v=[o['ref'][0] for o in O_],p=[o['ref'][1] for o in O_],q=[o['ref'][2] for o in O_]),cv=[int(i) for i in(nCPV,nARA,nXIN,nEMA,nTRI,nIBI,nGAR)],reg=reg)
     pv={}
     for u in UFS:
         hs=[o['pv'].get(u) for o in O_]; z=next((h for h in hs if h),None)
@@ -51,4 +48,4 @@ def grava(d,R_,PB,hb):
     for n,j in(('fluxo.json',J_),('pv.json',dict(uf=pv,hb=hb,barra={str(i):v for i,v in PB.items() if v}))):
         s=json.dumps(j,ensure_ascii=False,separators=(',',':')).replace('NaN','null'); json.loads(s); open(DT+n,'w',encoding='utf-8').write(s); print(n,round(len(s)/1e6,2),'MB')
     V=np.array([[x if x is not None else np.nan for x in o['V']] for o in O_])/1000; E_=np.array([[abs(a-b) for a,b in zip(o['res']['cal'],o['res']['med'])] for o in O_])
-    print('tensões de',np.nanmin(V),'a',np.nanmax(V),'pu | maior erro de intercâmbio',E_.max(),'MW | referência',nos[REFB][:2]); print('menor folga por hora',[(h,)+min((round(max(p['l'])/(max(p['l'])+p['p']),3),u) for u,p in o['pv'].items()) for h,o in enumerate(O_) if o['pv']][::4])
+    print('tensões de',np.nanmin(V),'a',np.nanmax(V),'pu | maior erro de intercâmbio',E_.max(),'MW | referência',J_['ref']['cod'],J_['ref']['num']); print('menor folga por hora',[(h,)+min((round(max(p['l'])/(max(p['l'])+p['p']),3),u) for u,p in o['pv'].items()) for h,o in enumerate(O_) if o['pv']][::4])
