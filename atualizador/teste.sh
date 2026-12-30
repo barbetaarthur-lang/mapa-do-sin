@@ -1,14 +1,7 @@
 B=https://ons-aws-prod-opendata.s3.amazonaws.com
-for p in programacao_fluxo_controlado balanco_dessem_detalhe cophi ind_qualid_dfp_regime programacao_diaria; do echo "== $p"; curl -s "$B/?list-type=2&prefix=dataset/$p/" | grep -o "<Key>[^<]*</Key><LastModified>[^<]*</LastModified>.\{0,120\}<Size>[^<]*" | sed 's/<[^>]*>/ /g;s/&quot;[^ ]*//g' | grep -v parquet | tail -5 | cut -c1-170; F=$(curl -s "$B/?list-type=2&prefix=dataset/$p/" | grep -o "<Key>[^<]*csv<" | sed 's/<Key>//;s/<//' | tail -1); [ -n "$F" ] && curl -s "$B/$F" -o x.csv && head -3 x.csv | cut -c1-600 && tail -2 x.csv | cut -c1-600; done
-F=$(curl -s "$B/?list-type=2&prefix=dataset/programacao_fluxo_controlado/" | grep -o "<Key>[^<]*csv<" | sed 's/<Key>//;s/<//' | tail -1); curl -s "$B/$F" -o f.csv; python3 - <<'P'
-import csv,collections
-R=list(csv.DictReader(open('f.csv',encoding='utf-8-sig'),delimiter=';')); print(len(R),list(R[0]))
-for c in R[0]:
-    v=collections.Counter(r[c] for r in R)
-    if len(v)<80: print(c,len(v),list(v)[:80])
-P
-curl -s "$B/dataset/linha_transmissao/LINHA_TRANSMISSAO.csv" -o l.csv; python3 - <<'P'
-import csv,collections
-R=[{k:(v or '').strip() for k,v in r.items()} for r in csv.DictReader(open('l.csv',encoding='utf-8-sig'),delimiter=';')]; A=[r for r in R if not r['dat_desativacao']]
-print(len(R),'linhas',len(A),'ativas; com barra',sum(bool(r['num_barra_de'] and r['num_barra_para']) for r in A),'com x',sum(bool(r['val_reatancia']) for r in A),'com limite',sum(bool(r['val_capacoperlongasemlimit']) for r in A)); print(collections.Counter(r['val_niveltensao_kv'] for r in A)); print(collections.Counter(r['nom_tipoderede'] for r in A))
-P
+curl -s -L -m 300 -A "mapa-do-sin/1.0 (+https://github.com/barbetaarthur-lang/mapa-do-sin)" -o epe.zip -w '%{http_code} %{size_download}\n' "https://www.epe.gov.br/sites-pt/areas-de-atuacao/energia-eletrica/Documents/Casos%20de%20Refer%c3%aancia.zip"
+mkdir -p /tmp/epe; unzip -q -o epe.zip -d /tmp/epe 2>&1 | tail -2; find /tmp/epe -type f -printf '%s %P\n' | sort -k2 | head -130 | awk '{print}' | head -40; find /tmp/epe -name "*.zip" -exec unzip -q -o {} -d /tmp/epe/z \; ; find /tmp/epe -iname "*.pwf" | wc -l; find /tmp/epe -iname "*.pwf" -printf '%f\n' | sort | head -24
+mkdir -p rede; F=$(find /tmp/epe -iname "*.pwf" | sort | head -1); echo "$F"; grep -n "^D[A-Z]\{3\}\|^[A-Z]\{4\}" "$F" | head -40; for s in DBAR DLIN DGER DELO DCBA; do echo "-- $s"; grep -a -n -A5 "^$s" "$F" | cut -c1-140 | head -6; done
+for p in capacidade-geracao usina_conjunto modalidade_usina programacao_fluxo_controlado; do echo "== $p"; curl -s "$B/?list-type=2&prefix=dataset/$p/&start-after=dataset/$p/PROGRAMACAO_FLUXO_CONTROLADO_2026_12_2" | grep -o "<Key>[^<]*csv<" | sed 's/<Key>//;s/<//' | tail -3; done
+F=$(curl -s "$B/?list-type=2&prefix=dataset/capacidade-geracao/" | grep -o "<Key>[^<]*csv<" | sed 's/<Key>//;s/<//' | tail -1); curl -s "$B/$F" | head -2 | cut -c1-900; F=$(curl -s "$B/?list-type=2&prefix=dataset/usina_conjunto/" | grep -o "<Key>[^<]*csv<" | sed 's/<Key>//;s/<//' | tail -1); curl -s "$B/$F" | head -2 | cut -c1-900
+rm -f epe.zip x.csv f.csv l.csv
