@@ -1,117 +1,320 @@
- dataset/newave_resultados_pmo/NEWAVE_RESULTADOS_MEDIA_PMO_2025_12.csv  2026-12-09T20:22:43.000Z
- dataset/newave_resultados_pmo/NEWAVE_RESULTADOS_MEDIA_PMO_2026_01.csv  2026-12-09T20:23:04.000Z
- dataset/newave_resultados_pmo/NEWAVE_RESULTADOS_MEDIA_PMO_2026_02.csv  2026-12-09T20:25:07.000Z
-('mean', 'REE', 'EARMF', 'Energia Armazenada Absoluta Final [MWmes]') 588
-('mean', 'REE', 'EARMI', 'Energia Armazenada Absoluta Inicial [MWmes]') 588
-('mean', 'REE', 'EARPF', 'Energia Armazenada Percentual Final [%]') 588
-('mean', 'REE', 'EARPI', 'Energia Armazenada Percentual Inicial [%]') 588
-('mean', 'REE', 'EDESR', 'Energia Desviada em Reservatórios [MWmes]') 588
-('mean', 'REE', 'ENAA', 'Energia Natural Afluente Absoluta [MWmes]') 588
-('mean', 'REE', 'ENAAF', "Energia Natural Afluente Absoluta em Fio d'Água [MWmes]") 588
-('mean', 'REE', 'ENAAR', 'Energia Natural Afluente Absoluta em Reservatórios [MWmes]') 588
-('mean', 'REE', 'EVER', 'Energia Vertida [MWmes]') 588
-('mean', 'REE', 'EVERF', "Energia Vertida em Fio d'Água [MWmes]") 588
-('mean', 'REE', 'EVERR', 'Energia Vertida em Reservatórios [MWmes]') 588
-('mean', 'REE', 'GHID', 'Geração Hidráulica [MWmes]') 2352
-('mean', 'REE', 'GHIDF', "Geração Hidráulica em Fio d'Água [MWmes]") 588
-('mean', 'REE', 'GHIDR', 'Geração Hidráulica em Reservatórios [MWmes]') 2352
-('mean', 'REE', 'QAFL', 'Vazão Afluente [m3/s]') 588
-('mean', 'REE', 'QDEF', 'Vazão Defluente [m3/s]') 2352
-('mean', 'REE', 'QDES', 'Vazão Desviada [m3/s]') 2352
-('mean', 'REE', 'QINC', 'Vazão Incremental [m3/s]') 588
-('mean', 'REE', 'QTUR', 'Vazão Turbinada [m3/s]') 2352
-('mean', 'REE', 'QVER', 'Vazão Vertida [m3/s]') 2352
-('mean', 'REE', 'VAFL', 'Volume Afluente [hm3]') 588
-('mean', 'REE', 'VAGUA', 'Valor da Água [R$/MWh]') 588
-('mean', 'REE', 'VARMF', 'Volume Armazenado Absoluto Final [hm3]') 539
-('mean', 'REE', 'VARMI', 'Volume Armazenado Absoluto Inicial [hm3]') 539
-('mean', 'REE', 'VDEF', 'Volume Defluente [hm3]') 2352
-('mean', 'REE', 'VDES', 'Volume Desviado [hm3]') 2352
-('mean', 'REE', 'VEVP', 'Volume Evaporado [hm3]') 588
-('mean', 'REE', 'VINC', 'Volume Incremental [hm3]') 588
-('mean', 'REE', 'VTUR', 'Volume Turbinado [hm3]') 2352
-('mean', 'REE', 'VVER', 'Volume Vertido [hm3]') 2352
-('mean', 'SBM', 'CDEF', 'Custo de Déficit [10^6 R$]') 245
-('mean', 'SBM', 'CFU', 'Custo Futuro [10^6 R$]') 49
-('mean', 'SBM', 'CMO', 'Custo Marginal de Operação [R$/MWh]') 784
-('mean', 'SBM', 'COP', 'Custo de Operação [10^6 R$]') 49
-('mean', 'SBM', 'CTER', 'Custo de Geração Térmica [10^6 R$]') 245
-('mean', 'SBM', 'CTO', 'Custo Total [10^6 R$]') 49
-('mean', 'SBM', 'DEF', 'Déficit [MWmes]') 980
-('mean', 'SBM', 'EARMF', 'Energia Armazenada Absoluta Final [MWmes]') 245
-('mean', 'SBM', 'EARMI', 'Energia Armazenada Absoluta Inicial [MWmes]') 245
-('mean', 'SBM', 'EARPF', 'Energia Armazenada Percentual Final [%]') 245
-('mean', 'SBM', 'EARPI', 'Energia Armazenada Percentual Inicial [%]') 245
-('mean', 'SBM', 'EDESR', 'Energia Desviada em Reservatórios [MWmes]') 245
-('mean', 'SBM', 'ENAA', 'Energia Natural Afluente Absoluta [MWmes]') 245
-('mean', 'SBM', 'ENAAF', "Energia Natural Afluente Absoluta em Fio d'Água [MWmes]") 245
-('mean', 'SBM', 'ENAAR', 'Energia Natural Afluente Absoluta em Reservatórios [MWmes]') 245
-('mean', 'SBM', 'EVER', 'Energia Vertida [MWmes]') 245
-('mean', 'SBM', 'EVERF', "Energia Vertida em Fio d'Água [MWmes]") 245
-('mean', 'SBM', 'EVERR', 'Energia Vertida em Reservatórios [MWmes]') 245
-('mean', 'SBM', 'GHID', 'Geração Hidráulica [MWmes]') 980
-('mean', 'SBM', 'GHIDF', "Geração Hidráulica em Fio d'Água [MWmes]") 245
-('mean', 'SBM', 'GHIDR', 'Geração Hidráulica em Reservatórios [MWmes]') 980
-('mean', 'SBM', 'GTER', 'Geração Térmica [MWmes]') 980
-('mean', 'SBM', 'GUNS', 'Geração de Usinas Não Simuladas [MWmes]') 980
-('mean', 'SBM', 'MERL', 'Mercado de Energia Líquido [MWmes]') 245
-('mean', 'SBM', 'QAFL', 'Vazão Afluente [m3/s]') 245
-('mean', 'SBM', 'QDEF', 'Vazão Defluente [m3/s]') 980
-('mean', 'SBM', 'QDES', 'Vazão Desviada [m3/s]') 980
-('mean', 'SBM', 'QINC', 'Vazão Incremental [m3/s]') 245
-('mean', 'SBM', 'QTUR', 'Vazão Turbinada [m3/s]') 980
-('mean', 'SBM', 'QVER', 'Vazão Vertida [m3/s]') 980
-('mean', 'SBM', 'VAFL', 'Volume Afluente [hm3]') 245
-('mean', 'SBM', 'VARMF', 'Volume Armazenado Absoluto Final [hm3]') 245
-('mean', 'SBM', 'VARMI', 'Volume Armazenado Absoluto Inicial [hm3]') 245
-('mean', 'SBM', 'VDEF', 'Volume Defluente [hm3]') 980
-('mean', 'SBM', 'VDES', 'Volume Desviado [hm3]') 980
-('mean', 'SBM', 'VEVP', 'Volume Evaporado [hm3]') 245
-('mean', 'SBM', 'VINC', 'Volume Incremental [hm3]') 245
-('mean', 'SBM', 'VTUR', 'Volume Turbinado [hm3]') 980
-('mean', 'SBM', 'VVER', 'Volume Vertido [hm3]') 980
-('mean', 'SBP', 'INT', 'Intercâmbio de Energia [MWmes]') 1960
-('mean', 'UHE', 'GHID', 'Geração Hidráulica [MWmes]') 33516
-('mean', 'UHE', 'HJUS', 'Cota de Jusante [m]') 33516
-('mean', 'UHE', 'HLIQ', 'Queda Líquida [m]') 33516
-('mean', 'UHE', 'HMON', 'Cota de Montante [m]') 8379
-('mean', 'UHE', 'QAFL', 'Vazão Afluente [m3/s]') 8379
-('mean', 'UHE', 'QDEF', 'Vazão Defluente [m3/s]') 33516
-('mean', 'UHE', 'QDES', 'Vazão Desviada [m3/s]') 33516
-('mean', 'UHE', 'QINC', 'Vazão Incremental [m3/s]') 8379
-('mean', 'UHE', 'QTUR', 'Vazão Turbinada [m3/s]') 33516
-('mean', 'UHE', 'QVER', 'Vazão Vertida [m3/s]') 33516
-('mean', 'UHE', 'VAFL', 'Volume Afluente [hm3]') 8379
-('mean', 'UHE', 'VAGUA', 'Valor da Água [R$/hm3]') 8379
-('mean', 'UHE', 'VAGUAI', 'Valor da Água Incremental [R$/hm3]') 3528
-('mean', 'UHE', 'VARMF', 'Volume Armazenado Absoluto Final [hm3]') 3528
-('mean', 'UHE', 'VARMI', 'Volume Armazenado Absoluto Inicial [hm3]') 3528
-('mean', 'UHE', 'VARPF', 'Volume Armazenado Percentual Final [%]') 8379
-('mean', 'UHE', 'VARPI', 'Volume Armazenado Percentual Inicial [%]') 8379
-('mean', 'UHE', 'VDEF', 'Volume Defluente [hm3]') 33516
-('mean', 'UHE', 'VDES', 'Volume Desviado [hm3]') 33516
-('mean', 'UHE', 'VEVP', 'Volume Evaporado [hm3]') 8379
-('mean', 'UHE', 'VINC', 'Volume Incremental [hm3]') 8379
-('mean', 'UHE', 'VTUR', 'Volume Turbinado [hm3]') 33516
-('mean', 'UHE', 'VVER', 'Volume Vertido [hm3]') 33516
-('mean', 'UTE', 'GTER', 'Geração Térmica [MWmes]') 32732
-[('REE', 'BMONTE', 'ENAAF'), ('REE', 'BMONTE', 'EVERF'), ('REE', 'BMONTE', 'GHIDF'), ('REE', 'BMONTE', 'VAGUA'), ('REE', 'IGUACU', 'ENAAF'), ('REE', 'IGUACU', 'EVERF'), ('REE', 'IGUACU', 'GHIDF'), ('REE', 'IGUACU', 'VAGUA'), ('REE', 'ITAIPU', 'ENAAF'), ('REE', 'ITAIPU', 'EVERF'), ('REE', 'ITAIPU', 'GHIDF'), ('REE', 'ITAIPU', 'VAGUA'), ('REE', 'MADEIRA', 'ENAAF'), ('REE', 'MADEIRA', 'EVERF'), ('REE', 'MADEIRA', 'GHIDF'), ('REE', 'MADEIRA', 'VAGUA'), ('REE', 'MAN-AP', 'ENAAF'), ('REE', 'MAN-AP', 'EVERF'), ('REE', 'MAN-AP', 'GHIDF'), ('REE', 'MAN-AP', 'VAGUA'), ('REE', 'NORDESTE', 'ENAAF'), ('REE', 'NORDESTE', 'EVERF'), ('REE', 'NORDESTE', 'GHIDF'), ('REE', 'NORDESTE', 'VAGUA'), ('REE', 'NORTE', 'ENAAF'), ('REE', 'NORTE', 'EVERF'), ('REE', 'NORTE', 'GHIDF'), ('REE', 'NORTE', 'VAGUA'), ('REE', 'PARANA', 'ENAAF'), ('REE', 'PARANA', 'EVERF'), ('REE', 'PARANA', 'GHIDF'), ('REE', 'PARANA', 'VAGUA'), ('REE', 'PRNPANEMA', 'ENAAF'), ('REE', 'PRNPANEMA', 'EVERF'), ('REE', 'PRNPANEMA', 'GHIDF'), ('REE', 'PRNPANEMA', 'VAGUA'), ('REE', 'SUDESTE', 'ENAAF'), ('REE', 'SUDESTE', 'EVERF'), ('REE', 'SUDESTE', 'GHIDF'), ('REE', 'SUDESTE', 'VAGUA'), ('REE', 'SUL', 'ENAAF'), ('REE', 'SUL', 'EVERF'), ('REE', 'SUL', 'GHIDF'), ('REE', 'SUL', 'VAGUA'), ('REE', 'TPIRES', 'ENAAF'), ('REE', 'TPIRES', 'EVERF'), ('REE', 'TPIRES', 'GHIDF'), ('REE', 'TPIRES', 'VAGUA'), ('SBM', 'NORDESTE', 'CMO'), ('SBM', 'NORDESTE', 'ENAAF'), ('SBM', 'NORDESTE', 'EVERF'), ('SBM', 'NORDESTE', 'GHIDF'), ('SBM', 'NORTE', 'CMO'), ('SBM', 'NORTE', 'ENAAF'), ('SBM', 'NORTE', 'EVERF'), ('SBM', 'NORTE', 'GHIDF'), ('SBM', 'SIN', 'ENAAF'), ('SBM', 'SIN', 'EVERF'), ('SBM', 'SIN', 'GHIDF'), ('SBM', 'SUDESTE', 'CMO')]
-SUDESTE [('2026-12', 12.4), ('2027-01', 5.0), ('2027-02', 1.0), ('2027-03', 0.5), ('2027-04', 1.2), ('2027-05', 2.1), ('2027-06', 5.9), ('2027-07', 20.3), ('2027-08', 57.9), ('2027-09', 73.2), ('2027-10', 65.7), ('2027-11', 28.2), ('2027-12', 19.3), ('2028-01', 15.4), ('2028-02', 9.8), ('2028-03', 6.3), ('2028-04', 10.4), ('2028-05', 8.6), ('2028-06', 51.9), ('2028-07', 112.0), ('2028-08', 156.5), ('2028-09', 152.9), ('2028-10', 133.2), ('2028-11', 107.9), ('2028-12', 76.8), ('2029-01', 63.5)]
-SUL [('2026-12', 12.4), ('2027-01', 5.0), ('2027-02', 1.0), ('2027-03', 0.6), ('2027-04', 1.3), ('2027-05', 2.2), ('2027-06', 5.9), ('2027-07', 20.3), ('2027-08', 57.9), ('2027-09', 73.2), ('2027-10', 64.6), ('2027-11', 28.2), ('2027-12', 19.3), ('2028-01', 16.1), ('2028-02', 11.4), ('2028-03', 9.2), ('2028-04', 12.9), ('2028-05', 9.3), ('2028-06', 52.0), ('2028-07', 112.1), ('2028-08', 156.5), ('2028-09', 152.9), ('2028-10', 133.2), ('2028-11', 108.1), ('2028-12', 77.6), ('2029-01', 69.1)]
-NORDESTE [('2026-12', 12.4), ('2027-01', 5.0), ('2027-02', 1.0), ('2027-03', 0.5), ('2027-04', 1.2), ('2027-05', 2.1), ('2027-06', 5.9), ('2027-07', 20.3), ('2027-08', 57.9), ('2027-09', 73.2), ('2027-10', 65.7), ('2027-11', 28.2), ('2027-12', 19.3), ('2028-01', 15.4), ('2028-02', 9.5), ('2028-03', 6.1), ('2028-04', 10.4), ('2028-05', 8.5), ('2028-06', 51.9), ('2028-07', 112.0), ('2028-08', 156.3), ('2028-09', 152.8), ('2028-10', 133.2), ('2028-11', 107.9), ('2028-12', 76.5), ('2029-01', 62.3)]
-NORTE [('2026-12', 12.4), ('2027-01', 5.0), ('2027-02', 1.0), ('2027-03', 0.5), ('2027-04', 1.2), ('2027-05', 2.1), ('2027-06', 5.9), ('2027-07', 20.3), ('2027-08', 57.9), ('2027-09', 73.2), ('2027-10', 65.7), ('2027-11', 28.2), ('2027-12', 19.3), ('2028-01', 15.4), ('2028-02', 9.5), ('2028-03', 6.1), ('2028-04', 10.4), ('2028-05', 8.5), ('2028-06', 51.9), ('2028-07', 112.0), ('2028-08', 156.3), ('2028-09', 152.8), ('2028-10', 133.2), ('2028-11', 107.9), ('2028-12', 76.5), ('2029-01', 62.3)]
-04/11 [('00', 57.31), ('18', 398.43), ('19', 404.39), ('20', 394.2), ('21', 220.67)] 109.87
-SE [('01', 242.4), ('02', 332.49), ('03', 322.74), ('04', 258.83), ('05', 184.31), ('06', 189.31), ('07', 132.56), ('08', 138.98), ('09', 113.42), ('10', 80.43), ('11', 100.77), ('12', 77.42)]
-S [('01', 250.54), ('02', 352.92), ('03', 462.1), ('04', 313.38), ('05', 209.46), ('06', 196.06), ('07', 125.44), ('08', 137.13), ('09', 110.02), ('10', 80.4), ('11', 86.32), ('12', 77.21)]
-NE [('01', 221.02), ('02', 330.87), ('03', 257.75), ('04', 188.85), ('05', 142.05), ('06', 179.71), ('07', 129.98), ('08', 131.68), ('09', 105.62), ('10', 81.21), ('11', 87.21), ('12', 77.05)]
-N [('01', 230.8), ('02', 331.12), ('03', 246.94), ('04', 181.75), ('05', 146.83), ('06', 187.8), ('07', 137.28), ('08', 158.86), ('09', 122.66), ('10', 94.96), ('11', 108.8), ('12', 88.24)]
-dias acima do teto estrutural [('S', '2026-03-04', 887), ('S', '2026-03-05', 919)]
-2026-01-01 2026-12-30 359
-faltam ['2026-01-21', '2026-05-30', '2026-08-09', '2026-09-05', '2026-12-06']
-== semanas
-SE;SUDESTE;2026-01-02;163.88;162.82;164.14;166.44
-SE;SUDESTE;2026-01-09;119.10;117.98;119.65;120.16
-SE;SUDESTE;2026-01-16;296.18;293.89;296.38;300.56
-SE;SUDESTE;2026-01-23;323.80;320.33;325.49;327.02
-SE;SUDESTE;2026-01-30;308.90;297.48;314.89;318.49
-Wed Dec 30 01:55:27 UTC 2026
+#### RELATORIO-PMO-24_10_26%20a%2030_10_26 -> 200 1494212 application/pdf
+14:      Os valores médios semanais do Custo Marginal de Operação – CMO dos subsistemas do SIN sofreram
+15-      as seguintes alterações em relação à semana anterior:
+16-                •    SE/CO: de R$ 15,09/MWh para R$ 13,95/MWh
+17-                •    Sul: de R$ 1,58/MWh para R$ 11,95/MWh
+18-                •    Nordeste: de R$ 15,09/MWh para R$ 13,95/MWh
+19-                •    Norte: de R$ 461,46/MWh para R$ 289,25/MWh
+20-      Desde o dia 01/01/2020, o despacho por ordem de mérito é indicado diariamente pelos resultados do
+21-      modelo DESSEM. Assim, o despacho por ordem de mérito semanal, conforme publicado nesse
+22-      documento, tem caráter apenas informativo. Da mesma forma, desde o dia 01/01/2021, a formação
+23-      de preço deixou o formato semanal/patamar de carga e passou a ser horário, de acordo também com
+24-      os resultados do modelo DESSEM.
+28-2.    NOTÍCIAS
+29-      Nos dias 29 e 30 de outubro será realizada a reunião de elaboração do PMO de Novembro de 2026,
+30-      com transmissão ao vivo através do site do ONS.
+33-3.    INFORMAÇÕES CONJUNTURAIS PARA ELABORAÇÃO DO PMO
+34-3.1.1. Condições antecedentes
+35-      No início da semana, a atuação de uma frente estacionária no litoral sul da Bahia, configurou o primeiro
+36-      episódio da Zona de Convergência do Atlântico Sul, organizando a precipitação nas bacias das Regiões
+37-      Nordeste e Norte. No final da semana, a atuação de áreas de instabilidade na Região Sul e Sudeste,
+38-      ocasiona precipitação nas bacias dessas regiões. Com essa configuração, a precipitação ficou entre a
+39-      média e acima da média nas bacias dos rios São Francisco e Tocantins e entre a média e inferior a
+40-      média nas demais bacias de interesse do Sistema Interligado Nacional (SIN) (Figura 1).
+--
+730:4.2.   Custo Marginal de Operação – CMO
+731-       A figura a seguir apresenta os Custos Marginais de Operação, em valores médios semanais, para as
+732-       semanas operativas deste mês.
+733-                                                    Figura 17 – CMO em valores médios
+735-                                                                                  CMO
+736-                       500
+737-                       450
+738-                       400
+739-                       350
+742-           R$/MWh
+743-                       300
+744-                       250
+745-                       200
+746-                       150
+747-                       100
+748-                       050
+749-                       000
+750-                                  Sem1                 Sem2                Sem3                Sem4                 Sem5                Sem6
+751-                    Sudeste      42,43                24,92                25,20              15,09                13,95                12,27
+752-                    Sul          42,43                  5,02               13,10                1,58               11,95                10,46
+753-                    Nordeste     42,43                24,92                25,20              15,09                13,95                12,27
+754-                    Norte        461,46               289,25              289,25              461,46               289,25              289,25
+#### RELATORIO-PMO-03_10_26%20a%2009_10_26 -> 200 1318663 application/pdf
+16-      as seguintes alterações em relação à semana anterior:
+17-                •    SE/CO: de R$ 42,43/MWh para R$ 24,92/MWh
+18-                •    Sul: de R$ 42,43/MWh para R$ 5,02/MWh
+19-                •    Nordeste: de R$ 42,43/MWh para R$ 24,92/MWh
+20-                •    Norte: de R$ 461,46/MWh para R$ 289,25/MWh
+21-      Desde o dia 01/01/2020, o despacho por ordem de mérito é indicado diariamente pelos resultados do
+22-      modelo DESSEM. Assim, o despacho por ordem de mérito semanal, conforme publicado nesse
+23-      documento, tem caráter apenas informativo. Da mesma forma, desde o dia 01/01/2021, a formação
+24-      de preço deixou o formato semanal/patamar de carga e passou a ser horário, de acordo também com
+25-      os resultados do modelo DESSEM.
+29-2.    NOTÍCIAS
+30-      Nos dias 29 e 30 de outubro será realizada a reunião de elaboração do PMO de Novembro de 2026,
+31-      com transmissão ao vivo através do site do ONS.
+34-3.    INFORMAÇÕES CONJUNTURAIS PARA ELABORAÇÃO DO PMO
+35-3.1.1. Condições antecedentes
+36-      A atuação de áreas de instabilidade nas Regiões Sul, Sudeste, Centro-Oeste e Norte e o avanço de uma
+37-      frente fria pelas Regiões Sul e Sudeste no decorrer da semana ocasionaram precipitação superior à
+38-      média nas bacias dos rios Uruguai e Jacuí, próxima a média nas bacias dos rios Iguaçu, Paranapanema
+39-      e na incremental a UHE Itaipu e entre a média e inferior à média nas bacias demais bacias do Sudeste,
+40-      Centro-Oeste e Norte (Figura 1).
+--
+731:4.2.   Custo Marginal de Operação – CMO
+732-       A figura a seguir apresenta os Custos Marginais de Operação, em valores médios semanais, para as
+733-       semanas operativas deste mês.
+734-                                                    Figura 17 – CMO em valores médios
+736-                                                                                  CMO
+737-                          500
+738-                          450
+739-                          400
+740-                          350
+743-              R$/MWh
+744-                          300
+745-                          250
+746-                          200
+747-                          150
+748-                          100
+749-                          050
+750-                          000
+751-                                     Sem1               Sem2               Sem3                Sem4               Sem5               Sem6
+752-                       Sudeste      42,43              24,92               25,22              26,93              26,62               24,06
+753-                       Sul          42,43                5,02               3,90                7,93             18,49               23,28
+754-                       Nordeste     42,43              24,92               25,22              26,93              26,62               24,06
+755-                       Norte        461,46             289,25             289,25              289,25             289,25             289,25
+757-       A tabela a seguir apresenta o custo marginal de operação, por subsistema e patamar de carga, para a
+758-       próxima semana operativa.
+#### RELATORIO-PMO-19_12_26%20a%2025_12_26 -> 200 1334051 application/pdf
+14:      Os valores médios semanais do Custo Marginal de Operação – CMO dos subsistemas do SIN sofreram
+15-      as seguintes alterações em relação à semana anterior:
+16-                •    SE/CO: de R$ 2,70/MWh para R$ 0,00/MWh
+17-                •    Sul: de R$ 2,70/MWh para R$ 0,00/MWh
+18-                •    Nordeste: de R$ 2,70/MWh para R$ 0,00/MWh
+19-                •    Norte: manteve-se em R$ 289,25/MWh
+20-      Desde o dia 01/01/2020, o despacho por ordem de mérito é indicado diariamente pelos resultados do
+21-      modelo DESSEM. Assim, o despacho por ordem de mérito semanal, conforme publicado nesse
+22-      documento, tem caráter apenas informativo. Da mesma forma, desde o dia 01/01/2021, a formação
+23-      de preço deixou o formato semanal/patamar de carga e passou a ser horário, de acordo também com
+24-      os resultados do modelo DESSEM.
+28-2.    NOTÍCIAS
+30-      Nos dias 22 e 23 de dezembro será realizada a reunião de elaboração do PMO de Janeiro de 2027, com
+31-      transmissão ao vivo através do site do ONS.
+34-3.    INFORMAÇÕES CONJUNTURAIS PARA ELABORAÇÃO DO PMO
+35-3.1.1. Condições antecedentes
+36-      A passagem de uma frente fria pelas Regiões Sul e Sudeste e a atuação de áreas de instabilidade nas
+37-      Regiões Sul, Sudeste e Centro-Oeste ocasionaram precipitação superior à média nas bacias dos rios
+38-      Uruguai, Iguaçu, Paranapanema, Paraná e Tietê, e entre a média e abaixo da média nas demais bacias
+39-      de interesse do SIN (Figura 1).
+--
+724:4.2.   Custo Marginal de Operação – CMO
+725-       A figura a seguir apresenta os Custos Marginais de Operação, em valores médios semanais, para as
+726-       semanas operativas deste mês.
+727-                                                    Figura 17 – CMO em valores médios
+729-                                                                                  CMO
+730-                              350
+732-                              300
+734-                              250
+737-                  R$/MWh
+738-                              200
+740-                              150
+742-                              100
+744-                              050
+746-                              000
+747-                                         Sem1                  Sem2                  Sem3                  Sem4                  Sem5
+748-                           Sudeste        8,48                  3,37                  2,70                  0,00                  0,00
+749-                           Sul            8,48                  3,37                  2,70                  0,00                  0,00
+750-                           Nordeste       8,48                  3,37                  2,70                  0,00                  0,00
+751-                           Norte        289,25                289,25                289,25                289,25                289,25
+#### RELATORIO-PMO-26_12_26%20a%2001_01_27 -> 200 1710624 application/pdf
+18:      Os valores médios semanais do Custo Marginal de Operação – CMO dos subsistemas do SIN sofreram
+19-      as seguintes alterações em relação à semana anterior:
+20-                •    SE/CO: de R$ 0,00/MWh para R$ 0,06/MWh
+21-                •    Sul: de R$ 0,00/MWh para R$ 0,06/MWh
+22-                •    Nordeste: de R$ 0,00/MWh para R$ 0,06/MWh
+23-                •    Norte: de R$ 289,25/MWh para R$ 302,64/MWh
+24-      Desde o dia 01/01/2020, o despacho por ordem de mérito é indicado diariamente pelos resultados do
+25-      modelo DESSEM. Assim, o despacho por ordem de mérito semanal, conforme publicado nesse
+26-      documento, tem caráter apenas informativo. Da mesma forma, desde o dia 01/01/2021, a formação
+27-      de preço deixou o formato semanal/patamar de carga e passou a ser horário, de acordo também com
+28-      os resultados do modelo DESSEM.
+32-2.    NOTÍCIAS
+33-      Nos dias 28 e 29 de janeiro será realizada a reunião de elaboração do PMO de Fevereiro de 2027, com
+34-      transmissão ao vivo através do site do ONS.
+37-3.    INFORMAÇÕES CONJUNTURAIS PARA ELABORAÇÃO DO PMO
+38-3.1.1. Condições antecedentes
+39-      No mês de dezembro, a passagem de frentes frias e a atuação de áreas de instabilidade pelas Regiões
+40-      Sul e Sudeste e pelo Mato Grosso do Sul favoreceram a ocorrência de precipitação acima da média nas
+41-      bacias dos rios da Região Sul, Paranapanema, Tietê e Grande e no trecho incremental a UHE Itaipu.
+42-      Nas demais bacias de interesse do SIN, a chuva ocorreu de forma irregular e os totais foram inferiores
+43-      à média mensal climatológica (Figura 1).
+--
+787:4.2.   Custo Marginal de Operação – CMO
+788-       A figura a seguir apresenta os Custos Marginais de Operação, em valores médios semanais, para as
+789-       semanas operativas deste mês.
+790-                                                    Figura 19 – CMO em valores médios
+792-                                                                                  CMO
+793-                          350
+794-                          300
+795-                          250
+798-              R$/MWh
+799-                          200
+800-                          150
+801-                          100
+802-                          050
+803-                          000
+804-                                     Sem1               Sem2               Sem3                Sem4               Sem5               Sem6
+805-                       Sudeste        0,06               0,11               0,13                0,12               0,09               0,15
+806-                       Sul            0,06               0,11               0,13                0,12               0,09               0,15
+807-                       Nordeste       0,06               0,11               0,13                0,12               0,09               0,15
+808-                       Norte        302,64             302,64             302,64              302,64             302,64             302,64
+810-       A tabela a seguir apresenta o custo marginal de operação, por subsistema e patamar de carga, para a
+811-       próxima semana operativa.
+#### RELATORIO-PMO-26_12_26%20a%2001_01_2027 -> 404 732 text/html
+#### RELATORIO-PMO-02_01_27%20a%2008_01_27 -> 404 730 text/html
+#### RELATORIO-PMO-05_12_26%20a%2011_12_26 -> 200 1279012 application/pdf
+14:      Os valores médios semanais do Custo Marginal de Operação – CMO dos subsistemas do SIN sofreram
+15-      as seguintes alterações em relação à semana anterior:
+16-                •    SE/CO: de R$ 8,48/MWh para R$ 3,37/MWh
+17-                •    Sul: de R$ 8,48/MWh para R$ 3,37/MWh
+18-                •    Nordeste: de R$ 8,48/MWh para R$ 3,37/MWh
+19-                •    Norte: manteve-se em R$ 289,25/MWh
+20-      Desde o dia 01/01/2020, o despacho por ordem de mérito é indicado diariamente pelos resultados do
+21-      modelo DESSEM. Assim, o despacho por ordem de mérito semanal, conforme publicado nesse
+22-      documento, tem caráter apenas informativo. Da mesma forma, desde o dia 01/01/2021, a formação
+23-      de preço deixou o formato semanal/patamar de carga e passou a ser horário, de acordo também com
+24-      os resultados do modelo DESSEM.
+28-2.    NOTÍCIAS
+29-      Nos dias 22 e 23 de dezembro será realizada a reunião de elaboração do PMO de Janeiro de 2027, com
+30-      transmissão ao vivo através do site do ONS.
+33-3.    INFORMAÇÕES CONJUNTURAIS PARA ELABORAÇÃO DO PMO
+34-3.1.1. Condições antecedentes
+35-      A passagem de uma frente fria pelas Regiões Sul e Sudeste e a atuação de áreas de instabilidade nas
+36-      Regiões Sul, Sudeste e Centro-Oeste ocasionaram precipitação superior à média nas bacias dos rios
+37-      Tietê, Grande e nos trechos boliviano e peruano do Madeira, e próximo da média nas demais bacias
+38-      de interesse do SIN (Figura 1).
+--
+743:4.2.   Custo Marginal de Operação – CMO
+744-       A figura a seguir apresenta os Custos Marginais de Operação, em valores médios semanais, para as
+745-       semanas operativas deste mês.
+746-                                                    Figura 17 – CMO em valores médios
+748-                                                                                  CMO
+749-                          350
+751-                          300
+753-                          250
+756-              R$/MWh
+757-                          200
+759-                          150
+761-                          100
+763-                          050
+765-                          000
+766-                                       Sem1                   Sem2                   Sem3                   Sem4                   Sem5
+767-                       Sudeste          8,48                   3,37                   5,67                   1,02                   0,87
+768-                       Sul              8,48                   3,37                   5,67                   1,02                   0,87
+769-                       Nordeste         8,48                   3,37                   5,67                   1,02                   0,87
+770-                       Norte          289,25                 289,25                 289,25                 289,25                 289,25
+#### Informe%20do%20PMO%20-%20SET_2026%20-%20RV2 -> 200 724341 application/pdf
+25:2.   CUSTO MARGINAL DE OPERAÇÃO – CMO (VALOR ESPERADO DA PREVISÃO DE AFLUÊNCIAS)
+30-      O conteúdo desta publicação foi produzido pelo ONS com base em dados e informações de conhecimento público. É de responsabilidade exclusiva dos agentes
+31-      e demais interessados a obtenção de outros dados e informações, a realização de análises, estudos e avaliações para fins de tomada de decisões, definição de
+32-      estratégias de atuação, assunção de compromissos e obrigações e quaisquer outras finalidades, em qualquer tempo e sob qualquer condição. É proibida a
+33-      reprodução ou utilização total ou parcial do presente sem a identificação da fonte.
+34-                                                           IPMO – Informe do Programa Mensal de Operação
+35-                                         PMO de Setembro 2026 | Semana Operativa de 12/09/2026 a 18/09/2026
+39-3.   ENERGIA NATURAL AFLUENTE - ENA E ARMAZENAMENTO PARA O FINAL DO MÊS
+44-4.   PREVISÃO DE CARGA COM MMGD
+49-     Este informativo é publicado após a etapa de consolidação dos dados e resultados do PMO e suas Revisões.
+50-                                                           IPMO – Informe do Programa Mensal de Operação
+51-                                         PMO de Setembro 2026 | Semana Operativa de 12/09/2026 a 18/09/2026
+#### Informe%20do%20PMO%20-%20DEZ_2026%20-%20RV3 -> 200 697759 application/pdf
+25:2.   CUSTO MARGINAL DE OPERAÇÃO – CMO (VALOR ESPERADO DA PREVISÃO DE AFLUÊNCIAS)
+30-      O conteúdo desta publicação foi produzido pelo ONS com base em dados e informações de conhecimento público. É de responsabilidade exclusiva dos agentes
+31-      e demais interessados a obtenção de outros dados e informações, a realização de análises, estudos e avaliações para fins de tomada de decisões, definição de
+32-      estratégias de atuação, assunção de compromissos e obrigações e quaisquer outras finalidades, em qualquer tempo e sob qualquer condição. É proibida a
+33-      reprodução ou utilização total ou parcial do presente sem a identificação da fonte.
+34-                                                           IPMO – Informe do Programa Mensal de Operação
+35-                                         PMO de Dezembro 2026 | Semana Operativa de 19/12/2026 a 25/12/2026
+39-3.   ENERGIA NATURAL AFLUENTE - ENA E ARMAZENAMENTO PARA O FINAL DO MÊS
+44-4. PREVISÃO DE CARGA COM MMGD
+49-     Este informativo é publicado após a etapa de consolidação dos dados e resultados do PMO e suas Revisões.
+50-                                                            IPMO – Informe do Programa Mensal de Operação
+51-                                          PMO de Dezembro 2026 | Semana Operativa de 19/12/2026 a 25/12/2026
+#### Informe%20do%20PMO%20-%20JAN_2027%20-%20RV0 -> 200 694162 application/pdf
+25:2.   CUSTO MARGINAL DE OPERAÇÃO – CMO (VALOR ESPERADO DA PREVISÃO DE AFLUÊNCIAS)
+30-      O conteúdo desta publicação foi produzido pelo ONS com base em dados e informações de conhecimento público. É de responsabilidade exclusiva dos agentes
+31-      e demais interessados a obtenção de outros dados e informações, a realização de análises, estudos e avaliações para fins de tomada de decisões, definição de
+32-      estratégias de atuação, assunção de compromissos e obrigações e quaisquer outras finalidades, em qualquer tempo e sob qualquer condição. É proibida a
+33-      reprodução ou utilização total ou parcial do presente sem a identificação da fonte.
+34-                                                            IPMO – Informe do Programa Mensal de Operação
+35-                                         PMO de Janeiro de 2027 | Semana Operativa de 26/12/2026 a 01/01/2027
+39-3.   ENERGIA NATURAL AFLUENTE - ENA E ARMAZENAMENTO PARA O FINAL DO MÊS
+44-4.   PREVISÃO DE CARGA COM MMGD
+49-     Este informativo é publicado após a etapa de consolidação dos dados e resultados do PMO e suas Revisões.
+50-                                                             IPMO – Informe do Programa Mensal de Operação
+51-                                          PMO de Janeiro de 2027 | Semana Operativa de 26/12/2026 a 01/01/2027
+== valor da agua
+2026-12 SUDESTE 0_Média 0.0
+2027-02 SUDESTE 0_Média 0.0
+2027-06 SUDESTE 0_Média 0.0
+2027-09 SUDESTE 0_Média 0.0
+2028-09 SUDESTE 0_Média 0.0
+2026-12 PARANA 0_Média 0.0
+2027-02 PARANA 0_Média 0.0
+2027-06 PARANA 0_Média 0.0
+2027-09 PARANA 0_Média 0.0
+2028-09 PARANA 0_Média 0.0
+2026-12 IGUACU 0_Média 0.0
+2027-02 IGUACU 0_Média 0.0
+2027-06 IGUACU 0_Média 0.0
+2027-09 IGUACU 0_Média 0.0
+2028-09 IGUACU 0_Média 0.0
+2026-12 PRNPANEMA 0_Média 0.0
+2027-02 PRNPANEMA 0_Média 0.0
+2027-06 PRNPANEMA 0_Média 0.0
+2027-09 PRNPANEMA 0_Média 0.0
+2028-09 PRNPANEMA 0_Média 0.0
+2026-12 SUL 0_Média 0.0
+2027-02 SUL 0_Média 0.0
+2027-06 SUL 0_Média 0.0
+2027-09 SUL 0_Média 0.0
+2028-09 SUL 0_Média 0.0
+2026-12 NORDESTE 0_Média 0.0
+2027-02 NORDESTE 0_Média 0.0
+2027-06 NORDESTE 0_Média 0.0
+2027-09 NORDESTE 0_Média 0.0
+2028-09 NORDESTE 0_Média 0.0
+2026-12 NORTE 0_Média 0.0
+2027-02 NORTE 0_Média 0.0
+2027-06 NORTE 0_Média 0.0
+2027-09 NORTE 0_Média 0.0
+2028-09 NORTE 0_Média 0.0
+2026-12 ITAIPU 0_Média 0.0
+2027-02 ITAIPU 0_Média 0.0
+2027-06 ITAIPU 0_Média 0.0
+2027-09 ITAIPU 0_Média 0.0
+2028-09 ITAIPU 0_Média 0.0
+2026-12 MADEIRA 0_Média 0.0
+2027-02 MADEIRA 0_Média 0.0
+2027-06 MADEIRA 0_Média 0.0
+2027-09 MADEIRA 0_Média 0.0
+2028-09 MADEIRA 0_Média 0.0
+2026-12 TPIRES 0_Média 0.0
+2027-02 TPIRES 0_Média 0.0
+2027-06 TPIRES 0_Média 0.0
+2027-09 TPIRES 0_Média 0.0
+2028-09 TPIRES 0_Média 0.0
+2026-12 BMONTE 0_Média 0.0
+2027-02 BMONTE 0_Média 0.0
+2027-06 BMONTE 0_Média 0.0
+2027-09 BMONTE 0_Média 0.0
+2028-09 BMONTE 0_Média 0.0
+2026-12 MAN-AP 0_Média 0.0
+2027-02 MAN-AP 0_Média 0.0
+2027-06 MAN-AP 0_Média 0.0
+2027-09 MAN-AP 0_Média 0.0
+2028-09 MAN-AP 0_Média 0.0
