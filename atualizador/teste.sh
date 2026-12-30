@@ -1,16 +1,20 @@
 B=https://ons-aws-prod-opendata.s3.amazonaws.com
-echo "== pastas do ONS"; curl -s "$B/?list-type=2&prefix=dataset/&delimiter=/" | grep -o "<Prefix>dataset/[^<]*" | sed 's/<Prefix>dataset.//' | tr '\n' ' '
-echo; for p in cmo; do echo "== $p"; curl -s "$B/?list-type=2&prefix=dataset/$p" | python3 -c "
-import sys,re
-t=sys.stdin.read()
-for k,m,s in re.findall(r'<Key>(.*?)</Key><LastModified>(.*?)</LastModified>.*?<Size>(.*?)</Size>',t):
-    if '.csv' in k and ('2026' in k or '2025' in k or '_20' not in k): print(m,s,k)"; done
-for f in cmo_tm/CMO_SEMIHORARIO_2026.csv cmo_se/CMO_SEMANAL_2026.csv; do echo "== $f"; curl -s "$B/dataset/$f" -o x.csv -w '%{http_code}\n'; head -3 x.csv; tail -3 x.csv; done
-echo "== CCEE"; UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/143 Safari/537.36"
-curl -s -m 40 -A "$UA" -o c.json -w '%{http_code} %{size_download}\n' "https://dadosabertos.ccee.org.br/api/3/action/package_list"; head -c 6000 c.json; echo
-for d in pld_horario pld_media_mensal pld_media_diaria pld_media_semanal pld_horario_submercado; do echo "-- $d"; curl -s -m 40 -A "$UA" "https://dadosabertos.ccee.org.br/api/3/action/package_show?id=$d" | python3 -c "
-import sys,json
-try:
-    j=json.load(sys.stdin)
-    for r in j.get('result',{}).get('resources',[]): print(r.get('name'),r.get('format'),r.get('last_modified') or r.get('created'),r.get('url'),r.get('datastore_active'),r['id'])
-except Exception as e: print('erro',e)"; done
+for p in newave_resultados_pmo newave_matriz_pmo newave_previsao_unsi_pmo dessem_operacaohidro balanco_dessem_geral balanco_dessem_detalhe previsaocargasemanal previsaocargaglobalpmo programacao_diaria cvu_usitermica_se dados_gt_novomodelo_ct_pmo_pld; do echo "== $p"; curl -s "$B/?list-type=2&prefix=dataset/$p/" > l.xml; python3 - <<'P'
+import re
+r=re.findall(r'<Key>(.*?)</Key><LastModified>(.*?)</LastModified>.*?<Size>(.*?)</Size>',open('l.xml').read()); print(len(r),'arquivos'); c=[x for x in r if x[0].endswith(('.csv','.json','.pdf','.txt'))]
+for k,m,s in sorted(c,key=lambda x:x[1])[-7:]: print(m[:16],s,k)
+P
+F=$(python3 - <<'P'
+import re
+r=re.findall(r'<Key>(.*?)</Key><LastModified>(.*?)</LastModified>',open('l.xml').read()); c=[x for x in r if x[0].endswith('.csv')]; print(sorted(c,key=lambda x:x[1])[-1][0] if c else '')
+P
+); [ -n "$F" ] && curl -s "$B/$F" -o x.csv && head -4 x.csv | cut -c1-600 && echo ... && tail -2 x.csv | cut -c1-600; done
+echo "== CMO"; curl -s "$B/dataset/cmo_se/CMO_SEMANAL_2026.csv" | grep "^SE" | tail -14; python3 - <<'P'
+import csv,io,urllib.request,collections
+B='https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/cmo_tm/CMO_SEMIHORARIO_2026.csv'
+t=io.TextIOWrapper(urllib.request.urlopen(B),encoding='utf-8-sig'); D=collections.defaultdict(list); M=collections.defaultdict(list)
+for x in csv.DictReader(t,delimiter=';'):
+    v=float(x['val_cmo'] or 0); D[x['din_instante'][:10],x['id_subsistema'].strip()].append(v); M[x['din_instante'][:7],x['id_subsistema'].strip()].append(v)
+for d in sorted({k[0] for k in D})[-6:]: print(d,{s:(round(sum(D[d,s])/len(D[d,s]),1),max(D[d,s]),len(D[d,s])) for s in('SE','S','NE','N')})
+for d in sorted({k[0] for k in M}): print(d,{s:(round(sum(M[d,s])/len(M[d,s]),1),round(max(M[d,s]),1),len(M[d,s])) for s in('SE','S','NE','N')})
+P
