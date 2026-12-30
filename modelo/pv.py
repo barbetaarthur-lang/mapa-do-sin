@@ -5,7 +5,7 @@ WHV={}
 for u in UFS:
     for c in CEN:
         if (c,u) not in WL: continue
-        wp,wq=WL[c,u]; v=np.zeros(nN); q=np.zeros(nN); pt=0
+        wp,wq=WL[c,u][0]-IND[c,u][0],WL[c,u][1]-IND[c,u][1]; v=np.zeros(nN); q=np.zeros(nN); pt=0
         for i in np.where((wp>0)|(wq!=0))[0]:
             w=part(PO[i-nN]) if i>=nN else np.eye(1,nN,i)[0]
             if w is None: continue

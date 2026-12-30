@@ -27,18 +27,44 @@ for c,d in CEN.items():
 for i,(a,b) in list(QL.items()):
     p=GB[i]; QL[i]=(max(a,-.6*p) if a else -.2*p,min(b,.7*p) if b else .3*p)
 REN={ps(n) for n,nm,c_,t,uf,p in list(wb['Usinas'].iter_rows(values_only=True))[1:] if n in B and re.match(r'(EOL|UFV)',str(c_ or ''))}-{None}
-# carga por barra e estado, por cenário
-WL={}
+# carga por barra e estado, por cenário. Barra da EPE sem par na rede de hoje: a carga vai para a barra modelada mais próxima.
+FUT=re.compile(r'^(H2V|PCVDB|DATPE|MDIREI|SUCURI)')    # consumidores que ainda não existem em 2026, e o Paraguai
+def perto_modelo(n,k=5):
+    v={n}; f=[n]
+    for _ in range(k):
+        nx=[]
+        for u in f:
+            for w,_,_ in sorted(adj[u],key=lambda t:abs(t[1])):
+                if w in v: continue
+                v.add(w); i=ps(w)
+                if i is not None and PR[i]: return i
+                nx.append(w)
+        f=nx
+    return None
+WL={}; _pm={}; PERD=collections.Counter(); IND={}
+_pl={n:[d['B'][n]['Pl'] if n in d['B'] and d['B'][n]['on'] else 0 for d in CEN.values()] for n in B}
 for c,d in CEN.items():
     for n,b in d['B'].items():
+        if not b['on'] or b['Pl']<=0 or n not in B: continue
         i=ps(n)
-        if i is None or not PR[i] or not b['on'] or b['Pl']<=0 or n not in B: continue
+        if i is None or not PR[i]:
+            if FUT.match(b['nome']): PERD['futuro ou fora do SIN',c]+=b['Pl']; continue
+            if n not in _pm: _pm[n]=perto_modelo(n)
+            i=_pm[n]
+            if i is None: PERD['sem caminho',c]+=b['Pl']; continue
         u=UFn.get(n) or (arU[b['ar']].most_common(1)[0][0] if arU[b['ar']] else None)
-        if not u: continue
+        if not u: PERD['sem estado',c]+=b['Pl']; continue
         w=WL.setdefault((c,u),[{},{}]); w[0][i]=w[0].get(i,0)+b['Pl']; w[1][i]=w[1].get(i,0)+b['Ql']
+        z=_pl[n]                                       # grande consumidor: mesma carga em todos os patamares
+        if min(z)>=20 and max(z)-min(z)<=.02*max(z): q=IND.setdefault((c,u),[{},{}]); q[0][i]=q[0].get(i,0)+b['Pl']; q[1][i]=q[1].get(i,0)+b['Ql']
+for c in CEN:                                          # Alumar: na EPE a carga aparece como retificador, não como carga de barra
+    for n,p in((810,288.),(811,284.),(812,208.)):
+        i=ps(n) if ps(n) is not None and PR[ps(n)] else perto_modelo(n)
+        if i is None: continue
+        for z in(WL.setdefault((c,'MA'),[{},{}]),IND.setdefault((c,'MA'),[{},{}])): z[0][i]=z[0].get(i,0)+p; z[1][i]=z[1].get(i,0)+.35*p
 def vet(d_): 
     v=np.zeros(NT); v[list(d_.keys())]=list(d_.values()); return v
-WL={k:(vet(a),vet(b)) for k,(a,b) in WL.items()}
+WL={k:(vet(a),vet(b)) for k,(a,b) in WL.items()}; IND={k:(vet(IND[k][0]),vet(IND[k][1])) if k in IND else (np.zeros(NT),np.zeros(NT)) for k in WL}
 cen=lambda h:2 if 7<=h<=17 else 4 if h>=18 else 6
 UFS=sorted({u for _,u in WL}); SBU={u:s for s,l in dict(SE='RJ SP MG ES MT MS DF GO AC RO',S='PR SC RS',NE='BA SE AL PE PB RN CE PI',N='TO PA MA AP AM RR').items() for u in l.split()}
 def cargaUF(d,campo='val_cargaglobalsmmgd'):
@@ -181,10 +207,11 @@ class Dia:
     def __init__(s,d):
         s.d=d; s.PG,s.pq,s.it,s.mad,s.fora=geracao(d); s.C=cargaUF(d); s.CB=cargaUF(d,'val_cargaglobal'); s.F=fluxoCC(d)
     def monta(s,h):
-        c=cen(h); PG=s.PG[h].copy(); PL=np.zeros(NT); QLd=np.zeros(NT)
+        c=cen(h); PG=s.PG[h].copy(); PL=np.zeros(NT); QLd=np.zeros(NT); PI=np.zeros(NT); QI=np.zeros(NT)
         for u in UFS:
             if (u,h) not in s.C or (c,u) not in WL: continue
-            wp,wq=WL[c,u]; PL+=s.C[u,h]*wp/wp.sum(); QLd+=wq*np.clip(s.C[u,h]/wp.sum(),.3,1.3) if c!=2 else wq*np.clip((.6*s.C[u,h]+.4*max(s.CB.get((u,h),0),s.C[u,h]))/wp.sum(),.3,1.3)
+            wp,wq=WL[c,u]; ip,iq=IND[c,u]; rp=wp-ip; rq=wq-iq; C_=s.C[u,h]; f=(C_-ip.sum())/rp.sum(); PL+=ip+rp*f; PI+=ip; QI+=iq
+            bruta=C_ if c!=2 else .6*C_+.4*max(s.CB.get((u,h),0),C_); QLd+=iq+rq*np.clip((bruta-ip.sum())/rp.sum(),.3,1.6)
         for (u,hh),v in s.pq.items():
             if hh==h and (c,u) in WL: w=WL[c,u][0]; PG+=v*w/w.sum()
         H=lambda n:s.F.get((n,h),0)
@@ -198,7 +225,7 @@ class Dia:
         exp={'N':ne+ns-(e+r_),'NE':-ne+ts,'SE':-ns-ts-ss+(e+r_),'S':ss}
         sup=PG+cc; s.kc={}
         for z in SS:                                   # carga do subsistema = geração − saldo exportado (balanço do ONS)
-            q=(sN==z)&PR; alvo=sup[q].sum()-exp[z]; k=alvo/PL[q].sum(); PL[q]*=k; QLd[q]*=k**.5 if c==2 else k; s.kc[z]=round(k,3)
+            q=(sN==z)&PR; alvo=sup[q].sum()-exp[z]; k=(alvo-PI[q].sum())/(PL[q]-PI[q]).sum(); PL[q]=PI[q]+(PL[q]-PI[q])*k; QLd[q]=QI[q]+(QLd[q]-QI[q])*float(np.clip(k,.7,1.4))**(.5 if c==2 else 1); s.kc[z]=round(float(k),3)
         return dict(h=h,c=c,PG=PG,PL=PL,QL=QLd,cc=cc,exp=exp,med=dict(ne=ne,ns=ns,ts=ts,ss=ss,cc=e+r_))
 def sinais(RA=RA): pass
 SI=sN[f_]; SJ=sN[t_]; fr=SI!=SJ
