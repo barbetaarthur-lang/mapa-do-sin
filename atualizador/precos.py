@@ -111,8 +111,8 @@ def newave(P, hoje):
             P['nw'] = {'pmo': pmo, 'm0': ms[0], 'cmo': {s: [round(C[s][m], 1) for m in ms] for s in S4}}; ag = {}
             for r in json.load(open(os.path.join(DATA, 'reservatorios.json'), encoding='utf-8')):
                 a = A.get(r['cod'])
-                # R$/hm³ dividido pela energia que 1 hm³ gera descendo a cascata até a foz
-                if r['t'] and a and r['aj'][1]: ag[r['cod']] = [round(max(0, -(a.get(m) or 0)) / (r['aj'][1] * 1e6 / 3600), 1) for m in ms]
+                # em R$/hm³, como sai do NEWAVE; a página converte para R$/MWh pela produtibilidade da cascata
+                if r['t'] and a and r['aj'][1]: ag[r['cod']] = [round(max(0, -(a.get(m) or 0))) for m in ms]
             P['agua'] = ag
     for m in sorted(ant)[:-13]: del ant[m]
 
