@@ -1,15 +1,13 @@
-B=https://ons-aws-prod-opendata.s3.amazonaws.com
-for p in carga_verificada_tm carga_programada_tm; do curl -s "$B/?list-type=2&prefix=dataset/$p/&max-keys=1000" | grep -o "<Key>[^<]*csv</Key><LastModified>[^<]*" | sed 's/<[^>]*>/ /g' | tail -3; done
-F=$(curl -s "$B/?list-type=2&prefix=dataset/carga_verificada_tm/" | grep -o "<Key>[^<]*csv<" | sed 's/<Key>//;s/<//' | grep 2026 | tail -1); curl -s "$B/$F" | head -2; curl -s "$B/$F" | cut -d';' -f1 | sort | uniq -c | head -60
 python3 - <<'P'
-import urllib.request,re
-B='https://ons-aws-prod-opendata.s3.amazonaws.com/'
-t=urllib.request.urlopen(B+'?list-type=2&prefix=dataset/carga_verificada_tm/').read().decode(); k=[x for x in re.findall('<Key>([^<]*csv)<',t)]; print(len(k),k[-40:])
-import gzip
-o=[]; 
-for f in k:
-    if '2026' in f or not re.search(r'20\d\d',f):
-        L=urllib.request.urlopen(B+f).read().decode('utf-8-sig').splitlines(); o+=([L[0]] if not o else [])+[l for l in L if '2026-12-28' in l or '2026-12-16' in l]
-gzip.open('rede/carga.csv.gz','wt').write('\n'.join(o)); print(len(o)); print('\n'.join(o[:3]))
+import urllib.request,json,gzip
+U='https://apicarga.ons.org.br/prd/cargaverificada?dat_inicio={d}&dat_fim={d}&cod_areacarga={a}'
+o={}
+for a in 'SECO S NE N RJ SP MG ES MT MS DF GO AC RO PR SC RS BASE BAOE ALPE PBRN CE PI TON PA MA AP AM RR'.split():
+    for d in('2026-12-16','2026-12-28'):
+        try:
+            r=urllib.request.urlopen(urllib.request.Request(U.format(d=d,a=a),headers={'User-Agent':'mapa-do-sin (github)'}),timeout=60); j=json.loads(r.read()); o[a+d]=j
+            if d>'2026-12-2': print(a,len(j),{k:v for k,v in j[28].items()} if a in('SP','ALPE') and len(j)>28 else round(sum(x.get('val_cargaglobal') or 0 for x in j)/max(len(j),1)))
+        except Exception as e: print(a,d,repr(e)[:120])
+gzip.open('rede/carga.json.gz','wt').write(json.dumps(o))
 P
-git add -f rede
+rm -f rede/carga.csv.gz; git add -f -A rede
