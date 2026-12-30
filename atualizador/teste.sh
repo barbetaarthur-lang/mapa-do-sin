@@ -1,7 +1,23 @@
-B=https://ons-aws-prod-opendata.s3.amazonaws.com
-curl -s -L -m 300 -A "mapa-do-sin/1.0 (+https://github.com/barbetaarthur-lang/mapa-do-sin)" -o epe.zip -w '%{http_code} %{size_download}\n' "https://www.epe.gov.br/sites-pt/areas-de-atuacao/energia-eletrica/Documents/Casos%20de%20Refer%c3%aancia.zip"
-mkdir -p /tmp/epe; unzip -q -o epe.zip -d /tmp/epe 2>&1 | tail -2; find /tmp/epe -type f -printf '%s %P\n' | sort -k2 | head -130 | awk '{print}' | head -40; find /tmp/epe -name "*.zip" -exec unzip -q -o {} -d /tmp/epe/z \; ; find /tmp/epe -iname "*.pwf" | wc -l; find /tmp/epe -iname "*.pwf" -printf '%f\n' | sort | head -24
-mkdir -p rede; F=$(find /tmp/epe -iname "*.pwf" | sort | head -1); echo "$F"; grep -n "^D[A-Z]\{3\}\|^[A-Z]\{4\}" "$F" | head -40; for s in DBAR DLIN DGER DELO DCBA; do echo "-- $s"; grep -a -n -A5 "^$s" "$F" | cut -c1-140 | head -6; done
-for p in capacidade-geracao usina_conjunto modalidade_usina programacao_fluxo_controlado; do echo "== $p"; curl -s "$B/?list-type=2&prefix=dataset/$p/&start-after=dataset/$p/PROGRAMACAO_FLUXO_CONTROLADO_2026_12_2" | grep -o "<Key>[^<]*csv<" | sed 's/<Key>//;s/<//' | tail -3; done
-F=$(curl -s "$B/?list-type=2&prefix=dataset/capacidade-geracao/" | grep -o "<Key>[^<]*csv<" | sed 's/<Key>//;s/<//' | tail -1); curl -s "$B/$F" | head -2 | cut -c1-900; F=$(curl -s "$B/?list-type=2&prefix=dataset/usina_conjunto/" | grep -o "<Key>[^<]*csv<" | sed 's/<Key>//;s/<//' | tail -1); curl -s "$B/$F" | head -2 | cut -c1-900
-rm -f epe.zip x.csv f.csv l.csv
+B=https://ons-aws-prod-opendata.s3.amazonaws.com/dataset
+curl -s -L -m 300 -A "mapa-do-sin/1.0 (+https://github.com/barbetaarthur-lang/mapa-do-sin)" -o /tmp/epe.zip "https://www.epe.gov.br/sites-pt/areas-de-atuacao/energia-eletrica/Documents/Casos%20de%20Refer%c3%aancia.zip"
+mkdir -p /tmp/epe rede; unzip -q -o /tmp/epe.zip "*.zip" "*.xlsx" -d /tmp/epe; unzip -q -o /tmp/epe/pwfs.zip "*2030_*" -d /tmp/epe/z || find /tmp/epe -name pwfs.zip -exec unzip -q -o {} "*2030_*" -d /tmp/epe/z \;
+python3 - <<'P'
+import glob,gzip,os,re
+for f in sorted(glob.glob('/tmp/epe/z/**/2030_*.PWF',recursive=True)):
+    n=re.search(r'2030_(\d)',f)[1]; L=open(f,encoding='latin-1').read().split('\n'); out=[]; on=False; c=[]
+    for l in L:
+        k=l.strip()
+        if re.fullmatch(r'D[A-Z]{3}( .*)?',k) and not on:
+            nome=k[:4]; c.append(nome)
+            if nome in('DBAR','DLIN','DGER','DELO','DCBA','DCLI','DCNV','DCCV','DARE','DBSH','DCER','DCSC','DGBT','DGLT','DBRE'): on=True
+        if on: out.append(l.rstrip())
+        if on and k.startswith('99999'): on=False
+    b='\n'.join(out).encode('latin-1'); gzip.open(f'rede/epe{n}.pwf.gz','wb',9).write(b); print(os.path.basename(f),len(L),sorted(set(c)),os.path.getsize(f'rede/epe{n}.pwf.gz'))
+P
+find /tmp/epe -name "ListaUsinas.xlsx" -exec cp {} rede/ \;
+for f in linha_transmissao/LINHA_TRANSMISSAO capacidade-transformacao/CAPACIDADE_TRANSFORMACAO subestacao/SUBESTACAO equipamento_controle_reativo/EQP_CONTROLE_REATIVO usina_conjunto/RELACIONAMENTO_USINA_CONJUNTO programacao_fluxo_controlado/PROGRAMACAO_FLUXO_CONTROLADO_2026_12_28 programacao_fluxo_controlado/PROGRAMACAO_FLUXO_CONTROLADO_2026_12_16; do curl -s "$B/$f.csv" | gzip -9 > rede/$(basename $f).csv.gz; done
+curl -s "$B/geracao_usina_2_ho/GERACAO_USINA-2_2026_12.csv" | grep "^din_instante\|^2026-12-28\|^2026-12-16" | gzip -9 > rede/ger.csv.gz
+for f in balanco_energia_subsistema_ho/BALANCO_ENERGIA_SUBSISTEMA_2026 intercambio_nacional_ho/INTERCAMBIO_NACIONAL_2026; do curl -s "$B/$f.csv" | grep "^id_sub\|^din_\|2026-12-28\|2026-12-16" | gzip -9 > rede/$(basename $f).csv.gz; done
+curl -s "https://ons-aws-prod-opendata.s3.amazonaws.com/?list-type=2&prefix=dataset/restricao_coff_eolica_tm/" | grep -o "<Key>[^<]*csv<" | tail -1
+F=$(curl -s "https://ons-aws-prod-opendata.s3.amazonaws.com/?list-type=2&prefix=dataset/restricao_coff_eolica_tm/" | grep -o "<Key>[^<]*csv<" | sed 's/<Key>dataset.//;s/<//' | tail -1); curl -s "$B/$F" | head -2 | cut -c1-600
+ls -la rede; git add -f rede
