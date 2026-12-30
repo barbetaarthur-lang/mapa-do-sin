@@ -1,8 +1,6 @@
-time python3 atualizador/semeia.py; cp data/sistema.json /tmp/a.json; cp data/usinas.json /tmp/u.json
-time python3 atualizador/atualiza.py; python3 - <<'P'
-import json
-a=json.load(open('/tmp/a.json')); b=json.load(open('data/sistema.json'))
-for k in ('bio','hx','mx'): print(k,len(a[k]),len(b[k]),'diferentes',sum(x!=y for x,y in zip(a[k],b[k])),[(x,y) for x,y in zip(a[k],b[k]) if x!=y][:2] if k!='hx' else '')
-print(sum(p.get('bio',0) for p in json.load(open('data/usinas.json'))),b['bio'][-5:],b['mx'][-3:],b['hx'][-1][12])
-P
-git add -f data/sistema.json data/usinas.json; rm -rf atualizador/__pycache__
+B=https://ons-aws-prod-opendata.s3.amazonaws.com
+curl -s "$B/?list-type=2&prefix=dataset/&delimiter=/" | grep -o "<Prefix>dataset/[^<]*" | sed 's/<Prefix>dataset.//' | tr '\n' ' '; echo
+for p in linha_transmissao capacidade_transformacao capacidade-transformacao equipamento_controle_reativo subestacao; do echo "== $p"; curl -s "$B/?list-type=2&prefix=dataset/$p" | grep -o "<Key>[^<]*csv</Key><LastModified>[^<]*" | sed 's/<[^>]*>/ /g' | tail -3; F=$(curl -s "$B/?list-type=2&prefix=dataset/$p" | grep -o "<Key>[^<]*csv<" | sed 's/<Key>//;s/<//' | tail -1); [ -n "$F" ] && curl -s "$B/$F" | head -3 | cut -c1-1500; done
+curl -s "$B/?list-type=2&max-keys=1000&prefix=dataset/" | grep -oi "<Key>[^<]*\(fluxo\|tensao\|angul\|limite\|barra\|carregam\|fasor\|pmu\)[^<]*" | sort -u | head -20
+for d in "tensao" "fluxo" "limite" "barra" "restricao" "qualidade" "ind_" "indicador"; do echo "-- $d"; curl -s "$B/?list-type=2&prefix=dataset/$d&delimiter=/" | grep -o "<Prefix>dataset/[^<]*" | sed 's/<Prefix>dataset.//' | tr '\n' ' '; done; echo
+echo "== tempo real"; for u in "https://tr.ons.org.br/Content/GetBalancoEnergetico/null" "https://integra.ons.org.br/api/energiaagora/GetBalancoEnergetico/null"; do echo "$u"; curl -s -m 30 -A "mapa-do-sin/1.0 (+https://github.com/barbetaarthur-lang/mapa-do-sin)" -w '\n%{http_code} %{content_type}\n' "$u" | cut -c1-1500 | tail -4; done
