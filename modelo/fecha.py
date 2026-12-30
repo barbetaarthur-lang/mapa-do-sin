@@ -25,6 +25,9 @@ for q,M1 in enumerate(ML):
     s0=NO[f_[ks[0]]][0]==M1['o'][0]; a,b=(f_[ks[0]],t_[ks[0]]) if s0 else (t_[ks[0]],f_[ks[0]]); L_=[o['lin'][q] for o in O_]
     cap=np.nansum(CAPM[ks]); lin.append(dict(p=[z[0] for z in L_],q=[z[1] for z in L_],r=[z[2] for z in L_],d=[z[3] for z in L_],g=[z[4] for z in L_] if L_[0][4] is not None else None,c=int(round(cap)) if not np.any(np.isnan(CAPM[ks])) else None,a=int(a),b=int(b),n=len(ks)))
 J_=dict(dia=D0,nos=nos,V=[o['V'] for o in O_],A=[o['A'] for o in O_],P=[o['P'] for o in O_],Q=[o['Q'] for o in O_],B=[o['B'] for o in O_],C=[o['C'] for o in O_],lin=lin,res=[o['res'] for o in O_],ref=int(REFB),cv=[int(i) for i in(nCPV,nARA,nXIN,nEMA,nTRI,nIBI,nGAR)],reg=reg)
+for h,o in enumerate(O_):                          # reativo da referência: o que fecha o balanço da barra
+    J_['C'][h][REFB]=int(sum((x['q'][h] if x['a']==REFB else 0)+(x['r'][h] if x['b']==REFB else 0) for x in lin if x and x.get('q'))-o['Q'][REFB]-o['B'][REFB])
+PB.pop(int(REFB),None)                             # na referência a tensão é fixa e o reativo não tem limite: a curva não vale
 w=lambda n,j:(open(DT+n,'w').write(json.dumps(j,ensure_ascii=False,separators=(',',':')).replace('NaN','null')),print(n,round(len(open(DT+n).read())/1e6,2),'MB'))
 w('fluxo.json',J_)
 def critica(z,b):
