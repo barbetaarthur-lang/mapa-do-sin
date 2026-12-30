@@ -1,48 +1,38 @@
-meses sem arquivo []
-ano: térmica balanço | bio pct fos nuc soma | solar balanço | mmgd
-2000 2341 | 0 15 1696 683 2394 | 0 | 0
-2001 3864 | 0 7 2219 1638 3864 | 0 | 0
-2002 3573 | 0 3 1988 1582 3573 | 0 | 0
-2003 3273 | 0 0 1750 1523 3273 | 0 | 0
-2004 3779 | 2 0 2455 1322 3779 | 0 | 0
-2005 3451 | 0 0 2327 1124 3451 | 0 | 0
-2006 3864 | 3 0 2296 1569 3868 | 0 | 0
-2007 3527 | 6 1 2120 1407 3534 | 0 | 0
-2008 5749 | 20 0 4146 1591 5757 | 0 | 0
-2009 3316 | 37 12 1801 1479 3329 | 0 | 0
-2010 5801 | 53 87 4012 1658 5810 | 0 | 0
-2011 4715 | 38 111 2778 1788 4715 | 0 | 0
-2012 7593 | 183 116 5467 1827 7593 | 0 | 0
-2013 10902 | 423 99 8730 1664 10916 | 0 | 0
-2014 15566 | 711 72 13036 1755 15574 | 0 | 0
-2015 15499 | 912 64 12846 1678 15500 | 1 | 0
-2016 11411 | 1147 112 8346 1805 11410 | 2 | 0
-2017 12946 | 1389 188 9575 1796 12948 | 67 | 0
-2018 10956 | 1374 201 7595 1785 10955 | 304 | 0
-2019 11141 | 1397 181 7720 1843 11141 | 500 | 0
-2020 10264 | 1545 158 6961 1600 10264 | 595 | 0
-2021 16174 | 1416 1499 11692 1677 16284 | 847 | 0
-2022 8712 | 1311 1645 4252 1660 8868 | 1379 | 0
-2023 8238 | 1382 1680 3698 1655 8415 | 4892 | 2606
-2024 9759 | 1428 1563 5161 1791 9943 | 8348 | 5125
-2025 10182 | 1024 1513 5935 1805 10277 | 10484 | 6761
-2026 9421 | 565 1429 5870 1570 9434 | 12649 | 8193
-piores meses (bio+pct>térmica ou mmgd>solar): []
-58 usinas a biomassa no mapa
-['CSP', 'Canoas', 'Ibirité', 'UTE do Atlântico']
-
-real	1m38.828s
-user	1m52.713s
-sys	0m18.385s
-anos lidos: [2026]
-período 2026-01-01 a 2026-12-28, 362 dias; carga 94869 MW médios; usinas 95108 de 95179 MW
-  usinas do ONS que ainda não estão no mapa: [('MGRIA1', 10)]
-arquivos alterados: nenhum
-
-real	0m11.342s
-user	0m5.556s
-sys	0m0.269s
-bio 362 362 diferentes 0 []
-hx 60 60 diferentes 0 
-mx 324 324 diferentes 0 []
-58 [685, 725, 681, 652, 644] [[9892, 482, 1920], [10540, 932, 1877], [11601, 728, 1314]] [37793, 1564]
+ ../ acesso_consumidor/ acesso_distribuidor/ acesso_gerador/ acesso_provisorio/ bacia_contorno/ balanco_dessem_detalhe/ balanco_dessem_geral/ balanco_energia_subsistema_ho/ capacidade-geracao/ capacidade-transformacao/ carga_energia_di/ carga_energia_me/ carga_programada_tm/ carga_verificada_tm/ cargaglobal_roraima/ classificacao_evt/ cmo_se/ cmo_tm/ cophi/ curva-carga-ho/ cvu_usitermica_se/ dados_gt_novomodelo_ct_pmo_pld/ dados_hidrologicos_di/ dados_hidrologicos_ho/ demanda_maxima_di/ deprec_fluv/ deprec_hidro/ dessem_operacaohidro/ disponibilidade_usina_ho/ ear_bacia_di/ ear_ree_di/ ear_reservatorio_di/ ear_subsistema_di/ ena_bacia_di/ ena_ree_di/ ena_reservatorio_di/ ena_subsistema_di/ energia_vertida_turbinavel_ho/ equipamento_controle_reativo/ fator_capacidade_2_di/ geracao_exportacao_internacional_ho/ geracao_itaipu/ geracao_termica_despacho_2_ho/ geracao_usina_2_ho/ grandezas_fluviometricas_di/ hist_despacho_energia/ importacaoenergia-comercial-2-ho/ ind-disponibilidade-geracao-sin/ ind_confiarb_atls/ ind_confiarb_ccal/ ind_confiarb_ccat/ ind_confiarb_ciper/ ind_confiarb_dreq_freq/ ind_confiarb_energianaosuprida/ ind_confiarb_robustez/ ind_confiarb_severidade/ ind_disponibilidade_fgeracao_uge_an/ ind_disponibilidade_fgeracao_uge_me/ ind_disponibilidade_ft_conversor_me/ ind_disponibilidade_ft_reativo_me/ ind_disponibilidade_ft_trlt_me/ ind_providencia_ecpa_pcpa/ ind_qualid_dfd_evento/ ind_qualid_dfd_meano/ ind_qualid_dfp_regime/ intercambio_internacional_ho/ intercambio_modalidade_ho/ intercambio_nacional_ho/ interrupcao_carga/ liberacao_oper_uge/ linha_transmissao/ modalidade_usina/ newave_matriz_pmo/ newave_previsao_unsi_pmo/ newave_resultados_pmo/ oferta_respostademanda/ ofertapreco-importacao-se/ pequenoreforcotr/ precipitacao_estacao_di/ previsaocargaglobalpmo/ previsaocargasemanal/ programacao_diaria/ programacao_fluxo_controlado/ programacao_x_previsao/ res_cotaareavolume/ res_volumeespera/ reservatorio/ restricao_coff_eolica_detail_tm/ restricao_coff_eolica_intrasemihora/ restricao_coff_eolica_tm/ restricao_coff_fotovoltaica_detail_tm/ restricao_coff_fotovoltaica_intrasemihora/ restricao_coff_fotovoltaica_tm/ subestacao/ taxa_teif_teip/ taxa_teif_teip_oper/ taxa_teif_teip_parametro/ uge_opera_csi/ usi_servicoancilar_sandbox/ usina_conjunto/ usina_pqu/ 
+== linha_transmissao
+ dataset/linha_transmissao/LINHA_TRANSMISSAO.csv  2026-12-29T22:05:15.000Z
+id_subsistema_terminalde;nom_subsistema_terminalde;id_subsistema_terminalpara;nom_subsistema_terminalpara;id_estado_terminalde;nom_estado_de;id_estado_terminalpara;nom_estado_para;nom_subestacao_de;nom_subestacao_para;val_niveltensao_kv;nom_tipoderede;nom_tipolinha;nom_agenteproprietario;nom_linhadetransmissao;cod_equipamento;dat_entradaoperacao;dat_desativacao;dat_prevista;val_comprimento;val_resistencia;val_reatancia;val_shunt;val_capacoperlongasemlimit;val_capacoperlongacomlimit;val_capacopercurtasemlimit;val_capacopercurtacomlimit;val_capacidadeoperveraodialonga;val_capacidadeoperveraonoitelonga;val_capacoperinvernodialonga;val_capacoperinvernonoitelonga;val_capacoperveradiacurta;val_capacoperveraonoitecurta;val_capacoperinvernodiacurta;val_capacoperinvernonoitecurta;num_barra_de;num_barra_para
+SE;SUDESTE;SE;SUDESTE;AC;ACRE;AC;ACRE;CRUZEIRO SUL;FEIJO               ;230.0;BASICA         ;LINHA DE TRANSMISSÃO;ACRE;LT  230 kV CRUZEIRO SUL         / FEIJO                C 1  AC;ACCS--2FJ--1        ;2024-12-16;;2024-11-29;280.0;3.791;23.846;44.8;780.0;780.0;1070.0;1070.0;;;;;;;;;6990;6980
+SE;SUDESTE;SE;SUDESTE;AC;ACRE;AC;ACRE;FEIJO;RIO BRANCO I        ;230.0;BASICA         ;LINHA DE TRANSMISSÃO;ACRE;LT  230 kV FEIJO                / RIO BRANCO I         C 1  AC;ACFJ--2RB--1        ;2023-06-05;;2023-05-31;392.0;5.481;35.315;68.75;780.0;780.0;1070.0;1070.0;;;;;;;;;6980;6950
+== capacidade_transformacao
+== capacidade-transformacao
+ dataset/capacidade-transformacao/CAPACIDADE_TRANSFORMACAO.csv  2026-12-29T22:00:55.000Z
+id_subsistema;nom_subsistema;id_estado;nom_estado;nom_tipotransformador;nom_agenteproprietario;nom_subestacao;nom_transformador;cod_equipamento;dat_entradaoperacao;dat_desativacao;val_tensaoprimario_kv;val_tensaosecundario_kv;val_tensaoterciario_kv;val_potencianominal_mva;nom_tipoderede;num_barra_primario;num_barra_secundario
+N;Norte;AM;Amazonas;TRANSFORMADOR DE 3 TERMINAIS;ENERGISA AMAZONAS;JORG.TEIXEIRA;TR  230 /  138 kV JORG.TEIXEIRA             1 AM;AMJT--2TR1          ;2014-05-27;;230.0;138.0;13.8;150.0;BASICA         ;8511;8512
+N;Norte;AM;Amazonas;TRANSFORMADOR DE 3 TERMINAIS;ENERGISA AMAZONAS;JORG.TEIXEIRA;TR  230 /  138 kV JORG.TEIXEIRA             2 AM;AMJT--2TR2          ;2014-05-27;;230.0;138.0;13.8;150.0;BASICA         ;8511;8512
+== equipamento_controle_reativo
+ dataset/equipamento_controle_reativo/EQP_CONTROLE_REATIVO.csv  2026-12-29T22:02:26.000Z
+id_subsistema;nom_subsistema;id_estado;nom_estado;nom_subestacao;nom_agente_proprietario;nom_tipoderede;nom_tipoequipamento;nom_equipamento;val_potreativanominal_mvar;val_limiteinferior_mvar;val_limitesuperior_mvar;dat_entradaoperacao;dat_desativacao;cod_equipamento
+NE;NORDESTE       ;AL;ALAGOAS                       ;ARAPIRACA III       ;AXIA NORDESTE;BASICA         ;Banco de Capacitores                         ;BC  230 kV   30 Mvar ARAPIRACA III            H1 AL                     ;30.0;;;2013-06-14;;ALART-2BC1
+NE;NORDESTE       ;AL;ALAGOAS                       ;ARAPIRACA III       ;AXIA NORDESTE;BASICA         ;Banco de Capacitores                         ;BC  230 kV   30 Mvar ARAPIRACA III            H2 AL                     ;30.0;;;2013-06-14;;ALART-2BC2
+== subestacao
+ dataset/subestacao/SUBESTACAO.csv  2026-12-29T22:07:02.000Z
+id_subsistema;nom_subsistema;id_estado;nom_estado;nom_agente_principal;id_subestacao;nom_subestacao;val_niveltensao;id_estacao;num_barra;val_latitude;val_longitude
+N;Norte;AM;Amazonas;AZULAO GERACAO;AMAZL;AZULAO;500.0;AMAZL-5A;44932;-2.7147;-58.1944
+N;Norte;AM;Amazonas;ENERGISA AMAZONAS;AMCR-1;CRISTIANO ROCHA;230.0;AMCR--21;8551;-2.8928;-60.0321
+-- tensao
+tensao -- fluxo
+fluxo -- limite
+limite -- barra
+barra -- restricao
+restricao restricao_coff_eolica_detail_tm/ restricao_coff_eolica_intrasemihora/ restricao_coff_eolica_tm/ restricao_coff_fotovoltaica_detail_tm/ restricao_coff_fotovoltaica_intrasemihora/ restricao_coff_fotovoltaica_tm/ -- qualidade
+qualidade -- ind_
+ind_ ind_confiarb_atls/ ind_confiarb_ccal/ ind_confiarb_ccat/ ind_confiarb_ciper/ ind_confiarb_dreq_freq/ ind_confiarb_energianaosuprida/ ind_confiarb_robustez/ ind_confiarb_severidade/ ind_disponibilidade_fgeracao_uge_an/ ind_disponibilidade_fgeracao_uge_me/ ind_disponibilidade_ft_conversor_me/ ind_disponibilidade_ft_reativo_me/ ind_disponibilidade_ft_trlt_me/ ind_providencia_ecpa_pcpa/ ind_qualid_dfd_evento/ ind_qualid_dfd_meano/ ind_qualid_dfp_regime/ -- indicador
+indicador 
+== tempo real
+https://tr.ons.org.br/Content/GetBalancoEnergetico/null
+{"Data":"2026-12-30T02:30:00-03:00","sudesteECentroOeste":{"geracao":{"total":42148.3125,"hidraulica":27481.9121,"termica":4498.435,"eolica":253.810684,"nuclear":1591.25659,"solar":3.79220128,"mmgd":0.0,"itaipu50HzBrasil":2424.12,"itaipu60Hz":5894.987},"cargaVerificada":51355.58,"importacao":9207.265,"exportacao":0.0},"sul":{"geracao":{"total":18184.4922,"hidraulica":16348.64,"termica":963.5832,"eolica":871.2701,"nuclear":0.0,"solar":1.0,"mmgd":0.0},"cargaVerificada":13615.3682,"importacao":3.11260629,"exportacao":4572.2373},"nordeste":{"geracao":{"total":24844.9375,"hidraulica":1876.15759,"termica":543.632263,"eolica":22426.6582,"nuclear":0.0,"solar":-1.51085,"mmgd":0.0},"cargaVerificada":16936.97,"importacao":0.0,"exportacao":7907.82227},"norte":{"geracao":{"total":6298.664,"hidraulica":3491.91846,"termica":2423.762,"eolica":382.9834,"nuclear":0.0,"solar":0.0,"mmgd":0.0},"cargaVerificada":9571.459,"importacao":3272.79517,"exportacao":0.0},"internacional":{"argentina":-3.131947,"paraguai":0.0,"uruguai":-0.08716668},"intercambio":{"internacional_sul":3.11260629,"sul_sudeste":4572.2373,"sudeste_nordeste":-4409.95,"sudeste_norteFic":-225.077042,"norte_norteFic":-3272.79517,"norteFic_nordeste":-3497.87231}}
+200 application/json; charset=utf-8
+https://integra.ons.org.br/api/energiaagora/GetBalancoEnergetico/null
+<head><body> This object may be found <a HREF="https://tr.ons.org.br/Content/GetBalancoEnergetico/null">here</a> </body>
+302 text/html
