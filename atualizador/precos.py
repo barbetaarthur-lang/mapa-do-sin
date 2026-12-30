@@ -120,7 +120,12 @@ def newave(P, hoje):
 def principal():
     hoje = dt.datetime.now(dt.timezone(dt.timedelta(hours=-3))).date() if not os.environ.get('HOJE') else dia_(os.environ['HOJE'])
     c = os.path.join(DATA, 'precos.json'); velho = open(c, encoding='utf-8').read() if os.path.exists(c) else '{}'; P = json.loads(velho)
-    dessem(P, hoje); decomp(P, hoje); newave(P, hoje); P['lim'] = LIM
+    dessem(P, hoje); P['lim'] = LIM
+    for f in (decomp, newave):                                  # se um falhar, fica a previsão anterior
+        try: f(P, hoje)
+        except (Exception, SystemExit) as e:
+            print(f'  aviso: {f.__name__} falhou e ficou como estava: {e!r}')
+            if not P.get('dec' if f is decomp else 'nw'): raise
     fim = iso(dia_(P['d0']) + dt.timedelta(P['n'] - 1)); print('CMO até', fim, {s: P['cmo'][s][-1] for s in S4}, '| semanas', P.get('dec', {}).get('w', [])[:7], '| NEWAVE', P.get('nw', {}).get('pmo'))
     if texto(P) != velho: open(c, 'w', encoding='utf-8').write(texto(P)); print('arquivo alterado: precos')
 

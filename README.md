@@ -1,6 +1,6 @@
 # Mapa do Sistema Interligado Nacional
 
-Mapa interativo do SIN: linhas de transmissão de 230 kV ou mais, usinas acompanhadas pelo ONS, geração e carga diárias dos últimos 12 meses, reservatórios, cascatas hidráulicas, crescimento do sistema ano a ano e grandes blecautes e déficits de energia.
+Mapa interativo do SIN: linhas de transmissão de 230 kV ou mais, usinas acompanhadas pelo ONS, geração e carga diárias dos últimos 12 meses, reservatórios, cascatas hidráulicas, preços da energia, crescimento do sistema ano a ano e grandes blecautes e déficits de energia.
 
 Página estática, sem dependências externas. Para rodar no computador:
 
@@ -24,7 +24,9 @@ O arquivo `.github/workflows/atualiza.yml` roda `atualizador/atualiza.py` duas v
 - 17h07: nessa hora o ONS acaba de publicar os dados dos reservatórios
 - 19h23: o ONS publica geração, carga e intercâmbio do dia anterior por volta das 19h
 
-O script refaz geração, carga, intercâmbio, curva horária, energia armazenada e níveis dos reservatórios, confere a soma das usinas com o balanço do SIN e só grava se algo mudou. Se o ONS estiver fora do ar ou a conferência falhar, o mapa fica com os dados anteriores. O mapa mostra os últimos 12 meses.
+`atualizador/precos.py` roda em seguida e refaz a aba Preços: CMO do DESSEM (já com o dia seguinte, publicado por volta das 19h), semanas do DECOMP e, do NEWAVE, CMO mensal e valor da água por reservatório. O PLD mostrado é uma estimativa: CMO do ONS limitado pelo piso e pelos tetos da ANEEL. O oficial é o da CCEE. Os limites de cada ano ficam na tabela `LIM` desse arquivo e precisam ser atualizados todo mês de dezembro.
+
+O script principal refaz geração, carga, intercâmbio, curva horária, energia armazenada e níveis dos reservatórios, confere a soma das usinas com o balanço do SIN e só grava se algo mudou. Se o ONS estiver fora do ar ou a conferência falhar, o mapa fica com os dados anteriores. O mapa mostra os últimos 12 meses.
 
 Para rodar fora de hora: aba Actions, "Atualiza os dados do ONS", Run workflow.
 
