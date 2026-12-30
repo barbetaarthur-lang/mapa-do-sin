@@ -7,11 +7,22 @@ permissions:
 jobs:
   teste:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        dia: ["2026-12-28", "2026-12-25", "2026-12-13", "2026-09-16", "2026-06-24"]
     steps:
       - uses: actions/checkout@v4
-      - run: bash atualizador/teste.sh > teste.txt 2>&1 || true
       - run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f teste.txt && git commit -m "resultado do teste [skip ci]" && git push
+          nproc; pip install -q numpy scipy openpyxl 2>&1 | tail -1
+          export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+          mkdir -p testes; time timeout 80m python3 -u atualizador/fluxo/fluxo.py ${{ matrix.dia }} 2>&1 | tee testes/log-${{ matrix.dia }}.txt
+        shell: bash -eo pipefail {0}
+        id: conta
+        continue-on-error: true
+      - run: |
+          mkdir -p testes; cp data/fluxo.json testes/fluxo-${{ matrix.dia }}.json; gzip -9f testes/*.json; git checkout -- data; echo "${{ steps.conta.outcome }}" > testes/${{ matrix.dia }}.txt
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f testes; git commit -qm "teste ${{ matrix.dia }} [skip ci]"
+          for i in 1 2 3 4 5 6 7 8; do git pull -q --rebase origin montagem && git push -q && break; sleep $((RANDOM % 9 + 2)); done
