@@ -1,52 +1,119 @@
+200 183663681
+77452800 1. PDE 2036 - MÁXIMA DIURNA SECO.SAV
+83829760 2. PDE 2036 - MÁXIMA DIURNA ÚMIDO.SAV
+73013760 3. PDE 2036 - MÁXIMA NOTURNA SECO.SAV
+73533440 4. PDE 2036 - MÁXIMA NOTURNA ÚMIDO.SAV
+83878400 5. PDE 2036 - MÍNIMA NOTURNA SECO.SAV
+74995200 6. PDE 2036 - MÍNIMA NOTURNA ÚMIDO.SAV
+77452800 7. PDE 2036 - MÁXIMA COINCIDENTE.SAV
+83878400 8. PDE 2036 - MÍNIMA DIURNA COINCIDENTE.SAV
+686387 ListaUsinas.xlsx
+54645263 pwfs.zip
+96
+2030_1. PD 2036 - MÁXIMA DIURNA SECO.PWF
+2030_2. PD 2036 - MÁXIMA DIURNA ÚMIDO.PWF
+2030_3. PD 2036 - MÁXIMA NOTURNA SECO.PWF
+2030_4. PD 2036 - MÁXIMA NOTURNA ÚMIDO.PWF
+2030_5. PD 2036 - MÍNIMA NOTURNA SECO.PWF
+2030_6. PD 2036 - MÍNIMA NOTURNA ÚMIDO.PWF
+2030_7. PD 2036 - MÁXIMA COINCIDENTE.PWF
+2030_8. PD 2036 - MÍNIMA DIURNA COINCIDENTE.PWF
+2031_1. PD 2036 - MÁXIMA DIURNA SECO.PWF
+2031_2. PD 2036 - MÁXIMA DIURNA ÚMIDO.PWF
+2031_3. PD 2036 - MÁXIMA NOTURNA SECO.PWF
+2031_4. PD 2036 - MÁXIMA NOTURNA ÚMIDO.PWF
+2031_5. PD 2036 - MÍNIMA NOTURNA SECO.PWF
+2031_6. PD 2036 - MÍNIMA NOTURNA ÚMIDO.PWF
+2031_7. PD 2036 - MÁXIMA COINCIDENTE.PWF
+2031_8. PD 2036 - MÍNIMA DIURNA COINCIDENTE.PWF
+2032_1. PD 2036 - MÁXIMA DIURNA SECO.PWF
+2032_2. PD 2036 - MÁXIMA DIURNA ÚMIDO.PWF
+2032_3. PD 2036 - MÁXIMA NOTURNA SECO.PWF
+2032_4. PD 2036 - MÁXIMA NOTURNA ÚMIDO.PWF
+2032_5. PD 2036 - MÍNIMA NOTURNA SECO.PWF
+2032_6. PD 2036 - MÍNIMA NOTURNA ÚMIDO.PWF
+2032_7. PD 2036 - MÁXIMA COINCIDENTE.PWF
+2032_8. PD 2036 - MÍNIMA DIURNA COINCIDENTE.PWF
+/tmp/epe/z/pwfs/2030_1. PD 2036 - MÁXIMA DIURNA SECO.PWF
+6:TITU
+8:DAGR
+39:FAGR
+70:FAGR
+79:FAGR
+91:FAGR
+100:FAGR
+102:DOPC IMPR
+104:QLIM L VLIM L CREM L CTAP L STEP L NEWT L RCVG L RMON L FILE L CONT L
+105:NOVO L CELO L MFCT L ATCR L CPHS L IANG L
+107:DCTE
+109:BASE   100. DASE   100. TEPA    .01 EXST    .04 TETP     5. TBPA     5.
+110:TLPP     1. TEPR    .01 QLST    .04 TLPR     .1 TLPQ     2. TSBZ    .01
+111:TSBA     5. ASTP    .05 VSTP     5. TLVC     .5 TLTC    .01 TSFR  .1E-7
+112:ZMAX   500. TLPV     .5 VDVM   200. VDVN    40. TUDC   .001 TADC    .01
+113:PGER    30. TPST    .02 VFLD    70. ZMIN   .001 HIST    470 LFIT     10
+114:ACIT    150 LFCV      1 DCIT     10 VSIT     10 LPIT     50 LFLP     10
+115:PDIT     10 LCRT     24 LPRT     60 CSTP     5. ASDC     1.
+116:ICIT     30 DMAX      5 FDIV     2. ICMN    .05 VART     5. TSTP     32
+117:ICMV     .5 APAS    90. CPAR    70. VAVT     2. VAVF     5. VMVF    15.
+118:VPVT     2. VPVF     5. VPMF    10. VSVF    20. VINF     1. VSUP     1.
+119:TLSI     0. NDIR    20. STTR     5. TRPT   100. STIR     1. BFPO     1.
+120:LFPO     .1 TLMT     .5 TLMF     .5 TLMG     .5 PARS    10.            
+122:DBAR
+14137:DLIN
+33020:DCSC
+33026:DBSH
+33032:FBAN
+33038:FBAN
+33043:FBAN
+33048:FBAN
+33055:FBAN
+33061:FBAN
+33066:FBAN
+33071:FBAN
+33077:FBAN
+33084:FBAN
+33089:FBAN
+33095:FBAN
+33100:FBAN
+grep: write error: Broken pipe
+-- DBAR
+122:DBAR
+123-(Num)OETGb(   nome   )Gl( V)( A)( Pg)( Qg)( Qn)( Qm)(Bc  )( Pl)( Ql)( Sh)Are(Vf)M(1)(2)(3)(4)(5)(6)(7)(8)(9)(10
+124-    1 L1 DPAF1-1UHE013 2100551.7  54..4817  -9.  12.                       51000   5     2  5  4                   
+125-    4 L1 DPAF2A1UHE013 2100754.7  69.-13.3 -39.  23.                       51000   5     2  5  4                   
+126-    5 L1 DPAF2A2UHE013 2100654.6  69.-13.9 -39.  23.                       51000   5     2  5  4                   
+127-    6 L1 DPAF2A3UHE013 2 98055.3  70.3.934 -39.  23.                       51000   5     2  5  4                   
+-- DLIN
+14137:DLIN
+14138-(De )d O d(Pa )NcEPM( R% )( X% )(Mvar)(Tap)(Tmn)(Tmx)(Phs)(Bc  )(Cn)(Ce)Ns(Cq)(1)(2)(3)(4)(5)(6)(7)(8)(9)(10 (U) Uop
+14139-   33        35 1           4.11         1.                     99999999  9999 16 16                           1   1
+14140-   34        35 1           4.11         1.                     99999999  9999 16 16                           1   1
+14141-  104     12104 1         4.8075         1.                     230.230.  250. 16 16                           1   1
+14142-  108       381 1            7.5         1.                     200.200.  200.  5  5                           1   1
+-- DGER
+-- DELO
+43612:DELO
+43613-(No) O ( V ) ( P ) (   Identificacao  ) M E T
+43614-   1    600. 1566. POLO 1 F.IG - IBIUNA N L
+43615-   2    600. 1566. POLO 2 F.IG - IBIUNA N L
+43616-   3    600. 1566. POLO 3 F.IG - IBIUNA N L
+43617-   4    600. 1566. POLO 4 F.IG - IBIUNA N L
+-- DCBA
+43634:DCBA
+43635-(No) O TP(   Nome   )Gl( Vd)                                      ( Rs)(Elo
+43636-  10   1+RET-ITAIPU01   600.                                              1
+43637-  20    +INV-ITAIPU01  585.8                                              1
+43638-  30    0NTR-ITAIPU01     0.                                              1
+43639-  40    0NTI-ITAIPU01     0.                                              1
+== capacidade-geracao
+== usina_conjunto
+dataset/usina_conjunto/RELACIONAMENTO_USINA_CONJUNTO.csv
+== modalidade_usina
 == programacao_fluxo_controlado
- dataset/programacao_fluxo_controlado/PROGRAMACAO_FLUXO_CONTROLADO_2025_02_17.xlsx  2025-02-16T23:44:34.000Z    57461
- dataset/programacao_fluxo_controlado/PROGRAMACAO_FLUXO_CONTROLADO_2025_02_18.csv  2025-02-18T04:14:54.000Z    145269
- dataset/programacao_fluxo_controlado/PROGRAMACAO_FLUXO_CONTROLADO_2025_02_18.xlsx  2025-02-18T04:15:00.000Z    57590
- dataset/programacao_fluxo_controlado/PROGRAMACAO_FLUXO_CONTROLADO_2025_02_19.csv  2025-02-19T01:24:51.000Z    145220
- dataset/programacao_fluxo_controlado/PROGRAMACAO_FLUXO_CONTROLADO_2025_02_19.xlsx  2025-02-19T01:25:02.000Z    57452
-din_programacaodia;num_patamar;nom_elementofluxocontrolado;dsc_elementofluxocontrolado;tip_terminal;cod_submercado;val_carga
-2025-08-30;1;BtB 1 CPV - T1;Back to Back 1 C. Porto Velho;1;SE ;-146.00
-2025-08-30;2;BtB 1 CPV - T1;Back to Back 1 C. Porto Velho;1;SE ;-146.00
-2025-08-30;48;Polo 3 Xingu - Terminal Rio - T2;Xingu - Terminal Rio;2;SE ;400.00
-2025-08-30;48;Polo 4 Xingu - Terminal Rio - T2;Xingu - Terminal Rio;2;SE ;0.00
-== balanco_dessem_detalhe
- dataset/balanco_dessem_detalhe/  2024-09-19T13:37:40.000Z    0
-din_programacaodia;num_patamar;cod_subsistema;val_demanda;val_ger_hidraulica;val_ger_pch;val_ger_termica;val_ger_pct;val_ger_eolica;val_ger_fotovoltaica;val_ger_mmgd;val_cons_elevatoria
-2026-04-21;1;N;8436.020;16985.520;67.000;1932.470;106.000;18.000;0.000;0.000;0.000
-2026-04-21;1;NE;14530.160;5122.920;110.000;107.000;415.000;12943.000;0.000;0.000;0.000
-2026-04-21;48;S;12553.470;4747.620;715.000;673.000;66.000;575.000;0.000;0.000;0.000
-2026-04-21;48;SE;44996.430;32382.330;2785.000;3467.000;961.000;222.000;0.000;0.000;49.400
-== cophi
-sts_restricao;num_fsarh;ano_fsarh;cod_dpp;nom_agente;tip_declaracao;dsc_evento;nom_regiaohidrografica;nom_bacia;nom_rio;nom_reservatorio;dsc_localizacaorestricao;dsc_restricoesmontante;dsc_restricoesjusante;dsc_caracteristicarestricao;tip_atualizacao;dsc_temporalidaderestricao;tip_valor;dsc_pontocontrole;dsc_caracteristicavalor;dsc_caracteristicataxa;val_restricao;hor_taxa;dat_inicio;dat_termino;dsc_infoadicionais;dsc_justificativatecnica
-Vencido;8;2018;93.0;ENGIE;Restrição;"Programação Diária - SUL;CNOS;Tempo Real Emergencial - COSR-S;DESSEM;";Uruguai;Uruguai;Rio Passo Fundo;Passo Fundo;Jusante;;Vazão Vertida Máxima;Não-Condicionada;Alteração;Temporária;;;;;1620.00;0.0;2017-03-02 00:00:00;2018-02-28 00:00:00;Impedimento da Comporta na UHE Passo Fundo;Impedimento da Comporta do Vertedouro da UHE Passo Fundo  O vertedouro da UHE Passo Fundo passará por um processo de reforma geral, com início em 02 de março de 2017 e previsão de término em 28 de fevereiro de 2018, serão considerados nos processos de recuperação os sistemas de ac
-Vencido;11;2018;103.0;FOZ DO CHAPECÓ;Restrição;"Tempo Real Emergencial - COSR-S; Programação Diária - SUL";Uruguai;Uruguai;Rio Uruguai;Foz do Chapecó;Jusante;;Vazão Defluente Máxima;Condicionada;Inclusão;Temporária;;Sujeito à previsão de afluências médias à usina entre sexta e domingo inferior a 1.000m³/s.;;;1000.00;0.0;2018-01-19 00:00:00;2018-07-19 00:00:00;Atendimento a Resolução ANA n° 4, de 17 de janeiro de 2018.;Restrição de vazão máxima a jusante:  Restrição de vazão defluente máxima para a UHE Foz do Chapecó para atender a resolução ANA n° 4, de 17 de janeiro de 2018.  A restrição é se
-Vencido;11737;2026;92.0;ENGIE;Restrição;"CNOS;Tempo Real - COSR-S;Programação Diária - SUL;";Uruguai;Uruguai;Rio Uruguai;Itá;Jusante;;Vazão Vertida Mínima;Não-Condicionada;Inclusão;Temporária;Normal;;Outras;;500.00;;2026-12-29 08:30:00;2026-12-29 10:30:00;Implementação Temporária de Vazão Vertida (500 m³/s) no V1 para Mitigação de Condições Ambientais a Jusante da UHE Itá;"FSAR-H: Vazão Vertida Mínima 500 m³/s (Temporário)  - Tendo em vista o agravamento das condições ambientais no rio Uruguai. a jusante da barragem da UHE Itá (UHIT), na região entre a bacia de dissipação do vertedouro n º1 e 
-Aceito;11738;2026;45.0;PARANAPANEMA;Intervenção;"CNOS;DESSEM;Tempo Real - COSR-SE;Programação Diária - SE;";Paraná;Paraná;Rio Paraná;Jupiá;Jusante;;Vazão Turbinada Máxima;Não-Condicionada;Inclusão;Temporária;Normal;;Instantânea;;1730.00;;2026-12-29 08:00:00;2026-12-30 23:59:00;PASS TRHOUGH;RESTRIÇÃO DE GERAÇÃO MÁXIMA DE 300 MW NA UHE JUPIÁ, PARA POSSIBILITAR AS MANOBRAS DE TRANSPOSIÇÃO (PASS TRHOUGH) DE PLANTAS AQUÁTICAS ADVINDAS DA CALHA DO RIO TIETÊ (UHE TRÊS IRMÃOS), ATRAVÉS DOS VERTEDOUROS DA UHE JUPIÁ E, EVITANDO-SE ASSIM A CHEGADA DESSAS PLANTAS ATÉ A TOMADA DÁGUA DAS UGs.  A UHE Jupiá g
-== ind_qualid_dfp_regime
-id_periodicidade;din_referencia;num_desvio_perm_sobre;num_desvio_perm_sub;num_desvio_dist_sobre;num_desvio_dist_sub;num_minutos;val_dfp
-AN;2016-01-01;13;15;0;6;44640;0.9993726755388268
-AN;2016-02-01;57;22;0;6;86460;0.99908621926111
-ME;2026-09-01;33;76;0;0;43200;0.997476851851852
-ME;2026-10-01;29;41;0;0;44640;0.9984318996415772
-== programacao_diaria
- dataset/programacao_diaria/PROGRAMACAO_DIARIA_2025_02_17.xlsx  2025-02-16T23:46:19.000Z    7479377
- dataset/programacao_diaria/PROGRAMACAO_DIARIA_2025_02_18.csv  2025-02-18T04:16:54.000Z    33295924
- dataset/programacao_diaria/PROGRAMACAO_DIARIA_2025_02_18.xlsx  2025-02-18T04:17:55.000Z    7471327
- dataset/programacao_diaria/PROGRAMACAO_DIARIA_2025_02_19.csv  2025-02-19T01:26:10.000Z    33296403
- dataset/programacao_diaria/PROGRAMACAO_DIARIA_2025_02_19.xlsx  2025-02-19T01:27:11.000Z    7471525
-din_programacaodia;num_patamar;cod_exibicaousina;nom_usina;tip_geracao;nom_modalidadeoperacao;id_subsistema;nom_subsistema;id_estado;nom_estado;val_geracaoprogramada;val_disponibilidade;val_ordemmerito;val_inflexibilidade;val_uc;val_razaoeletrica;val_geracaoenergetica;val_gesubgsub;val_exportacao;val_reposicaoexportacao;val_faltacombustivel
-2025-08-30;1;CEUCZ;EOL ICARAIZINHO;EÓLICA;TIPO I;NE;SUBSISTEMA NORDESTE                                         ;CE;CEARA                         ;43.00;0.00;;;;;;;;;
-2025-08-30;2;CEUCZ;EOL ICARAIZINHO;EÓLICA;TIPO I;NE;SUBSISTEMA NORDESTE                                         ;CE;CEARA                         ;42.00;0.00;;;;;;;;;
-2025-08-30;47;UYBRRSCTA--TGE-9;CI MELO-TGE-9;TÉRMICA;;S ;SUBSISTEMA SUL                                              ;UY;DADOS REF. URUGUAI            ;0.00;0.00;0.00;0.00;0.00;0.00;0.00;0.00;0.00;0.00;0.00
-2025-08-30;48;UYBRRSCTA--TGE-9;CI MELO-TGE-9;TÉRMICA;;S ;SUBSISTEMA SUL                                              ;UY;DADOS REF. URUGUAI            ;0.00;0.00;0.00;0.00;0.00;0.00;0.00;0.00;0.00;0.00;0.00
-1920 ['din_programacaodia', 'num_patamar', 'nom_elementofluxocontrolado', 'dsc_elementofluxocontrolado', 'tip_terminal', 'cod_submercado', 'val_carga']
-din_programacaodia 1 ['2025-08-30']
-num_patamar 48 ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23', '24', '25', '26', '27', '28', '29', '30', '31', '32', '33', '34', '35', '36', '37', '38', '39', '40', '41', '42', '43', '44', '45', '46', '47', '48']
-nom_elementofluxocontrolado 40 ['BtB 1 CPV - T1', 'BtB 1 CPV - T2', 'BtB 2 CPV - T1', 'BtB 2 CPV - T2', 'CF MELO - T1', 'CF URUGUAIANA - T1', 'GARABI 1B - T1', 'GARABI 2B - T1', 'IMP PARAGUAI CONT - T1', 'IMP PARAGUAI INT - T1', 'LT 230 KV Boa Vista / Sta Elena - T1', 'Polo 1 CPV-ARA2 - T1', 'Polo 1 CPV-ARA2 - T2', 'Polo 1 FOZ-IBI - T1', 'Polo 1 FOZ-IBI - T2', 'Polo 1 XNG-EST - T1', 'Polo 1 XNG-EST - T2', 'Polo 2 CPV-ARA2 - T1', 'Polo 2 CPV-ARA2 - T2', 'Polo 2 FOZ-IBI - T1', 'Polo 2 FOZ-IBI - T2', 'Polo 2 XNG-EST - T1', 'Polo 2 XNG-EST - T2', 'Polo 3 CPV-ARA2 - T1', 'Polo 3 CPV-ARA2 - T2', 'Polo 3 FOZ-IBI - T1', 'Polo 3 FOZ-IBI - T2', 'Polo 4 CPV-ARA2 - T1', 'Polo 4 CPV-ARA2 - T2', 'Polo 4 FOZ-IBI - T1', 'Polo 4 FOZ-IBI - T2', 'CF RIVERA - T1', 'Defasador Angra - T1', 'Defasador Angra - T2', 'Defasador Porto Colombia - T1', 'Defasador Porto Colombia - T2', 'Polo 3 Xingu - Terminal Rio - T1', 'Polo 4 Xingu - Terminal Rio - T1', 'Polo 4 Xingu - Terminal Rio - T2', 'Polo 3 Xingu - Terminal Rio - T2']
-dsc_elementofluxocontrolado 23 ['Back to Back 1 C. Porto Velho', 'Back to Back 2 C. Porto Velho', 'CF MELO', 'CF Uruguaiana', 'GARABI 1B', 'GARABI 2B', 'IMP PARAGUAI CONT', 'IMP PARAGUAI INT', 'Interligação Brasil / Venezuela', 'Polo 1 C. Porto Velho - Araraquara 2', 'Polo 1 Foz Iguaçu - Ibiuna', 'Polo 1 Xingu - Estreito', 'Polo 2 C. Porto Velho - Araraquara 2', 'Polo 2 Foz Iguaçu - Ibiuna', 'Polo 2 Xingu - Estreito', 'Polo 3 C. Porto Velho - Araraquara 2', 'Polo 3 Foz Iguaçu - Ibiuna', 'Polo 4 C. Porto Velho - Araraquara 2', 'Polo 4 Foz Iguaçu - Ibiuna', 'RIVERA', 'Transformador Defasador Angra', 'Transformador Defasador Porto Colombia', 'Xingu - Terminal Rio']
-tip_terminal 2 ['1', '2']
-cod_submercado 4 ['SE ', 'S  ', 'RR ', 'N  ']
-val_carga 56 ['-146.00', '-50.00', '-100.00', '-160.00', '-180.00', '146.00', '50.00', '100.00', '160.00', '180.00', '0.00', '15.00', '14.00', '13.00', '11.00', '9.00', '5.00', '3.00', '7.00', '8.00', '-239.00', '-287.00', '-228.00', '-262.00', '-232.00', '-222.00', '239.00', '287.00', '228.00', '262.00', '232.00', '222.00', '-200.00', '-500.00', '-600.00', '-850.00', '-900.00', '-300.00', '-400.00', '200.00', '500.00', '600.00', '850.00', '900.00', '300.00', '400.00', '-450.00', '-375.00', '-150.00', '450.00', '375.00', '150.00', '-1000.00', '-800.00', '1000.00', '800.00']
-2355 linhas 1879 ativas; com barra 1874 com x 1879 com limite 1651
-Counter({'230.0': 1077, '500.0': 443, '345.0': 178, '525.0': 93, '440.0': 67, '765.0': 9, '600.0': 8, '800.0': 4})
-Counter({'BASICA': 1654, 'COMPLEMENTAR': 225})
+dataset/programacao_fluxo_controlado/PROGRAMACAO_FLUXO_CONTROLADO_2026_12_28.csv
+dataset/programacao_fluxo_controlado/PROGRAMACAO_FLUXO_CONTROLADO_2026_12_29.csv
+dataset/programacao_fluxo_controlado/PROGRAMACAO_FLUXO_CONTROLADO_2026_12_30.csv
+id_subsistema;nom_subsistema;id_estado;nom_estado;nom_modalidadeoperacao;nom_agenteproprietario;nom_agenteoperador;nom_tipousina;nom_usina;ceg;nom_unidadegeradora;cod_equipamento;num_unidadegeradora;nom_combustivel;dat_entradateste;dat_entradaoperacao;dat_desativacao;val_potenciaefetiva
+NE;NORDESTE       ;AL;ALAGOAS;TIPO I;AXIA NORDESTE;AXIA NORDESTE;HIDROELÉTRICA;XINGÓ;UHE.PH.SE.027053-9.01;UG  527 MW USINA XINGO               2 AL;ALUXG-0UG2          ;2     ;HIDRÁULICA;1996-12-20;1996-12-20;;527.0
+id_subsistema;nom_subsistema;estad_id;nom_estado;id_tipousina;nom_tipousina;id_conjuntousina;id_ons_conjunto;id_ons_usina;nom_conjunto;nom_usina;ceg;dat_iniciorelacionamento;dat_fimrelacionamento
+N;Norte;AM;AMAZONAS;UHE;Hidroelétrica;;;AMBA  ;;Balbina;UHE.PH.AM.000190-2.01;1989-02-13;
