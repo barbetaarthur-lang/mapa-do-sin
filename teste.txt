@@ -1,0 +1,45 @@
+== pastas do ONS
+ ../ acesso_consumidor/ acesso_distribuidor/ acesso_gerador/ acesso_provisorio/ bacia_contorno/ balanco_dessem_detalhe/ balanco_dessem_geral/ balanco_energia_subsistema_ho/ capacidade-geracao/ capacidade-transformacao/ carga_energia_di/ carga_energia_me/ carga_programada_tm/ carga_verificada_tm/ cargaglobal_roraima/ classificacao_evt/ cmo_se/ cmo_tm/ cophi/ curva-carga-ho/ cvu_usitermica_se/ dados_gt_novomodelo_ct_pmo_pld/ dados_hidrologicos_di/ dados_hidrologicos_ho/ demanda_maxima_di/ deprec_fluv/ deprec_hidro/ dessem_operacaohidro/ disponibilidade_usina_ho/ ear_bacia_di/ ear_ree_di/ ear_reservatorio_di/ ear_subsistema_di/ ena_bacia_di/ ena_ree_di/ ena_reservatorio_di/ ena_subsistema_di/ energia_vertida_turbinavel_ho/ equipamento_controle_reativo/ fator_capacidade_2_di/ geracao_exportacao_internacional_ho/ geracao_itaipu/ geracao_termica_despacho_2_ho/ geracao_usina_2_ho/ grandezas_fluviometricas_di/ hist_despacho_energia/ importacaoenergia-comercial-2-ho/ ind-disponibilidade-geracao-sin/ ind_confiarb_atls/ ind_confiarb_ccal/ ind_confiarb_ccat/ ind_confiarb_ciper/ ind_confiarb_dreq_freq/ ind_confiarb_energianaosuprida/ ind_confiarb_robustez/ ind_confiarb_severidade/ ind_disponibilidade_fgeracao_uge_an/ ind_disponibilidade_fgeracao_uge_me/ ind_disponibilidade_ft_conversor_me/ ind_disponibilidade_ft_reativo_me/ ind_disponibilidade_ft_trlt_me/ ind_providencia_ecpa_pcpa/ ind_qualid_dfd_evento/ ind_qualid_dfd_meano/ ind_qualid_dfp_regime/ intercambio_internacional_ho/ intercambio_modalidade_ho/ intercambio_nacional_ho/ interrupcao_carga/ liberacao_oper_uge/ linha_transmissao/ modalidade_usina/ newave_matriz_pmo/ newave_previsao_unsi_pmo/ newave_resultados_pmo/ oferta_respostademanda/ ofertapreco-importacao-se/ pequenoreforcotr/ precipitacao_estacao_di/ previsaocargaglobalpmo/ previsaocargasemanal/ programacao_diaria/ programacao_fluxo_controlado/ programacao_x_previsao/ res_cotaareavolume/ res_volumeespera/ reservatorio/ restricao_coff_eolica_detail_tm/ restricao_coff_eolica_intrasemihora/ restricao_coff_eolica_tm/ restricao_coff_fotovoltaica_detail_tm/ restricao_coff_fotovoltaica_intrasemihora/ restricao_coff_fotovoltaica_tm/ subestacao/ taxa_teif_teip/ taxa_teif_teip_oper/ taxa_teif_teip_parametro/ uge_opera_csi/ usi_servicoancilar_sandbox/ usina_conjunto/ usina_pqu/ 
+== cmo
+2026-01-31T22:01:11.000Z 9651 dataset/cmo_se/CMO_SEMANAL_2025.csv
+2026-12-29T22:01:06.000Z 9841 dataset/cmo_se/CMO_SEMANAL_2026.csv
+2026-01-31T22:01:32.000Z 2483299 dataset/cmo_tm/CMO_SEMIHORARIO_2025.csv
+2026-12-29T22:01:13.000Z 2450204 dataset/cmo_tm/CMO_SEMIHORARIO_2026.csv
+== cmo_tm/CMO_SEMIHORARIO_2026.csv
+200
+id_subsistema;nom_subsistema;din_instante;val_cmo
+NE;NORDESTE;2026-01-01 00:00:00;170.16
+N;NORTE;2026-01-01 00:00:00;176.03
+N;NORTE;2026-12-30 23:30:00;89.46
+SE;SUDESTE;2026-12-30 23:30:00;0.19
+S;SUL;2026-12-30 23:30:00;0.18
+== cmo_se/CMO_SEMANAL_2026.csv
+200
+id_subsistema;nom_subsistema;din_instante;val_cmomediasemanal;val_cmoleve;val_cmomedia;val_cmopesada
+N;NORTE;2026-01-02;289.25;289.25;289.25;289.25
+NE;NORDESTE;2026-01-02;163.88;162.82;164.14;166.44
+NE;NORDESTE;2026-12-25;0.00;0.00;0.00;0.00
+S;SUL;2026-12-25;0.00;0.00;0.00;0.00
+SE;SUDESTE;2026-12-25;0.00;0.00;0.00;0.00
+== CCEE
+403 1075
+<meta charset="UTF-8"><title>Acesso bloqueado</title><link rel=icon href=data:,>
+<style>body{font:13px Arial;color:#555;max-width:580px;margin:12px auto;padding:10px}b{color:#0d0a6e}i{color:#888;font-style:normal}h1{font-size:24px;color:#0d0a6e;margin:0}h3{font-size:13px;color:#c0392b;margin:2px 0 12px}</style>
+<h1>CCEE</h1><h3>● acesso bloqueado · <i>access blocked</i></h3>
+<p>Seu acesso foi bloqueado por não atender às políticas de segurança da CCEE. Solicite ao seu time de Segurança/TI a revisão das chamadas HTTPS/API e, se necessário, abra um chamado informando o Error Code e o IP abaixo.<br>
+<i>Access was blocked for not meeting CCEE security policies. Ask your Security/IT team to review HTTPS/API requests and, if needed, open a ticket with the Error Code and IP below.</i></p>
+<p><b>Error code:</b> 0.50ed2c17.1798595605.8d523a8<br>
+<b>Date/time:</b> <span id=d></span><br>
+<b>IP:</b> 172.203.198.161</p>
+<p>0800 591 4185 · atendimento@ccee.org.br</p>
+<script>d.textContent=new Date().toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo'})</script>
+-- pld_horario
+erro Expecting value: line 1 column 1 (char 0)
+-- pld_media_mensal
+erro Expecting value: line 1 column 1 (char 0)
+-- pld_media_diaria
+erro Expecting value: line 1 column 1 (char 0)
+-- pld_media_semanal
+erro Expecting value: line 1 column 1 (char 0)
+-- pld_horario_submercado
+erro Expecting value: line 1 column 1 (char 0)
