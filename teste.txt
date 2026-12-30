@@ -1,4 +1,4 @@
   sem arquivo: newave_resultados_pmo/NEWAVE_RESULTADOS_MEDIA_PMO_2027_01.csv
 CMO até 2026-12-30 {'SE': 0.38, 'S': 0.37, 'NE': 0.37, 'N': 39.29} | semanas [['2027-01-01', 0.06, 0.06, 0.06, 302.64], ['2027-01-08', 0.11, 0.11, 0.11, 302.64], ['2027-01-15', 0.13, 0.13, 0.13, 302.64], ['2027-01-22', 0.12, 0.12, 0.12, 302.64], ['2027-01-29', 0.09, 0.09, 0.09, 302.64], ['2027-02-05', 0.15, 0.15, 0.15, 302.64]] | NEWAVE 2026-12
 arquivo alterado: precos
--rw-r--r-- 1 runner runner 72613 Dec 30 02:04 data/precos.json
+-rw-r--r-- 1 runner runner 72613 Dec 30 02:07 data/precos.json
