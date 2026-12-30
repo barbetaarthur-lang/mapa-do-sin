@@ -38,6 +38,8 @@ for c in CEN:
     TAPC[c]=v
 nc,lab=connected_components(sp.csr_matrix((np.ones(len(RA)),(RA[:,0].astype(int),RA[:,1].astype(int))),(NT,NT)),directed=False)
 gr=np.bincount(lab); PR=lab==gr.argmax()
+for a,i in ix.items():
+    if a[2] in('UY','AR','VE'): PR[i]=False        # ligações internacionais sem intercâmbio no dia ficam abertas
 # reatores e capacitores do cadastro do ONS
 q=reat(pickle.load(open('/home/claude/mapa-do-sin/modelo/resq.pkl','rb')),None,{b:B[b]['kv'] for b in B}); FX=np.zeros(nN)
 for b,v in q.items():

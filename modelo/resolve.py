@@ -71,8 +71,8 @@ def foto(x,log=0,maxr=26,rec=0,MV=None):
     """resolve a hora: carga por subsistema (perdas e intercâmbio medido), faixa de reativo, reatores/capacitores reais e tapes"""
     MV=np.arange(NT) if MV is None else MV; c=x['c']; Vr=vref(c); x0=x; x=dict(x)
     for k in('PG','PL','QL'): x[k]=np.bincount(MV,x0[k],minlength=NT)
-    qn,qm=limites(x['PG']); g_=(qm-qn>.5)&PR; qn=np.where(g_,qn+BLO,0)*PR; qm=np.where(g_,qm+BHI,0)*PR; bk=~g_&(BHI-BLO>.5)&PR; bk[REFB]=False; bk[:nN]=False; RAx=RA.copy(); RAx[:,5]=TAPC[c]; on=np.zeros(len(CH),bool); lin=BFX; fs={s:.965 for s in SS}
-    PP=(x['PG']+x['cc'])/100; PP[MORTA]=0
+    CCV=x['cc'].copy(); dcc=0.; bip=x['med']['cc']; q0n,q0m=limites(x['PG']); qn=q0n-.5*abs(CCV); qm=q0m+.1*abs(CCV); g_=(qm-qn>.5)&PR; qn=np.where(g_,qn+BLO,0)*PR; qm=np.where(g_,qm+BHI,0)*PR; bk=~g_&(BHI-BLO>.5)&PR; bk[REFB]=False; bk[:nN]=False; RAx=RA.copy(); RAx[:,5]=TAPC[c]; on=np.zeros(len(CH),bool); lin=BFX; fs={s:.965 for s in SS}
+    PP=(x['PG']+x['cc'])/100; PP[MORTA]=0; w_=np.array([max(-x['cc'][nXIN],0)]+[max(x['cc'][nEMA],0),max(x['cc'][nTRI],0)]); expx=dict(x['exp'])
     def carga(): Sl=(x['PL']+1j*x['QL'])*np.array([fs[s] for s in SS])[ss_]/100; Sl[MORTA]=0; return Sl
     tem=(abs(PP)>1e-9)|(x['PL']>0)|(x['QL']!=0)|(qm-qn>.5)|bk|(abs(lin)>1e-9)|(abs(FIXO)>1e-9); tem[:nN]=True; at=PR.copy(); par=np.zeros(NT,int)-1; ordem=[]
     uni=[set(v) for v in VIZ]; fila=[i for i in range(nN,NT) if PR[i] and not tem[i] and len(uni[i])<=1]
@@ -117,8 +117,12 @@ def foto(x,log=0,maxr=26,rec=0,MV=None):
             if j>=0: e=_ram[i,j]; sg=1 if f_[e]==i else -1; V1[i]=V1[j]*(RAx[e,5]/RAx[e,6])**sg; t1[i]=t1[j]+np.radians(RAx[e,7])*sg
         V,th=V1,t1; U=V*np.exp(1j*th); S=U*np.conj(Y@U); Sf=U[f_]*np.conj(Yf@U); St=U[t_]*np.conj(Yt@U)
         ex={s:(Sf.real[fr&(SI==s)].sum()+St.real[fr&(SJ==s)].sum())*100 for s in SS}; pes={s:Sl.real[sN==s].sum()*100 for s in SS}
-        folga=(S.real+Sl.real-PP)[REFB]*100; dif={s:ex[s]-x['exp'][s] for s in SS}; dif['SE']=-folga-sum(dif[s] for s in SS if s!='SE'); gr=max(abs(dif[s]) for s in SS)
+        folga=(S.real+Sl.real-PP)[REFB]*100; dif={s:ex[s]-expx[s] for s in SS}; dif['SE']=-folga-sum(dif[s] for s in SS if s!='SE'); gr=max(abs(dif[s]) for s in SS)
         for s in SS: fs[s]*=1+np.clip(dif[s]/pes[s],-.05,.05)
+        # bipolos de Xingu: potência ajustada para o intercâmbio N→SE calculado bater com o medido
+        nsAC=(Sf.real[(SI=='N')&(SJ=='SE')].sum()+St.real[(SI=='SE')&(SJ=='N')].sum())*100; er=nsAC+bip+dcc-x['med']['ns']
+        if 1<=it<=9 and abs(er)>15 and bip>300:
+            d_=float(np.clip(-er/.6,-700,700)); d_=float(np.clip(dcc+d_,-.95*bip,7900-bip))-dcc; dcc+=d_; fE=w_[1]/max(w_[1]+w_[2],1); PP[nXIN]-=d_/100; PP[nEMA]+=d_*fE/100; PP[nTRI]+=d_*(1-fE)/100; expx['N']-=d_; expx['SE']+=d_
         nt=ns=0
         if it>=6 and it<maxr-3:
             if c not in SENS: SENS[c]=sens_tap(arg,RAx,V,th,nb)
@@ -151,4 +155,4 @@ def foto(x,log=0,maxr=26,rec=0,MV=None):
         if log: print(it,'fase',fase,'NR',len(h)-1,'folga %.0f'%folga,{s:round(float(dif[s])) for s in dif},'tap',nt,'manobra',ns)
         if fase==2 and ns==0 and gr<15 and nt<=10: break
     qg=q*100; qg[REFB]=(S.imag+Sl.imag)[REFB]*100
-    return dict(ok=True,MV=MV,V=V,th=th,H=H,it=it,on=on,qg=qg,qn=qn,qm=qm,Sf=Sf*100,St=St*100,Sl=Sl*100,PP=PP*100,fs=fs,S=S*100,RAx=RAx,Y=Y,Yf=Yf,Yt=Yt,Vr=Vr2,ep=EP,folga=folga,dif=dif,h=h,ysh=ysh,at=at,nb=nb,arg=arg,q=q,lo=l2,hi=h2,x=x,ordem=ordem,par=par)
+    return dict(ok=True,dcc=dcc,bip=bip,er=er,MV=MV,V=V,th=th,H=H,it=it,on=on,qg=qg,qn=qn,qm=qm,Sf=Sf*100,St=St*100,Sl=Sl*100,PP=PP*100,fs=fs,S=S*100,RAx=RAx,Y=Y,Yf=Yf,Yt=Yt,Vr=Vr2,ep=EP,folga=folga,dif=dif,h=h,ysh=ysh,at=at,nb=nb,arg=arg,q=q,lo=l2,hi=h2,x=x,ordem=ordem,par=par)

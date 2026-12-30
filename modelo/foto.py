@@ -52,12 +52,6 @@ def cargaUF(d,campo='val_cargaglobalsmmgd'):
         us=AR[a].split(); w=[WL[cen(h),u][0].sum() for u in us]
         for u,z in zip(us,w): r[u,h]+=sum(v)/len(v)*z/sum(w)
     return r
-# usinas não despachadas (o ONS só publica o total por estado): repartidas pela potência das PCH, CGH e térmicas pequenas sem medição individual
-_med={key(g['ceg']) for g in GER if float(g['val_geracao'] or 0)>0 and 'PQU' not in g['nom_usina']}|{q for g in GER for q in cj.get(g['id_ons'],[])}
-PEQ=collections.defaultdict(lambda:np.zeros(NT))
-for n,nm,c_,t,uf,p in list(wb['Usinas'].iter_rows(values_only=True))[1:]:
-    k=key(c_); i=ps(n) if n in B else None
-    if k and k not in _med and i is not None and PR[i] and re.match(r'(PCH|CGH|UTE|UHE)',str(c_)) and float(p or 0)<=60: PEQ[UFn.get(n) or uf][i]+=float(p or 0)
 A_=sp.csr_matrix((np.ones(2*len(RA)),(np.r_[f_,t_],np.r_[t_,f_])),(NT,NT))
 # eólicas, solares e usinas pequenas entram na alta da subestação coletora (sem a rede interna do parque)
 ALVO={}; INTERNO=set()
@@ -88,7 +82,7 @@ for i,(a,b) in QL.items():
 RENP=np.zeros(NT,bool); RENP[[ALVO.get(i,i) for i in REN if i is not None]]=True
 for v in(BLO,BHI,BFX): v[sorted(INTERNO)]=0
 INTERNO-=set(ALVO.values()); INTERNO={i for i in INTERNO if i>=nN and _cg[i]==0}
-_m=np.zeros(NT,bool); _m[sorted(INTERNO)]=True; _c=_m[f_]|_m[t_]; RA[_c,2]=0; RA[_c,3]=1e9; RA[_c,4]=0; PR[_m]=False
+_m=np.zeros(NT,bool); _m[sorted(INTERNO)]=True; _m[[i for a,i in ix.items() if a[2] in('UY','AR','VE')]]=True; _c=_m[f_]|_m[t_]; RA[_c,2]=0; RA[_c,3]=1e9; RA[_c,4]=0; PR[_m]=False
 _nc,_l=connected_components(sp.csr_matrix((np.ones((~_c).sum()),(f_[~_c],t_[~_c])),(NT,NT)),directed=False); PR&=_l==np.bincount(_l).argmax()
 print('coletores',len(set(ALVO.values())),'internas',len(INTERNO))
 # elevadores: nº de unidades compatível com a potência instalada (reatância de ~14% na base da usina)
@@ -119,6 +113,12 @@ COMP={i:(max(a,-400),min(b,400)) for i,(a,b) in COMP.items() if PR[i] and not an
 # grupos de nós de alta ligados por impedância desprezível
 _g=[e for e in range(len(RA)) if f_[e]<nN and t_[e]<nN and abs(RA[e,3])<6e-4]
 _,GRP=connected_components(sp.csr_matrix((np.ones(len(_g)),(f_[_g],t_[_g])),(nN,nN)),directed=False)
+# usinas não despachadas (o ONS só publica o total por estado): repartidas pela potência das PCH, CGH e térmicas pequenas sem medição individual
+_med={key(g['ceg']) for g in GER if float(g['val_geracao'] or 0)>0 and 'PQU' not in g['nom_usina']}|{q for g in GER for q in cj.get(g['id_ons'],[])}
+PEQ=collections.defaultdict(lambda:np.zeros(NT))
+for n,nm,c_,t,uf,p in list(wb['Usinas'].iter_rows(values_only=True))[1:]:
+    k=key(c_); i=ps(n) if n in B else None
+    if k and k not in _med and i is not None and PR[ALVO.get(i,i)] and re.match(r'(PCH|CGH|UTE|UHE)',str(c_)) and float(p or 0)<=60: PEQ[UFn.get(n) or uf][i]+=float(p or 0)
 PALV=np.array([ALVO.get(i,i) for i in range(NT)])
 def geracao(d):
     P=np.zeros((24,NT)); pq=collections.defaultdict(float); it=np.zeros(24); mad=np.zeros(24); fora=0; sub=collections.defaultdict(float)
@@ -129,7 +129,7 @@ def geracao(d):
         if g['id_ons']=='PYIT50': it[h]+=v; continue
         if g['id_estado']=='RO' and re.search('JIRAU|S(AN)?TO.? ?ANT',g['nom_usina'].upper()): mad[h]+=v; continue
         if 'PQU' in g['nom_usina']: pq[g['id_estado'],h]+=v; continue
-        k=key(g['ceg']); bs=eb.get(k) or [z for q in cj.get(g['id_ons'],[]) for z in eb.get(q,[])]; bs=[(ps(n),p) for n,p in bs]; bs=[(i,p) for i,p in bs if i is not None and PR[i]]
+        k=key(g['ceg']); bs=eb.get(k) or [z for q in cj.get(g['id_ons'],[]) for z in eb.get(q,[])]; bs=[(ps(n),p) for n,p in bs]; bs=[(i,p) for i,p in bs if i is not None and PR[ALVO.get(i,i)]]
         if bs: s=sum(p for _,p in bs); 
         else: pq[g['id_estado'],h]+=v; fora+=v/24; continue
         for i,p in bs: P[h,ALVO.get(i,i)]+=v*p/s
@@ -158,7 +158,7 @@ CH=np.array(CHAV); chn=CH[:,0].astype(int); chq=CH[:,1]
 viz2=[set() for _ in range(nN)]
 for a,b in zip(f_,t_):
     if a<nN and b<nN: viz2[a].add(b); viz2[b].add(a)
-ltc=[(k,b,lo,hi,s) for k,b,lo,hi,s,_ in LTC if not _c[k] and PR[b] and b>=nN and KV[b]>=11]
+ltc=[(k,b,lo,hi,s) for k,b,lo,hi,s,_ in LTC if not _c[k] and PR[b] and KV[b]>=11]
 # tapes que controlam barra remota: descobre de que lado do transformador ela está
 _AD=collections.defaultdict(list)
 for e,(a,b) in enumerate(zip(f_,t_)): _AD[a].append((b,e)); _AD[b].append((a,e))
