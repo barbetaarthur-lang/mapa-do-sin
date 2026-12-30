@@ -20,11 +20,13 @@ def direcao(r,u):
     c=r['x']['c']; h=r['x']['h']; q_=UFN==u; tot=r['Sl'][q_].sum() if q_.any() else 0; p,q=WHV[c,u]; P0=r['Sl'].real[q_].sum()/100
     d=np.zeros(NT,complex); d[:nN]=p/p.sum()*P0+1j*p/p.sum()*P0*np.clip(q.sum()/p.sum(),0,.35)
     f=np.where(HID&PR&(r['PP']>1),np.maximum(GB2V-r['PP'],0),0); f[~r['at']]=0; g=f/f.sum()*P0; return d-g,P0*100
+def direcao1(r,i):
+    d=np.zeros(NT,complex); d[i]=1+.33j; f=np.where(HID&PR&(r['PP']>1),np.maximum(GB2V-r['PP'],0),0); f[~r['at']]=0; return d-f/f.sum()
 GB2V=np.zeros(NT); 
 for i,p in GB2.items(): GB2V[i]=p
-def continuado(r,dS,obs,lmax=6.,vfim=.55):
+def continuado(r,dS,obs,lmax=8.,vfim=.35,dl=.08,dlm=1.,esc=1.):
     Y,Sg,Sl,lo,hi,Vr,ep=r['arg']; nb=r['nb']; n=len(nb); V=r['V'].copy(); th=r['th'].copy(); dF=np.r_[dS[nb].real,dS[nb].imag]; pos=np.full(NT,-1); pos[nb]=np.arange(n)
-    obp=pos[obs]; lam=0.; L=[0.]; VV=[V[obs].copy()]; k=None; dl=.08; ncalc=0; passo=.02
+    obp=pos[obs]; lam=0.; L=[0.]; VV=[V[obs].copy()]; k=None; dl0=dl; ncalc=0; passo=.02
     def corrige(V,th,lam,k,alvo,it=9):
         nonlocal ncalc
         for _ in range(it):
@@ -44,11 +46,11 @@ def continuado(r,dS,obs,lmax=6.,vfim=.55):
             if ok and abs(V2[obs]-V[obs]).max()<.06:
                 queda=(V[obs]-V2[obs])/dl; V,th,lam=V2,t2,l2; L.append(lam); VV.append(V[obs].copy())
                 if lam>=lmax: break
-                if queda.max()*.1<.004: dl=min(dl*1.6,.6)
-                if queda.max()>.35: k=obs[queda.argmax()]
+                if queda.max()*dl<.012: dl=min(dl*1.7,dlm)
+                if queda.max()*esc>.35: k=obs[queda.argmax()]
             else:
                 dl/=3
-                if dl<.002: 
+                if dl<dl0/40: 
                     q=(VV[-2]-VV[-1]) if len(VV)>1 else VV[-1]*0; k=obs[q.argmax()]
         else:
             alvo=V[k]-passo; V2,t2,l2,ok=corrige(V,th,lam,k,alvo,10)
@@ -57,7 +59,7 @@ def continuado(r,dS,obs,lmax=6.,vfim=.55):
                 if passo<.002: break
                 continue
             topo=max(topo,lam); V,th,lam=V2,t2,l2; L.append(lam); VV.append(V[obs].copy()); passo=min(passo*1.3,.03)
-            if lam<.55*max(L) or V[k]<vfim or lam<0: break
+            if lam<.6*max(L) or V[k]<vfim or lam<0: break
             q=VV[-2]-VV[-1]; j=q.argmax()
             if q[j]>1.6*q[list(obs).index(k)]: k=obs[j]
     return np.array(L),np.array(VV),ncalc,k

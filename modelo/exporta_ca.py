@@ -1,0 +1,65 @@
+"""24 fotos do dia: V, θ, P, Q, carregamento e curvas PV → data/fluxo.json e data/pv.json"""
+from pv import *
+from multiprocessing import get_context
+DT='/home/claude/mapa-do-sin/data/'; ML=json.load(open(DT+'linhas.json')); D0=sys.argv[1] if len(sys.argv)>1 else '2026-12-28'; HB=19
+por=collections.defaultdict(list)
+for k,l in enumerate(LN): z=l['r']; por[frozenset((z['nom_subestacao_de'],z['nom_subestacao_para'])),nk(z['kv'])].append(k)
+KS=[]; usados=set()
+for M1 in ML:
+    if M1['dc']: KS.append(None); continue
+    ks=por.get((frozenset(M1['o']),nk(M1['kv'])),[]); ks=[k for k in ks if k not in usados] or ks
+    if len(M1['o'])<2 or not ks: KS.append(None); continue
+    if sum(1 for z in ML if frozenset(z['o'])==frozenset(M1['o']) and nk(z['kv'])==nk(M1['kv']))>1:
+        q2=[]
+        for c in M1['c']:
+            t=[k for k in ks if k not in q2 and abs((LN[k]['km'] or 0)-(c[3] or 0))<.06 and abs((LN[k]['x0'] or 0)-(c[5] or 0))<.006]
+            if t: q2.append(t[0])
+        ks=q2 or ks
+    usados|=set(ks); KS.append(ks)
+LIMA=np.array([l['lim'] or np.nan for l in LN]); KVL=np.array([l['kv'] for l in LN]); CAPM=np.sqrt(3)*KVL*LIMA/1000
+def amostra(L,vk,n=13):
+    """poucos pontos ao longo do arco da curva, sem perder a ponta do nariz"""
+    j=int(L.argmax()); s=np.r_[0,np.cumsum(np.hypot(np.diff(L/max(L.max(),1e-9)),np.diff(vk)*2.2))]; ii=set(np.abs(s[:,None]-np.linspace(0,s[-1],n)[None]).argmin(0).tolist())|{0,j}; return sorted(ii)
+def hora(h):
+    x=DIA.monta(h); r=foto(x); 
+    if not r['ok']: return h,None
+    V=r['V'];th=r['th']; at=r['at']; o=dict(h=h); A=np.degrees(th[:nN]-th[REFB]); vivo=PR[:nN]
+    o['V']=[int(round(V[i]*1000)) if vivo[i] else None for i in range(nN)]; o['A']=[round(float(A[i]),1) if vivo[i] else None for i in range(nN)]
+    # balanço por barra: o que entra pelos transformadores, pela geração e carga locais, pelos bancos e pelos compensadores
+    e2=np.arange(len(RA))>=nL_; Sin=np.zeros(NT,complex); np.add.at(Sin,f_[e2],-r['Sf'][e2]); np.add.at(Sin,t_[e2],-r['St'][e2]); Sin[:nN]+=(r['PP']-r['Sl'])[:nN]
+    on=np.bincount(chn[r['on']],chq[r['on']],minlength=NT); ban=(FIXO+on)[:nN]*V[:nN]**2; dyn=np.where(r['qm']-r['qn']>.5,r['qg'],0)[:nN]
+    o['P']=[int(round(v)) for v in Sin[:nN].real]; o['Q']=[int(round(v)) for v in Sin[:nN].imag]; o['B']=[int(round(v)) for v in ban]; o['C']=[int(round(v)) for v in dyn]
+    I=np.maximum(abs(r['Sf'][:nL_])/V[f_[:nL_]],abs(r['St'][:nL_])/V[t_[:nL_]])/CAPM*100; li=[]
+    for q,ks in enumerate(KS):
+        if ks is None: li.append(None); continue
+        s=np.array([NO[f_[k]][0]==ML[q]['o'][0] for k in ks]); sd=np.where(s,r['Sf'][ks],r['St'][ks]).sum(); sp_=np.where(s,r['St'][ks],r['Sf'][ks]).sum(); g=I[ks]
+        li.append([int(round(sd.real)),int(round(sd.imag)),int(round(sp_.imag)),round(float((sd+sp_).real),1),round(float(np.nanmax(g)),1) if not np.all(np.isnan(g)) else None])
+    o['lin']=li; fE=max(x['cc'][nEMA],0)/max(x['cc'][nEMA]+x['cc'][nTRI],1); bi=r['bip']+r['dcc']
+    o['cc']=dict(mad=round(x['cc'][nARA]),ita=round(DIA.it[h]),est=round(bi*fE),rio=round(bi*(1-fE)))
+    # relatório de convergência: da tensão plana até a solução, com os controles já ajustados
+    Vp=np.where(at,1.,1.); Vp[REFB]=V[REFB]; tp=np.zeros(NT); _,_,okp,hp=nrc.solve(*r['arg'],Vp,tp,r['nb'],it=40,vmax=.3)
+    if not okp: Sl=r['Sl']/100; tp[kdc]=LUdc.solve((r['PP']/100-Sl.real*(r['PP'].sum()/r['Sl'].real.sum())+PSH)[kdc]); _,_,okp,hp=nrc.solve(*r['arg'],Vp,tp,r['nb'],it=40,vmax=.3)
+    pe=(r['Sf']+r['St']); o['res']=dict(nb=int(at.sum()),nr=int((at[f_]&at[t_]).sum()),conv=[float('%.3g'%(v*100)) for v in hp] if okp else None,plana=bool(okp),per=round(pe.real.sum()),car=round(r['Sl'].real.sum()),qcar=round(r['Sl'].imag.sum()),qlin=round(float((RA[:nL_,4]*100*(V[f_[:nL_]]**2+V[t_[:nL_]]**2)/2).sum())),rea=round(float(ban[ban<0].sum())),cap=round(float(ban[ban>0].sum())),din=round(float(dyn.sum())),dcc=round(r['dcc']),bip=round(r['bip']),med=[round(x['med'][k]) for k in('ne','ns','ts','ss')],mv=int((r['MV']!=np.arange(NT)).sum()))
+    f=lambda a,b:(r['Sf'].real[(SI==a)&(SJ==b)].sum()+r['St'].real[(SI==b)&(SJ==a)].sum()); o['res']['cal']=[round(f('N','NE')),round(f('N','SE')+bi),round(f('NE','SE')),round(f('S','SE'))]
+    pv={}
+    for u in UFS:
+        obs=np.array([i for i in range(nN) if NO[i][2]==u and PR[i]]); 
+        if not len(obs) or (u,h) not in DIA.C: continue
+        try: dS,P0=direcao(r,u); L,VV,_,k=continuado(r,dS,obs)
+        except Exception as e: print(h,u,repr(e)[:80]); continue
+        j=int(L.argmax()); fim=j<len(L)-1; kk=list(obs).index(k) if k is not None else int((VV[0]-VV[j]).argmax()); ii=amostra(L,VV[:,kk])
+        pv[u]=dict(p=round(P0),l=[round(float(L[i])*P0) for i in ii],n=ii.index(j) if fim else None,k=int(obs[kk]),b=[int(i) for i in obs],v=[[int(round(v*1000)) for v in VV[ii][:,z]] for z in range(len(obs))])
+    o['pv']=pv
+    if h==HB: pickle.dump({k:r[k] for k in r if k not in('Y','Yf','Yt')}|dict(Y=r['Y']),open('/tmp/ac/fb.pkl','wb'))
+    return h,o
+def so_barra(i):
+    try: L,VV,_,k=continuado(RB,direcao1(RB,i),np.array([i]),lmax=200.,dl=1.,dlm=25.,esc=20.)
+    except Exception as e: return i,None
+    j=int(L.argmax()); ii=amostra(L,VV[:,0],11); return i,[[round(float(L[z])*100) for z in ii],[int(round(VV[z,0]*1000)) for z in ii],ii.index(j) if j<len(L)-1 else None]
+if __name__=='__main__':
+    DIA=Dia(D0); T=time.time(); HS=[int(h) for h in sys.argv[2].split(',')] if len(sys.argv)>2 else list(range(24)); nc_=int(sys.argv[3]) if len(sys.argv)>3 else 2
+    with get_context('fork').Pool(nc_) as p: R_=dict(p.imap_unordered(hora,HS))
+    print('fotos',round(time.time()-T),'s; sem solução',[h for h in R_ if R_[h] is None],flush=True); pickle.dump(R_,open('/tmp/ac/saida.pkl','wb'))
+    RB=pickle.load(open('/tmp/ac/fb.pkl','rb')); T=time.time(); obsb=[i for i in range(nN) if PR[i]]
+    with get_context('fork').Pool(nc_) as p: PB=dict(p.imap_unordered(so_barra,obsb,chunksize=8))
+    print('barras',round(time.time()-T),'s; sem curva',sum(v is None for v in PB.values()),flush=True); pickle.dump(PB,open('/tmp/ac/barras.pkl','wb'))
