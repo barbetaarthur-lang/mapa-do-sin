@@ -1,119 +1,33 @@
-200 183663681
-77452800 1. PDE 2036 - MÁXIMA DIURNA SECO.SAV
-83829760 2. PDE 2036 - MÁXIMA DIURNA ÚMIDO.SAV
-73013760 3. PDE 2036 - MÁXIMA NOTURNA SECO.SAV
-73533440 4. PDE 2036 - MÁXIMA NOTURNA ÚMIDO.SAV
-83878400 5. PDE 2036 - MÍNIMA NOTURNA SECO.SAV
-74995200 6. PDE 2036 - MÍNIMA NOTURNA ÚMIDO.SAV
-77452800 7. PDE 2036 - MÁXIMA COINCIDENTE.SAV
-83878400 8. PDE 2036 - MÍNIMA DIURNA COINCIDENTE.SAV
-686387 ListaUsinas.xlsx
-54645263 pwfs.zip
-96
-2030_1. PD 2036 - MÁXIMA DIURNA SECO.PWF
-2030_2. PD 2036 - MÁXIMA DIURNA ÚMIDO.PWF
-2030_3. PD 2036 - MÁXIMA NOTURNA SECO.PWF
-2030_4. PD 2036 - MÁXIMA NOTURNA ÚMIDO.PWF
-2030_5. PD 2036 - MÍNIMA NOTURNA SECO.PWF
-2030_6. PD 2036 - MÍNIMA NOTURNA ÚMIDO.PWF
-2030_7. PD 2036 - MÁXIMA COINCIDENTE.PWF
-2030_8. PD 2036 - MÍNIMA DIURNA COINCIDENTE.PWF
-2031_1. PD 2036 - MÁXIMA DIURNA SECO.PWF
-2031_2. PD 2036 - MÁXIMA DIURNA ÚMIDO.PWF
-2031_3. PD 2036 - MÁXIMA NOTURNA SECO.PWF
-2031_4. PD 2036 - MÁXIMA NOTURNA ÚMIDO.PWF
-2031_5. PD 2036 - MÍNIMA NOTURNA SECO.PWF
-2031_6. PD 2036 - MÍNIMA NOTURNA ÚMIDO.PWF
-2031_7. PD 2036 - MÁXIMA COINCIDENTE.PWF
-2031_8. PD 2036 - MÍNIMA DIURNA COINCIDENTE.PWF
-2032_1. PD 2036 - MÁXIMA DIURNA SECO.PWF
-2032_2. PD 2036 - MÁXIMA DIURNA ÚMIDO.PWF
-2032_3. PD 2036 - MÁXIMA NOTURNA SECO.PWF
-2032_4. PD 2036 - MÁXIMA NOTURNA ÚMIDO.PWF
-2032_5. PD 2036 - MÍNIMA NOTURNA SECO.PWF
-2032_6. PD 2036 - MÍNIMA NOTURNA ÚMIDO.PWF
-2032_7. PD 2036 - MÁXIMA COINCIDENTE.PWF
-2032_8. PD 2036 - MÍNIMA DIURNA COINCIDENTE.PWF
-/tmp/epe/z/pwfs/2030_1. PD 2036 - MÁXIMA DIURNA SECO.PWF
-6:TITU
-8:DAGR
-39:FAGR
-70:FAGR
-79:FAGR
-91:FAGR
-100:FAGR
-102:DOPC IMPR
-104:QLIM L VLIM L CREM L CTAP L STEP L NEWT L RCVG L RMON L FILE L CONT L
-105:NOVO L CELO L MFCT L ATCR L CPHS L IANG L
-107:DCTE
-109:BASE   100. DASE   100. TEPA    .01 EXST    .04 TETP     5. TBPA     5.
-110:TLPP     1. TEPR    .01 QLST    .04 TLPR     .1 TLPQ     2. TSBZ    .01
-111:TSBA     5. ASTP    .05 VSTP     5. TLVC     .5 TLTC    .01 TSFR  .1E-7
-112:ZMAX   500. TLPV     .5 VDVM   200. VDVN    40. TUDC   .001 TADC    .01
-113:PGER    30. TPST    .02 VFLD    70. ZMIN   .001 HIST    470 LFIT     10
-114:ACIT    150 LFCV      1 DCIT     10 VSIT     10 LPIT     50 LFLP     10
-115:PDIT     10 LCRT     24 LPRT     60 CSTP     5. ASDC     1.
-116:ICIT     30 DMAX      5 FDIV     2. ICMN    .05 VART     5. TSTP     32
-117:ICMV     .5 APAS    90. CPAR    70. VAVT     2. VAVF     5. VMVF    15.
-118:VPVT     2. VPVF     5. VPMF    10. VSVF    20. VINF     1. VSUP     1.
-119:TLSI     0. NDIR    20. STTR     5. TRPT   100. STIR     1. BFPO     1.
-120:LFPO     .1 TLMT     .5 TLMF     .5 TLMG     .5 PARS    10.            
-122:DBAR
-14137:DLIN
-33020:DCSC
-33026:DBSH
-33032:FBAN
-33038:FBAN
-33043:FBAN
-33048:FBAN
-33055:FBAN
-33061:FBAN
-33066:FBAN
-33071:FBAN
-33077:FBAN
-33084:FBAN
-33089:FBAN
-33095:FBAN
-33100:FBAN
-grep: write error: Broken pipe
--- DBAR
-122:DBAR
-123-(Num)OETGb(   nome   )Gl( V)( A)( Pg)( Qg)( Qn)( Qm)(Bc  )( Pl)( Ql)( Sh)Are(Vf)M(1)(2)(3)(4)(5)(6)(7)(8)(9)(10
-124-    1 L1 DPAF1-1UHE013 2100551.7  54..4817  -9.  12.                       51000   5     2  5  4                   
-125-    4 L1 DPAF2A1UHE013 2100754.7  69.-13.3 -39.  23.                       51000   5     2  5  4                   
-126-    5 L1 DPAF2A2UHE013 2100654.6  69.-13.9 -39.  23.                       51000   5     2  5  4                   
-127-    6 L1 DPAF2A3UHE013 2 98055.3  70.3.934 -39.  23.                       51000   5     2  5  4                   
--- DLIN
-14137:DLIN
-14138-(De )d O d(Pa )NcEPM( R% )( X% )(Mvar)(Tap)(Tmn)(Tmx)(Phs)(Bc  )(Cn)(Ce)Ns(Cq)(1)(2)(3)(4)(5)(6)(7)(8)(9)(10 (U) Uop
-14139-   33        35 1           4.11         1.                     99999999  9999 16 16                           1   1
-14140-   34        35 1           4.11         1.                     99999999  9999 16 16                           1   1
-14141-  104     12104 1         4.8075         1.                     230.230.  250. 16 16                           1   1
-14142-  108       381 1            7.5         1.                     200.200.  200.  5  5                           1   1
--- DGER
--- DELO
-43612:DELO
-43613-(No) O ( V ) ( P ) (   Identificacao  ) M E T
-43614-   1    600. 1566. POLO 1 F.IG - IBIUNA N L
-43615-   2    600. 1566. POLO 2 F.IG - IBIUNA N L
-43616-   3    600. 1566. POLO 3 F.IG - IBIUNA N L
-43617-   4    600. 1566. POLO 4 F.IG - IBIUNA N L
--- DCBA
-43634:DCBA
-43635-(No) O TP(   Nome   )Gl( Vd)                                      ( Rs)(Elo
-43636-  10   1+RET-ITAIPU01   600.                                              1
-43637-  20    +INV-ITAIPU01  585.8                                              1
-43638-  30    0NTR-ITAIPU01     0.                                              1
-43639-  40    0NTI-ITAIPU01     0.                                              1
-== capacidade-geracao
-== usina_conjunto
-dataset/usina_conjunto/RELACIONAMENTO_USINA_CONJUNTO.csv
-== modalidade_usina
-== programacao_fluxo_controlado
-dataset/programacao_fluxo_controlado/PROGRAMACAO_FLUXO_CONTROLADO_2026_12_28.csv
-dataset/programacao_fluxo_controlado/PROGRAMACAO_FLUXO_CONTROLADO_2026_12_29.csv
-dataset/programacao_fluxo_controlado/PROGRAMACAO_FLUXO_CONTROLADO_2026_12_30.csv
-id_subsistema;nom_subsistema;id_estado;nom_estado;nom_modalidadeoperacao;nom_agenteproprietario;nom_agenteoperador;nom_tipousina;nom_usina;ceg;nom_unidadegeradora;cod_equipamento;num_unidadegeradora;nom_combustivel;dat_entradateste;dat_entradaoperacao;dat_desativacao;val_potenciaefetiva
-NE;NORDESTE       ;AL;ALAGOAS;TIPO I;AXIA NORDESTE;AXIA NORDESTE;HIDROELÉTRICA;XINGÓ;UHE.PH.SE.027053-9.01;UG  527 MW USINA XINGO               2 AL;ALUXG-0UG2          ;2     ;HIDRÁULICA;1996-12-20;1996-12-20;;527.0
-id_subsistema;nom_subsistema;estad_id;nom_estado;id_tipousina;nom_tipousina;id_conjuntousina;id_ons_conjunto;id_ons_usina;nom_conjunto;nom_usina;ceg;dat_iniciorelacionamento;dat_fimrelacionamento
-N;Norte;AM;AMAZONAS;UHE;Hidroelétrica;;;AMBA  ;;Balbina;UHE.PH.AM.000190-2.01;1989-02-13;
+2030_1. PD 2036 - MÁXIMA DIURNA SECO.PWF 43860 ['DAGR', 'DARE', 'DBAR', 'DBSH', 'DCBA', 'DCCV', 'DCER', 'DCLI', 'DCMT', 'DCNV', 'DCSC', 'DCTE', 'DCTR', 'DELO', 'DGBT', 'DGLT', 'DLIN', 'DOPC', 'DSHL', 'DTPF'] 534516
+2030_2. PD 2036 - MÁXIMA DIURNA ÚMIDO.PWF 43863 ['DAGR', 'DARE', 'DBAR', 'DBSH', 'DCBA', 'DCCV', 'DCER', 'DCLI', 'DCMT', 'DCNV', 'DCSC', 'DCTE', 'DCTR', 'DELO', 'DGBT', 'DGLT', 'DLIN', 'DOPC', 'DSHL', 'DTPF'] 535581
+2030_3. PD 2036 - MÁXIMA NOTURNA SECO.PWF 43858 ['DAGR', 'DARE', 'DBAR', 'DBSH', 'DCBA', 'DCCV', 'DCER', 'DCLI', 'DCMT', 'DCNV', 'DCSC', 'DCTE', 'DCTR', 'DELO', 'DGBT', 'DGLT', 'DLIN', 'DOPC', 'DSHL', 'DTPF'] 523897
+2030_4. PD 2036 - MÁXIMA NOTURNA ÚMIDO.PWF 43856 ['DAGR', 'DARE', 'DBAR', 'DBSH', 'DCBA', 'DCCV', 'DCER', 'DCLI', 'DCMT', 'DCNV', 'DCSC', 'DCTE', 'DCTR', 'DELO', 'DGBT', 'DGLT', 'DLIN', 'DOPC', 'DSHL', 'DTPF'] 524394
+2030_5. PD 2036 - MÍNIMA NOTURNA SECO.PWF 43859 ['DAGR', 'DARE', 'DBAR', 'DBSH', 'DCBA', 'DCCV', 'DCER', 'DCLI', 'DCMT', 'DCNV', 'DCSC', 'DCTE', 'DCTR', 'DELO', 'DGBT', 'DGLT', 'DLIN', 'DOPC', 'DSHL', 'DTPF'] 518087
+2030_6. PD 2036 - MÍNIMA NOTURNA ÚMIDO.PWF 43856 ['DAGR', 'DARE', 'DBAR', 'DBSH', 'DCBA', 'DCCV', 'DCER', 'DCLI', 'DCMT', 'DCNV', 'DCSC', 'DCTE', 'DCTR', 'DELO', 'DGBT', 'DGLT', 'DLIN', 'DOPC', 'DSHL', 'DTPF'] 514850
+2030_7. PD 2036 - MÁXIMA COINCIDENTE.PWF 43859 ['DAGR', 'DARE', 'DBAR', 'DBSH', 'DCBA', 'DCCV', 'DCER', 'DCLI', 'DCMT', 'DCNV', 'DCSC', 'DCTE', 'DCTR', 'DELO', 'DGBT', 'DGLT', 'DLIN', 'DOPC', 'DSHL', 'DTPF'] 535624
+2030_8. PD 2036 - MÍNIMA DIURNA COINCIDENTE.PWF 43863 ['DAGR', 'DARE', 'DBAR', 'DBSH', 'DCBA', 'DCCV', 'DCER', 'DCLI', 'DCMT', 'DCNV', 'DCSC', 'DCTE', 'DCTR', 'DELO', 'DGBT', 'DGLT', 'DLIN', 'DOPC', 'DSHL', 'DTPF'] 527403
+<Key>dataset/restricao_coff_eolica_tm/RESTRICAO_COFF_EOLICA_2026_12.csv<
+id_subsistema;nom_subsistema;id_estado;nom_estado;nom_usina;id_ons;ceg;din_instante;val_geracao;val_geracaolimitada;val_disponibilidade;val_geracaoreferencia;val_geracaoreferenciafinal;cod_razaorestricao;cod_origemrestricao;dsc_restricao;id_pontoconexao;nom_pontoconexao;nom_agenteoperador;val_geracaonaorealizadaapurada;val_geracaonaorealizadaapuradafinal;num_minutos_rel;num_minutos_cnf;num_minutos_ene;num_minutos_restricao
+N;Norte;MA;Maranhão;Conj. Paulino Neves;CJU_MAPLN;-;2026-12-01 00:00:00;352.33;;385.6;392.281;;;;;MAMR--500-A;MIRANDA II500kVA;SIMM;;;;;;
+total 5812
+drwxr-xr-x 2 runner runner   4096 Dec 30 10:25 .
+drwxr-xr-x 7 runner runner   4096 Dec 30 10:24 ..
+-rw-r--r-- 1 runner runner   8476 Dec 30 10:25 BALANCO_ENERGIA_SUBSISTEMA_2026.csv.gz
+-rw-r--r-- 1 runner runner  39280 Dec 30 10:24 CAPACIDADE_TRANSFORMACAO.csv.gz
+-rw-r--r-- 1 runner runner  31722 Dec 30 10:24 EQP_CONTROLE_REATIVO.csv.gz
+-rw-r--r-- 1 runner runner   2722 Dec 30 10:25 INTERCAMBIO_NACIONAL_2026.csv.gz
+-rw-r--r-- 1 runner runner 116191 Dec 30 10:24 LINHA_TRANSMISSAO.csv.gz
+-rw-r--r-- 1 runner runner 686387 Dec 30 10:24 ListaUsinas.xlsx
+-rw-r--r-- 1 runner runner   6100 Dec 30 10:24 PROGRAMACAO_FLUXO_CONTROLADO_2026_12_16.csv.gz
+-rw-r--r-- 1 runner runner   6329 Dec 30 10:24 PROGRAMACAO_FLUXO_CONTROLADO_2026_12_28.csv.gz
+-rw-r--r-- 1 runner runner  42041 Dec 30 10:24 RELACIONAMENTO_USINA_CONJUNTO.csv.gz
+-rw-r--r-- 1 runner runner  34500 Dec 30 10:24 SUBESTACAO.csv.gz
+-rw-r--r-- 1 runner runner 534516 Dec 30 10:24 epe1.pwf.gz
+-rw-r--r-- 1 runner runner 535581 Dec 30 10:24 epe2.pwf.gz
+-rw-r--r-- 1 runner runner 523897 Dec 30 10:24 epe3.pwf.gz
+-rw-r--r-- 1 runner runner 524394 Dec 30 10:24 epe4.pwf.gz
+-rw-r--r-- 1 runner runner 518087 Dec 30 10:24 epe5.pwf.gz
+-rw-r--r-- 1 runner runner 514850 Dec 30 10:24 epe6.pwf.gz
+-rw-r--r-- 1 runner runner 535624 Dec 30 10:24 epe7.pwf.gz
+-rw-r--r-- 1 runner runner 527403 Dec 30 10:24 epe8.pwf.gz
+-rw-r--r-- 1 runner runner 717210 Dec 30 10:24 ger.csv.gz
