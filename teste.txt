@@ -1,150 +1,48 @@
-Traceback (most recent call last):
-  File "<string>", line 1, in <module>
-    import sys; from multiprocessing.forkserver import main; main(10, 11, ['__main__'], sys_argv=sys.argv[1:], **{'sys_path': ['atualizador', '/home/runner/work/mapa-do-sin/mapa-do-sin/atualizador', '/usr/lib/python314.zip', '/usr/lib/python3.14', '/usr/lib/python3.14/lib-dynload', '/usr/local/lib/python3.14/dist-packages', '/usr/lib/python3/dist-packages'], 'main_path': '/home/runner/work/mapa-do-sin/mapa-do-sin/atualizador/semeia.py', 'authkey_r': 13})
-                                                             ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.14/multiprocessing/forkserver.py", line 230, in main
-    spawn.import_main_path(main_path)
-    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
-  File "/usr/lib/python3.14/multiprocessing/spawn.py", line 307, in import_main_path
-    _fixup_main_from_path(main_path)
-    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
-  File "/usr/lib/python3.14/multiprocessing/spawn.py", line 297, in _fixup_main_from_path
-    main_content = runpy.run_path(main_path,
-                                  run_name="__mp_main__")
-  File "<frozen runpy>", line 287, in run_path
-  File "<frozen runpy>", line 98, in _run_module_code
-  File "<frozen runpy>", line 88, in _run_code
-  File "/home/runner/work/mapa-do-sin/mapa-do-sin/atualizador/semeia.py", line 27, in <module>
-    with Pool(4) as p:
-         ~~~~^^^
-  File "/usr/lib/python3.14/multiprocessing/context.py", line 119, in Pool
-    return Pool(processes, initializer, initargs, maxtasksperchild,
-                context=self.get_context())
-  File "/usr/lib/python3.14/multiprocessing/pool.py", line 215, in __init__
-    self._repopulate_pool()
-    ~~~~~~~~~~~~~~~~~~~~~^^
-  File "/usr/lib/python3.14/multiprocessing/pool.py", line 306, in _repopulate_pool
-    return self._repopulate_pool_static(self._ctx, self.Process,
-           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
-                                        self._processes,
-                                        ^^^^^^^^^^^^^^^^
-    ...<3 lines>...
-                                        self._maxtasksperchild,
-                                        ^^^^^^^^^^^^^^^^^^^^^^^
-                                        self._wrap_exception)
-                                        ^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.14/multiprocessing/pool.py", line 329, in _repopulate_pool_static
-    w.start()
-    ~~~~~~~^^
-  File "/usr/lib/python3.14/multiprocessing/process.py", line 121, in start
-    self._popen = self._Popen(self)
-                  ~~~~~~~~~~~^^^^^^
-  File "/usr/lib/python3.14/multiprocessing/context.py", line 306, in _Popen
-    return Popen(process_obj)
-  File "/usr/lib/python3.14/multiprocessing/popen_forkserver.py", line 35, in __init__
-    super().__init__(process_obj)
-    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
-  File "/usr/lib/python3.14/multiprocessing/popen_fork.py", line 20, in __init__
-    self._launch(process_obj)
-    ~~~~~~~~~~~~^^^^^^^^^^^^^
-  File "/usr/lib/python3.14/multiprocessing/popen_forkserver.py", line 42, in _launch
-    prep_data = spawn.get_preparation_data(process_obj._name)
-  File "/usr/lib/python3.14/multiprocessing/spawn.py", line 164, in get_preparation_data
-    _check_not_importing_main()
-    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
-  File "/usr/lib/python3.14/multiprocessing/spawn.py", line 140, in _check_not_importing_main
-    raise RuntimeError('''
-    ...<16 lines>...
-    ''')
-RuntimeError: 
-        An attempt has been made to start a new process before the
-        current process has finished its bootstrapping phase.
+meses sem arquivo []
+ano: térmica balanço | bio pct fos nuc soma | solar balanço | mmgd
+2000 2341 | 0 15 1696 683 2394 | 0 | 0
+2001 3864 | 0 7 2219 1638 3864 | 0 | 0
+2002 3573 | 0 3 1988 1582 3573 | 0 | 0
+2003 3273 | 0 0 1750 1523 3273 | 0 | 0
+2004 3779 | 2 0 2455 1322 3779 | 0 | 0
+2005 3451 | 0 0 2327 1124 3451 | 0 | 0
+2006 3864 | 3 0 2296 1569 3868 | 0 | 0
+2007 3527 | 6 1 2120 1407 3534 | 0 | 0
+2008 5749 | 20 0 4146 1591 5757 | 0 | 0
+2009 3316 | 37 12 1801 1479 3329 | 0 | 0
+2010 5801 | 53 87 4012 1658 5810 | 0 | 0
+2011 4715 | 38 111 2778 1788 4715 | 0 | 0
+2012 7593 | 183 116 5467 1827 7593 | 0 | 0
+2013 10902 | 423 99 8730 1664 10916 | 0 | 0
+2014 15566 | 711 72 13036 1755 15574 | 0 | 0
+2015 15499 | 912 64 12846 1678 15500 | 1 | 0
+2016 11411 | 1147 112 8346 1805 11410 | 2 | 0
+2017 12946 | 1389 188 9575 1796 12948 | 67 | 0
+2018 10956 | 1374 201 7595 1785 10955 | 304 | 0
+2019 11141 | 1397 181 7720 1843 11141 | 500 | 0
+2020 10264 | 1545 158 6961 1600 10264 | 595 | 0
+2021 16174 | 1416 1499 11692 1677 16284 | 847 | 0
+2022 8712 | 1311 1645 4252 1660 8868 | 1379 | 0
+2023 8238 | 1382 1680 3698 1655 8415 | 4892 | 2606
+2024 9759 | 1428 1563 5161 1791 9943 | 8348 | 5125
+2025 10182 | 1024 1513 5935 1805 10277 | 10484 | 6761
+2026 9421 | 565 1429 5870 1570 9434 | 12649 | 8193
+piores meses (bio+pct>térmica ou mmgd>solar): []
+58 usinas a biomassa no mapa
+['CSP', 'Canoas', 'Ibirité', 'UTE do Atlântico']
 
-        This probably means that you are not using fork to start your
-        child processes and you have forgotten to use the proper idiom
-        in the main module:
-
-            if __name__ == '__main__':
-                freeze_support()
-                ...
-
-        The "freeze_support()" line can be omitted if the program
-        is not going to be frozen to produce an executable.
-
-        To fix this issue, refer to the "Safe importing of main module"
-        section in https://docs.python.org/3/library/multiprocessing.html
-        
-Traceback (most recent call last):
-  File "/home/runner/work/mapa-do-sin/mapa-do-sin/atualizador/semeia.py", line 27, in <module>
-    with Pool(4) as p:
-         ~~~~^^^
-  File "/usr/lib/python3.14/multiprocessing/context.py", line 119, in Pool
-    return Pool(processes, initializer, initargs, maxtasksperchild,
-                context=self.get_context())
-  File "/usr/lib/python3.14/multiprocessing/pool.py", line 215, in __init__
-    self._repopulate_pool()
-    ~~~~~~~~~~~~~~~~~~~~~^^
-  File "/usr/lib/python3.14/multiprocessing/pool.py", line 306, in _repopulate_pool
-    return self._repopulate_pool_static(self._ctx, self.Process,
-           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
-                                        self._processes,
-                                        ^^^^^^^^^^^^^^^^
-    ...<3 lines>...
-                                        self._maxtasksperchild,
-                                        ^^^^^^^^^^^^^^^^^^^^^^^
-                                        self._wrap_exception)
-                                        ^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.14/multiprocessing/pool.py", line 329, in _repopulate_pool_static
-    w.start()
-    ~~~~~~~^^
-  File "/usr/lib/python3.14/multiprocessing/process.py", line 121, in start
-    self._popen = self._Popen(self)
-                  ~~~~~~~~~~~^^^^^^
-  File "/usr/lib/python3.14/multiprocessing/context.py", line 306, in _Popen
-    return Popen(process_obj)
-  File "/usr/lib/python3.14/multiprocessing/popen_forkserver.py", line 35, in __init__
-    super().__init__(process_obj)
-    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
-  File "/usr/lib/python3.14/multiprocessing/popen_fork.py", line 20, in __init__
-    self._launch(process_obj)
-    ~~~~~~~~~~~~^^^^^^^^^^^^^
-  File "/usr/lib/python3.14/multiprocessing/popen_forkserver.py", line 51, in _launch
-    self.sentinel, w = forkserver.connect_to_new_process(self._fds)
-                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
-  File "/usr/lib/python3.14/multiprocessing/forkserver.py", line 106, in connect_to_new_process
-    connection.answer_challenge(
-    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^
-            wrapped_client, self._forkserver_authkey)
-            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.14/multiprocessing/connection.py", line 992, in answer_challenge
-    message = connection.recv_bytes(256)         # reject large message
-  File "/usr/lib/python3.14/multiprocessing/connection.py", line 223, in recv_bytes
-    buf = self._recv_bytes(maxlength)
-  File "/usr/lib/python3.14/multiprocessing/connection.py", line 448, in _recv_bytes
-    buf = self._recv(4)
-  File "/usr/lib/python3.14/multiprocessing/connection.py", line 413, in _recv
-    chunk = read(handle, to_read)
-ConnectionResetError: [Errno 104] Connection reset by peer
-
-real	0m0.292s
-user	0m0.114s
-sys	0m0.022s
+real	1m38.828s
+user	1m52.713s
+sys	0m18.385s
 anos lidos: [2026]
-Traceback (most recent call last):
-  File "/home/runner/work/mapa-do-sin/mapa-do-sin/atualizador/atualiza.py", line 358, in <module>
-    principal()
-    ~~~~~~~~~^^
-  File "/home/runner/work/mapa-do-sin/mapa-do-sin/atualizador/atualiza.py", line 345, in principal
-    print('anos lidos:', anos); novo, fim = monta(coleta(anos), os.environ.get('LIMITE'))
-                                            ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/mapa-do-sin/mapa-do-sin/atualizador/atualiza.py", line 224, in monta
-    sis['hx'] = [[[round(a), round(b)] for a, b in C['hx'][d]] if d in C['dias_ger'] else (sis['hx'][hv[d]] if d in hv else None) for d in hd]
-                                                                                           ~~~^^^^^^
-KeyError: 'hx'
+período 2026-01-01 a 2026-12-28, 362 dias; carga 94869 MW médios; usinas 95108 de 95179 MW
+  usinas do ONS que ainda não estão no mapa: [('MGRIA1', 10)]
+arquivos alterados: nenhum
 
-real	0m10.765s
-user	0m5.409s
-sys	0m0.275s
-Traceback (most recent call last):
-  File "<stdin>", line 3, in <module>
-KeyError: 'bio'
+real	0m11.342s
+user	0m5.556s
+sys	0m0.269s
+bio 362 362 diferentes 0 []
+hx 60 60 diferentes 0 
+mx 324 324 diferentes 0 []
+58 [685, 725, 681, 652, 644] [[9892, 482, 1920], [10540, 932, 1877], [11601, 728, 1314]] [37793, 1564]
