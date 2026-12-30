@@ -1,175 +1,117 @@
-== newave_resultados_pmo
-55 arquivos
-2026-12-09T20:37 52295744 dataset/newave_resultados_pmo/NEWAVE_RESULTADOS_MEDIA_PMO_2026_08.csv
-2026-12-09T20:39 51312960 dataset/newave_resultados_pmo/NEWAVE_RESULTADOS_MEDIA_PMO_2026_09.csv
-2026-12-09T20:40 50340654 dataset/newave_resultados_pmo/NEWAVE_RESULTADOS_MEDIA_PMO_2026_10.csv
-2026-12-11T15:11 238037 dataset/newave_resultados_pmo/DicionarioDados_NEWAVE_ResultadosPMO.pdf
-2026-12-11T15:11 1486 dataset/newave_resultados_pmo/DicionarioDados_NEWAVE_ResultadosPMO.json
-2026-12-29T22:06 48505737 dataset/newave_resultados_pmo/NEWAVE_RESULTADOS_MEDIA_PMO_2026_12.csv
-2026-12-29T22:08 49345606 dataset/newave_resultados_pmo/NEWAVE_RESULTADOS_MEDIA_PMO_2026_11.csv
-cod_pmo;dat_inicio;nom_cenario;tip_agregacao;cod_elemento;nom_elemento;cod_variavel;nom_variavel;nom_patamar;val_variavel
-2026-11;2026-11-01;mean;REE;1;SUDESTE;EARMF;Energia Armazenada Absoluta Final [MWmes];0_Média;23852.899
-2026-11;2026-12-01;mean;REE;1;SUDESTE;EARMF;Energia Armazenada Absoluta Final [MWmes];0_Média;25988.5625
-2026-11;2027-01-01;mean;REE;1;SUDESTE;EARMF;Energia Armazenada Absoluta Final [MWmes];0_Média;29460.227
-...
-2026-11;2030-11-01;mean;UTE;98;PERNAMBU_III;GTER;Geração Térmica [MWmes];3_Leve;0.0
-2026-11;2030-12-01;mean;UTE;98;PERNAMBU_III;GTER;Geração Térmica [MWmes];3_Leve;0.0
-== newave_matriz_pmo
-42 arquivos
-2026-12-09T20:24 799445 dataset/newave_matriz_pmo/NEWAVE_MATRIZ_PMO_2026_07.csv
-2026-12-09T20:24 795926 dataset/newave_matriz_pmo/NEWAVE_MATRIZ_PMO_2026_08.csv
-2026-12-09T20:24 780560 dataset/newave_matriz_pmo/NEWAVE_MATRIZ_PMO_2026_09.csv
-2026-12-09T20:24 776334 dataset/newave_matriz_pmo/NEWAVE_MATRIZ_PMO_2026_10.csv
-2026-12-10T19:10 204435 dataset/newave_matriz_pmo/DicionarioDados_NEWAVE_MatrizPMO.pdf
-2026-12-29T22:06 773628 dataset/newave_matriz_pmo/NEWAVE_MATRIZ_PMO_2026_12.csv
-2026-12-29T22:06 775368 dataset/newave_matriz_pmo/NEWAVE_MATRIZ_PMO_2026_11.csv
-cod_pmo;sgl_subsistema;nom_usina;cod_unidadegeradora;val_potenciamw;dat_cronograma;nom_combustivel;tip_usina;cod_ceg;sgl_uf;tip_simulacao
-2026-11;N;Delta 3 Viii;1;27.6;2026-10-31;Eólica;EOL;EOL.CV.MA.033686-6.01;MA;Não Simuladas
-2026-11;N;Delta 5 I I5;1;27.0;2026-10-31;Eólica;EOL;EOL.CV.MA.037976-0.01;MA;Não Simuladas
-2026-11;N;Delta 5 Ii;1;27.0;2026-10-31;Eólica;EOL;EOL.CV.MA.037972-7.01;MA;Não Simuladas
-...
-2026-11;SE/CO;ANGRA 1;1;640.0;2026-10-31;Nuclear;UTN;UTN.UR.RJ.000100-7.01;RJ;Simuladas
-2026-11;SE/CO;ANGRA 2;1;1350.0;2026-10-31;Nuclear;UTN;UTN.UR.RJ.000101-5.01;RJ;Simuladas
-== newave_previsao_unsi_pmo
-42 arquivos
-2026-12-09T20:36 54213198 dataset/newave_previsao_unsi_pmo/NEWAVE_PREVISAO_UNSI_PMO_2026_07.csv
-2026-12-09T20:37 53264591 dataset/newave_previsao_unsi_pmo/NEWAVE_PREVISAO_UNSI_PMO_2026_08.csv
-2026-12-09T20:40 52660700 dataset/newave_previsao_unsi_pmo/NEWAVE_PREVISAO_UNSI_PMO_2026_09.csv
-2026-12-09T20:41 51773147 dataset/newave_previsao_unsi_pmo/NEWAVE_PREVISAO_UNSI_PMO_2026_10.csv
-2026-12-10T19:10 203063 dataset/newave_previsao_unsi_pmo/DicionarioDados_NEWAVE_PrevisaoUNSIPMO.pdf
-2026-12-29T22:06 50121990 dataset/newave_previsao_unsi_pmo/NEWAVE_PREVISAO_UNSI_PMO_2026_12.csv
-2026-12-29T22:08 51035404 dataset/newave_previsao_unsi_pmo/NEWAVE_PREVISAO_UNSI_PMO_2026_11.csv
-cod_pmo;tip_fonte;sgl_subsistema;nom_usina;cod_ceg;sgl_uf;nom_patamar;dat_referencia;val_geracaomwmed
-2026-11;EOL;N;DELTA 3 VIII;EOL.CV.MA.033686-6.01;MA;0_Medio;2026-11-01;
-2026-11;EOL;N;DELTA 3 VIII;EOL.CV.MA.033686-6.01;MA;0_Medio;2026-12-01;16.27636511
-2026-11;EOL;N;DELTA 3 VIII;EOL.CV.MA.033686-6.01;MA;0_Medio;2027-01-01;9.97615555
-...
-2026-11;UFV MMGD;SE/CO;MMGD - SP - UFV;MMGD.UFV.SP.999998-D.VV;SP;0_Medio;2030-11-01;1744.69
-2026-11;UFV MMGD;SE/CO;MMGD - SP - UFV;MMGD.UFV.SP.999998-D.VV;SP;0_Medio;2030-12-01;1822.66
-== dessem_operacaohidro
-3 arquivos
-2026-08-25T14:56 1316 dataset/dessem_operacaohidro/DicionarioDados_Dessem_OperacaoHidraulica.json
-2026-08-25T15:09 293102 dataset/dessem_operacaohidro/DicionarioDados_Dessem_OperacaoHidraulica.pdf
-== balanco_dessem_geral
-1000 arquivos
-2026-04-15T17:44 11381 dataset/balanco_dessem_geral/BALANCO_DESSEM_GERAL_2026_04_16.csv
-2026-04-16T17:21 11377 dataset/balanco_dessem_geral/BALANCO_DESSEM_GERAL_2026_04_17.csv
-2026-04-17T19:07 11369 dataset/balanco_dessem_geral/BALANCO_DESSEM_GERAL_2026_04_18.csv
-2026-04-18T17:43 11345 dataset/balanco_dessem_geral/BALANCO_DESSEM_GERAL_2026_04_19.csv
-2026-04-19T19:33 11363 dataset/balanco_dessem_geral/BALANCO_DESSEM_GERAL_2026_04_20.csv
-2026-04-20T17:05 11364 dataset/balanco_dessem_geral/BALANCO_DESSEM_GERAL_2026_04_21.csv
-2026-08-18T18:42 11409 dataset/balanco_dessem_geral/BALANCO_DESSEM_GERAL_2026_03_14.csv
-din_programacaodia;num_patamar;cod_subsistema;val_demanda;val_geracao_renovavel;val_geracao_hidraulica;val_geracao_termica;val_cons_elevatoria
-2026-03-14;1;N;8808.780;259.000;17286.170;3108.500;0.00
-2026-03-14;1;NE;14984.580;5853.000;5344.520;190.400;0.00
-2026-03-14;1;S;14618.660;1154.000;2305.350;1106.600;0.00
-...
-2026-03-14;48;S;13544.690;1063.000;2010.600;1063.000;0.00
-2026-03-14;48;SE;44350.650;3764.000;37522.930;6894.300;115.60
-== balanco_dessem_detalhe
-1000 arquivos
-2026-04-15T17:45 17175 dataset/balanco_dessem_detalhe/BALANCO_DESSEM_DETALHE_2026_04_16.csv
-2026-04-16T17:22 17167 dataset/balanco_dessem_detalhe/BALANCO_DESSEM_DETALHE_2026_04_17.csv
-2026-04-17T19:07 17120 dataset/balanco_dessem_detalhe/BALANCO_DESSEM_DETALHE_2026_04_18.csv
-2026-04-18T17:43 17096 dataset/balanco_dessem_detalhe/BALANCO_DESSEM_DETALHE_2026_04_19.csv
-2026-04-19T19:34 17108 dataset/balanco_dessem_detalhe/BALANCO_DESSEM_DETALHE_2026_04_20.csv
-2026-04-20T17:04 17122 dataset/balanco_dessem_detalhe/BALANCO_DESSEM_DETALHE_2026_04_21.csv
-2026-08-18T18:45 17160 dataset/balanco_dessem_detalhe/BALANCO_DESSEM_DETALHE_2026_03_14.csv
-din_programacaodia;num_patamar;cod_subsistema;val_demanda;val_ger_hidraulica;val_ger_pch;val_ger_termica;val_ger_pct;val_ger_eolica;val_ger_fotovoltaica;val_ger_mmgd;val_cons_elevatoria
-2026-03-14;1;N;8808.780;17286.170;67.000;3108.500;106.000;86.000;0.000;0.000;0.000
-2026-03-14;1;NE;14984.580;5344.520;110.000;190.400;415.000;5299.000;0.000;0.000;0.000
-2026-03-14;1;S;14618.660;2305.350;715.000;1106.600;57.000;382.000;0.000;0.000;0.000
-...
-2026-03-14;48;S;13544.690;2010.600;715.000;1063.000;66.000;282.000;0.000;0.000;0.000
-2026-03-14;48;SE;44350.650;37522.930;2785.000;6894.300;961.000;18.000;0.000;0.000;115.600
-== previsaocargasemanal
-6 arquivos
-2026-12-28T15:05 184032 dataset/previsaocargasemanal/DicionarioDados_PrevisaoCarga_Semanal.pdf
-2026-12-28T15:05 3446 dataset/previsaocargasemanal/DicionarioDados_PrevisaoCarga_Semanal.json
-2026-12-29T22:05 98098 dataset/previsaocargasemanal/PREVISAOCARGASEMANAL.csv
-ano_referencia;mes_referencia;cod_sissubsistema;num_semana1;num_semana2;num_semana3;num_semana4;num_semana5;num_semana6;nom_estudo;val_pmo;val_pmorevisado;val_desviopmo;val_desviosemanal1;val_desviosemanal2;val_desviosemanal3;val_desviosemanal4;val_desviosemanal5;val_desviosemanal6
-2024;Dezembro;N;8289.71428571429;8198.0;8150.0;8023.0;8077.0;0.0;REV1;8143.0;8149.78341013825;0.0008330357531929344;0.0044485987779341;0.0;0.0;0.0;0.0;0.0
-2024;Dezembro;N;8253.0;8198.0;8150.0;8023.0;8077.0;0.0;REV0;8143.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0
-2024;Dezembro;N;8240.380574107143;7897.585255059524;7908.272940178571;7811.0;7803.0;0.0;REV3;8143.0;7934.590026171275;-0.025593758298996;-0.0015290713550051;-0.0366448822811023;0.0024430143463773;0.0;0.0;0.0
-...
-2026;Setembro;SIN;85733.29617113096;81191.9734547619;81931.82514285715;86995.77506005223;87012.13667885118;0.0;REV3;85117.66261;84285.25279629932;-0.0097795191758811;0.0028177879306787;-0.0188357372828419;0.0064332293804432;-0.0071801079951416;-0.0018311806937157;0.0
-2026;Setembro;SIN;85733.29617113096;81191.9734547619;81931.82514285715;86995.77506005223;87012.13667885118;0.0;REV2;85117.66261;84294.36278941594;-0.0096724909418193;0.0263527291472844;-0.0204332451878545;-0.0472046476624629;0.0028793841796996;0.0015209102077713;0.0
-== previsaocargaglobalpmo
-6 arquivos
-2026-12-28T19:45 169253 dataset/previsaocargaglobalpmo/DicionarioDados_PrevisaoCargaGlobalPMO.pdf
-2026-12-28T19:45 1274 dataset/previsaocargaglobalpmo/DicionarioDados_PrevisaoCargaGlobalPMO.json
-2026-12-29T22:05 15996 dataset/previsaocargaglobalpmo/PREVISAOCARGAGLOBALPMO.csv
-ano_referencia;mes_referencia;cod_sissubsistema;val_verificado;val_previsto;val_taxacgverificada;val_taxacgajustada
-2024;ABR;N;7463.46866748892;;5.768099632607937;4.648099632607937
-2024;ABR;NE;13192.564711444456;;8.307456665064784;6.427456665064782
-2024;ABR;S;13921.660114199896;;10.738237023901554;7.228237023901553
-...
-2027;SET;SECO;;49400.059989396526;;
-2027;SET;SIN;;89075.35657317942;;
-== programacao_diaria
-1000 arquivos
-2025-08-24T22:36 33673127 dataset/programacao_diaria/PROGRAMACAO_DIARIA_2025_08_25.csv
-2025-08-25T22:04 33644050 dataset/programacao_diaria/PROGRAMACAO_DIARIA_2025_08_26.csv
-2025-08-26T23:58 33696076 dataset/programacao_diaria/PROGRAMACAO_DIARIA_2025_08_27.csv
-2025-08-27T23:06 33680755 dataset/programacao_diaria/PROGRAMACAO_DIARIA_2025_08_28.csv
-2025-08-28T23:48 33672872 dataset/programacao_diaria/PROGRAMACAO_DIARIA_2025_08_29.csv
-2025-08-30T00:04 33681859 dataset/programacao_diaria/PROGRAMACAO_DIARIA_2025_08_30.csv
-2025-10-08T22:34 2817 dataset/programacao_diaria/DicionarioDados_Valores_Programacao_Diaria.json
-din_programacaodia;num_patamar;cod_exibicaousina;nom_usina;tip_geracao;nom_modalidadeoperacao;id_subsistema;nom_subsistema;id_estado;nom_estado;val_geracaoprogramada;val_disponibilidade;val_ordemmerito;val_inflexibilidade;val_uc;val_razaoeletrica;val_geracaoenergetica;val_gesubgsub;val_exportacao;val_reposicaoexportacao;val_faltacombustivel
-2025-08-30;1;CEUCZ;EOL ICARAIZINHO;EÓLICA;TIPO I;NE;SUBSISTEMA NORDESTE                                         ;CE;CEARA                         ;43.00;0.00;;;;;;;;;
-2025-08-30;2;CEUCZ;EOL ICARAIZINHO;EÓLICA;TIPO I;NE;SUBSISTEMA NORDESTE                                         ;CE;CEARA                         ;42.00;0.00;;;;;;;;;
-2025-08-30;3;CEUCZ;EOL ICARAIZINHO;EÓLICA;TIPO I;NE;SUBSISTEMA NORDESTE                                         ;CE;CEARA                         ;40.00;0.00;;;;;;;;;
-...
-2025-08-30;47;UYBRRSCTA--TGE-9;CI MELO-TGE-9;TÉRMICA;;S ;SUBSISTEMA SUL                                              ;UY;DADOS REF. URUGUAI            ;0.00;0.00;0.00;0.00;0.00;0.00;0.00;0.00;0.00;0.00;0.00
-2025-08-30;48;UYBRRSCTA--TGE-9;CI MELO-TGE-9;TÉRMICA;;S ;SUBSISTEMA SUL                                              ;UY;DADOS REF. URUGUAI            ;0.00;0.00;0.00;0.00;0.00;0.00;0.00;0.00;0.00;0.00;0.00
-== cvu_usitermica_se
-69 arquivos
-2025-10-09T18:55 513894 dataset/cvu_usitermica_se/CVU_USINA_TERMICA_2022.csv
-2025-10-09T18:55 490086 dataset/cvu_usitermica_se/CVU_USINA_TERMICA_2023.csv
-2025-10-09T18:56 456603 dataset/cvu_usitermica_se/CVU_USINA_TERMICA_2024.csv
-2025-10-09T19:27 191480 dataset/cvu_usitermica_se/CVU_USINA_TERMICA_2006.csv
-2025-10-09T19:28 209069 dataset/cvu_usitermica_se/CVU_USINA_TERMICA_2007.csv
-2026-12-11T15:04 473448 dataset/cvu_usitermica_se/CVU_USINA_TERMICA_2025.csv
-2026-12-29T22:01 491278 dataset/cvu_usitermica_se/CVU_USINA_TERMICA_2026.csv
-dat_iniciosemana;dat_fimsemana;ano_referencia;mes_referencia;num_revisao;nom_semanaoperativa;cod_usinaplanejamento;id_subsistema;nom_subsistema;nom_usina;val_cvu
-2025-12-27;2026-01-02;2026;1;0;PMO Janeiro 2026;240;N;Norte;BARCARENA;0.0
-2025-12-27;2026-01-02;2026;1;0;PMO Janeiro 2026;212;N;Norte;MARANHAO3;116.1
-2025-12-27;2026-01-02;2026;1;0;PMO Janeiro 2026;140;N;Norte;UTE MAUA 3;140.29
-...
-2026-12-19;2026-12-25;2026;12;3;PMO Dezembro 2026 - Revisão 3;250;SE;Sudeste/Centro-Oeste;PORSUD II;3205.19
-2026-12-19;2026-12-25;2026;12;3;PMO Dezembro 2026 - Revisão 3;108;SE;Sudeste/Centro-Oeste;XAVANTES;3394.4
-== dados_gt_novomodelo_ct_pmo_pld
-3 arquivos
-== CMO
-SE;SUDESTE;2026-09-25;97.89;89.23;101.86;108.66
-SE;SUDESTE;2026-10-02;42.43;38.72;44.44;46.32
-SE;SUDESTE;2026-10-09;24.92;23.52;25.41;27.02
-SE;SUDESTE;2026-10-16;25.20;22.55;27.01;29.04
-SE;SUDESTE;2026-10-23;15.09;14.34;15.43;16.02
-SE;SUDESTE;2026-10-30;13.95;13.21;14.20;15.05
-SE;SUDESTE;2026-11-06;24.90;17.06;30.55;33.18
-SE;SUDESTE;2026-11-13;22.23;20.94;22.72;23.78
-SE;SUDESTE;2026-11-20;11.64;11.26;11.80;12.38
-SE;SUDESTE;2026-11-27;9.20;8.75;9.37;9.76
-SE;SUDESTE;2026-12-04;8.48;5.45;9.25;13.05
-SE;SUDESTE;2026-12-11;3.37;0.61;4.63;6.15
-SE;SUDESTE;2026-12-18;2.70;0.15;4.22;4.39
-SE;SUDESTE;2026-12-25;0.00;0.00;0.00;0.00
-2026-12-25 {'SE': (5.0, 18.69, 48), 'S': (5.0, 18.68, 48), 'NE': (5.0, 18.68, 48), 'N': (20.7, 66.74, 48)}
-2026-12-26 {'SE': (0.0, 0.19, 48), 'S': (0.0, 0.18, 48), 'NE': (0.0, 0.19, 48), 'N': (28.1, 85.7, 48)}
-2026-12-27 {'SE': (0.0, 0.12, 48), 'S': (0.0, 0.11, 48), 'NE': (0.0, 0.12, 48), 'N': (24.3, 85.63, 48)}
-2026-12-28 {'SE': (0.1, 0.27, 48), 'S': (0.1, 0.26, 48), 'NE': (0.1, 0.26, 48), 'N': (30.6, 88.85, 48)}
-2026-12-29 {'SE': (10.1, 127.21, 48), 'S': (6.2, 53.47, 48), 'NE': (5.2, 26.05, 48), 'N': (38.0, 102.51, 48)}
-2026-12-30 {'SE': (0.4, 1.92, 48), 'S': (0.4, 1.91, 48), 'NE': (0.4, 1.92, 48), 'N': (39.3, 90.58, 48)}
-2026-01 {'SE': (237.9, 1137.2, 1440), 'S': (246.7, 1103.2, 1440), 'NE': (215.6, 404.2, 1440), 'N': (226.7, 400.8, 1440)}
-2026-02 {'SE': (336.2, 4870.9, 1344), 'S': (358.6, 4870.9, 1344), 'NE': (333.1, 4870.9, 1344), 'N': (333.5, 4870.9, 1344)}
-2026-03 {'SE': (308.9, 1366.7, 1488), 'S': (466.9, 1366.7, 1488), 'NE': (243.0, 1366.7, 1488), 'N': (234.6, 1366.7, 1488)}
-2026-04 {'SE': (247.7, 1121.9, 1440), 'S': (308.8, 1121.9, 1440), 'NE': (174.5, 1121.9, 1440), 'N': (169.4, 1121.9, 1440)}
-2026-05 {'SE': (170.5, 365.3, 1440), 'S': (202.2, 365.2, 1440), 'NE': (123.7, 347.5, 1440), 'N': (132.2, 350.0, 1440)}
-2026-06 {'SE': (181.0, 281.9, 1440), 'S': (189.3, 281.9, 1440), 'NE': (169.2, 281.9, 1440), 'N': (179.7, 300.7, 1440)}
-2026-07 {'SE': (111.5, 565.4, 1488), 'S': (103.5, 565.4, 1488), 'NE': (108.6, 565.4, 1488), 'N': (118.2, 565.4, 1488)}
-2026-08 {'SE': (129.1, 7848.9, 1440), 'S': (127.2, 7854.6, 1440), 'NE': (118.1, 6072.5, 1440), 'N': (151.5, 7116.5, 1440)}
-2026-09 {'SE': (87.9, 2902.0, 1392), 'S': (83.1, 2902.0, 1392), 'NE': (79.9, 2902.0, 1392), 'N': (105.7, 2902.0, 1392)}
-2026-10 {'SE': (39.5, 1753.5, 1488), 'S': (37.8, 1753.5, 1488), 'NE': (40.0, 1753.5, 1488), 'N': (74.7, 1753.5, 1488)}
-2026-11 {'SE': (61.9, 2352.7, 1440), 'S': (44.1, 2352.7, 1440), 'NE': (47.2, 2352.7, 1440), 'N': (90.6, 2970.4, 1440)}
-2026-12 {'SE': (32.1, 1515.5, 1392), 'S': (31.8, 1515.6, 1392), 'NE': (31.7, 1515.6, 1392), 'N': (62.0, 1515.6, 1392)}
+ dataset/newave_resultados_pmo/NEWAVE_RESULTADOS_MEDIA_PMO_2025_12.csv  2026-12-09T20:22:43.000Z
+ dataset/newave_resultados_pmo/NEWAVE_RESULTADOS_MEDIA_PMO_2026_01.csv  2026-12-09T20:23:04.000Z
+ dataset/newave_resultados_pmo/NEWAVE_RESULTADOS_MEDIA_PMO_2026_02.csv  2026-12-09T20:25:07.000Z
+('mean', 'REE', 'EARMF', 'Energia Armazenada Absoluta Final [MWmes]') 588
+('mean', 'REE', 'EARMI', 'Energia Armazenada Absoluta Inicial [MWmes]') 588
+('mean', 'REE', 'EARPF', 'Energia Armazenada Percentual Final [%]') 588
+('mean', 'REE', 'EARPI', 'Energia Armazenada Percentual Inicial [%]') 588
+('mean', 'REE', 'EDESR', 'Energia Desviada em Reservatórios [MWmes]') 588
+('mean', 'REE', 'ENAA', 'Energia Natural Afluente Absoluta [MWmes]') 588
+('mean', 'REE', 'ENAAF', "Energia Natural Afluente Absoluta em Fio d'Água [MWmes]") 588
+('mean', 'REE', 'ENAAR', 'Energia Natural Afluente Absoluta em Reservatórios [MWmes]') 588
+('mean', 'REE', 'EVER', 'Energia Vertida [MWmes]') 588
+('mean', 'REE', 'EVERF', "Energia Vertida em Fio d'Água [MWmes]") 588
+('mean', 'REE', 'EVERR', 'Energia Vertida em Reservatórios [MWmes]') 588
+('mean', 'REE', 'GHID', 'Geração Hidráulica [MWmes]') 2352
+('mean', 'REE', 'GHIDF', "Geração Hidráulica em Fio d'Água [MWmes]") 588
+('mean', 'REE', 'GHIDR', 'Geração Hidráulica em Reservatórios [MWmes]') 2352
+('mean', 'REE', 'QAFL', 'Vazão Afluente [m3/s]') 588
+('mean', 'REE', 'QDEF', 'Vazão Defluente [m3/s]') 2352
+('mean', 'REE', 'QDES', 'Vazão Desviada [m3/s]') 2352
+('mean', 'REE', 'QINC', 'Vazão Incremental [m3/s]') 588
+('mean', 'REE', 'QTUR', 'Vazão Turbinada [m3/s]') 2352
+('mean', 'REE', 'QVER', 'Vazão Vertida [m3/s]') 2352
+('mean', 'REE', 'VAFL', 'Volume Afluente [hm3]') 588
+('mean', 'REE', 'VAGUA', 'Valor da Água [R$/MWh]') 588
+('mean', 'REE', 'VARMF', 'Volume Armazenado Absoluto Final [hm3]') 539
+('mean', 'REE', 'VARMI', 'Volume Armazenado Absoluto Inicial [hm3]') 539
+('mean', 'REE', 'VDEF', 'Volume Defluente [hm3]') 2352
+('mean', 'REE', 'VDES', 'Volume Desviado [hm3]') 2352
+('mean', 'REE', 'VEVP', 'Volume Evaporado [hm3]') 588
+('mean', 'REE', 'VINC', 'Volume Incremental [hm3]') 588
+('mean', 'REE', 'VTUR', 'Volume Turbinado [hm3]') 2352
+('mean', 'REE', 'VVER', 'Volume Vertido [hm3]') 2352
+('mean', 'SBM', 'CDEF', 'Custo de Déficit [10^6 R$]') 245
+('mean', 'SBM', 'CFU', 'Custo Futuro [10^6 R$]') 49
+('mean', 'SBM', 'CMO', 'Custo Marginal de Operação [R$/MWh]') 784
+('mean', 'SBM', 'COP', 'Custo de Operação [10^6 R$]') 49
+('mean', 'SBM', 'CTER', 'Custo de Geração Térmica [10^6 R$]') 245
+('mean', 'SBM', 'CTO', 'Custo Total [10^6 R$]') 49
+('mean', 'SBM', 'DEF', 'Déficit [MWmes]') 980
+('mean', 'SBM', 'EARMF', 'Energia Armazenada Absoluta Final [MWmes]') 245
+('mean', 'SBM', 'EARMI', 'Energia Armazenada Absoluta Inicial [MWmes]') 245
+('mean', 'SBM', 'EARPF', 'Energia Armazenada Percentual Final [%]') 245
+('mean', 'SBM', 'EARPI', 'Energia Armazenada Percentual Inicial [%]') 245
+('mean', 'SBM', 'EDESR', 'Energia Desviada em Reservatórios [MWmes]') 245
+('mean', 'SBM', 'ENAA', 'Energia Natural Afluente Absoluta [MWmes]') 245
+('mean', 'SBM', 'ENAAF', "Energia Natural Afluente Absoluta em Fio d'Água [MWmes]") 245
+('mean', 'SBM', 'ENAAR', 'Energia Natural Afluente Absoluta em Reservatórios [MWmes]') 245
+('mean', 'SBM', 'EVER', 'Energia Vertida [MWmes]') 245
+('mean', 'SBM', 'EVERF', "Energia Vertida em Fio d'Água [MWmes]") 245
+('mean', 'SBM', 'EVERR', 'Energia Vertida em Reservatórios [MWmes]') 245
+('mean', 'SBM', 'GHID', 'Geração Hidráulica [MWmes]') 980
+('mean', 'SBM', 'GHIDF', "Geração Hidráulica em Fio d'Água [MWmes]") 245
+('mean', 'SBM', 'GHIDR', 'Geração Hidráulica em Reservatórios [MWmes]') 980
+('mean', 'SBM', 'GTER', 'Geração Térmica [MWmes]') 980
+('mean', 'SBM', 'GUNS', 'Geração de Usinas Não Simuladas [MWmes]') 980
+('mean', 'SBM', 'MERL', 'Mercado de Energia Líquido [MWmes]') 245
+('mean', 'SBM', 'QAFL', 'Vazão Afluente [m3/s]') 245
+('mean', 'SBM', 'QDEF', 'Vazão Defluente [m3/s]') 980
+('mean', 'SBM', 'QDES', 'Vazão Desviada [m3/s]') 980
+('mean', 'SBM', 'QINC', 'Vazão Incremental [m3/s]') 245
+('mean', 'SBM', 'QTUR', 'Vazão Turbinada [m3/s]') 980
+('mean', 'SBM', 'QVER', 'Vazão Vertida [m3/s]') 980
+('mean', 'SBM', 'VAFL', 'Volume Afluente [hm3]') 245
+('mean', 'SBM', 'VARMF', 'Volume Armazenado Absoluto Final [hm3]') 245
+('mean', 'SBM', 'VARMI', 'Volume Armazenado Absoluto Inicial [hm3]') 245
+('mean', 'SBM', 'VDEF', 'Volume Defluente [hm3]') 980
+('mean', 'SBM', 'VDES', 'Volume Desviado [hm3]') 980
+('mean', 'SBM', 'VEVP', 'Volume Evaporado [hm3]') 245
+('mean', 'SBM', 'VINC', 'Volume Incremental [hm3]') 245
+('mean', 'SBM', 'VTUR', 'Volume Turbinado [hm3]') 980
+('mean', 'SBM', 'VVER', 'Volume Vertido [hm3]') 980
+('mean', 'SBP', 'INT', 'Intercâmbio de Energia [MWmes]') 1960
+('mean', 'UHE', 'GHID', 'Geração Hidráulica [MWmes]') 33516
+('mean', 'UHE', 'HJUS', 'Cota de Jusante [m]') 33516
+('mean', 'UHE', 'HLIQ', 'Queda Líquida [m]') 33516
+('mean', 'UHE', 'HMON', 'Cota de Montante [m]') 8379
+('mean', 'UHE', 'QAFL', 'Vazão Afluente [m3/s]') 8379
+('mean', 'UHE', 'QDEF', 'Vazão Defluente [m3/s]') 33516
+('mean', 'UHE', 'QDES', 'Vazão Desviada [m3/s]') 33516
+('mean', 'UHE', 'QINC', 'Vazão Incremental [m3/s]') 8379
+('mean', 'UHE', 'QTUR', 'Vazão Turbinada [m3/s]') 33516
+('mean', 'UHE', 'QVER', 'Vazão Vertida [m3/s]') 33516
+('mean', 'UHE', 'VAFL', 'Volume Afluente [hm3]') 8379
+('mean', 'UHE', 'VAGUA', 'Valor da Água [R$/hm3]') 8379
+('mean', 'UHE', 'VAGUAI', 'Valor da Água Incremental [R$/hm3]') 3528
+('mean', 'UHE', 'VARMF', 'Volume Armazenado Absoluto Final [hm3]') 3528
+('mean', 'UHE', 'VARMI', 'Volume Armazenado Absoluto Inicial [hm3]') 3528
+('mean', 'UHE', 'VARPF', 'Volume Armazenado Percentual Final [%]') 8379
+('mean', 'UHE', 'VARPI', 'Volume Armazenado Percentual Inicial [%]') 8379
+('mean', 'UHE', 'VDEF', 'Volume Defluente [hm3]') 33516
+('mean', 'UHE', 'VDES', 'Volume Desviado [hm3]') 33516
+('mean', 'UHE', 'VEVP', 'Volume Evaporado [hm3]') 8379
+('mean', 'UHE', 'VINC', 'Volume Incremental [hm3]') 8379
+('mean', 'UHE', 'VTUR', 'Volume Turbinado [hm3]') 33516
+('mean', 'UHE', 'VVER', 'Volume Vertido [hm3]') 33516
+('mean', 'UTE', 'GTER', 'Geração Térmica [MWmes]') 32732
+[('REE', 'BMONTE', 'ENAAF'), ('REE', 'BMONTE', 'EVERF'), ('REE', 'BMONTE', 'GHIDF'), ('REE', 'BMONTE', 'VAGUA'), ('REE', 'IGUACU', 'ENAAF'), ('REE', 'IGUACU', 'EVERF'), ('REE', 'IGUACU', 'GHIDF'), ('REE', 'IGUACU', 'VAGUA'), ('REE', 'ITAIPU', 'ENAAF'), ('REE', 'ITAIPU', 'EVERF'), ('REE', 'ITAIPU', 'GHIDF'), ('REE', 'ITAIPU', 'VAGUA'), ('REE', 'MADEIRA', 'ENAAF'), ('REE', 'MADEIRA', 'EVERF'), ('REE', 'MADEIRA', 'GHIDF'), ('REE', 'MADEIRA', 'VAGUA'), ('REE', 'MAN-AP', 'ENAAF'), ('REE', 'MAN-AP', 'EVERF'), ('REE', 'MAN-AP', 'GHIDF'), ('REE', 'MAN-AP', 'VAGUA'), ('REE', 'NORDESTE', 'ENAAF'), ('REE', 'NORDESTE', 'EVERF'), ('REE', 'NORDESTE', 'GHIDF'), ('REE', 'NORDESTE', 'VAGUA'), ('REE', 'NORTE', 'ENAAF'), ('REE', 'NORTE', 'EVERF'), ('REE', 'NORTE', 'GHIDF'), ('REE', 'NORTE', 'VAGUA'), ('REE', 'PARANA', 'ENAAF'), ('REE', 'PARANA', 'EVERF'), ('REE', 'PARANA', 'GHIDF'), ('REE', 'PARANA', 'VAGUA'), ('REE', 'PRNPANEMA', 'ENAAF'), ('REE', 'PRNPANEMA', 'EVERF'), ('REE', 'PRNPANEMA', 'GHIDF'), ('REE', 'PRNPANEMA', 'VAGUA'), ('REE', 'SUDESTE', 'ENAAF'), ('REE', 'SUDESTE', 'EVERF'), ('REE', 'SUDESTE', 'GHIDF'), ('REE', 'SUDESTE', 'VAGUA'), ('REE', 'SUL', 'ENAAF'), ('REE', 'SUL', 'EVERF'), ('REE', 'SUL', 'GHIDF'), ('REE', 'SUL', 'VAGUA'), ('REE', 'TPIRES', 'ENAAF'), ('REE', 'TPIRES', 'EVERF'), ('REE', 'TPIRES', 'GHIDF'), ('REE', 'TPIRES', 'VAGUA'), ('SBM', 'NORDESTE', 'CMO'), ('SBM', 'NORDESTE', 'ENAAF'), ('SBM', 'NORDESTE', 'EVERF'), ('SBM', 'NORDESTE', 'GHIDF'), ('SBM', 'NORTE', 'CMO'), ('SBM', 'NORTE', 'ENAAF'), ('SBM', 'NORTE', 'EVERF'), ('SBM', 'NORTE', 'GHIDF'), ('SBM', 'SIN', 'ENAAF'), ('SBM', 'SIN', 'EVERF'), ('SBM', 'SIN', 'GHIDF'), ('SBM', 'SUDESTE', 'CMO')]
+SUDESTE [('2026-12', 12.4), ('2027-01', 5.0), ('2027-02', 1.0), ('2027-03', 0.5), ('2027-04', 1.2), ('2027-05', 2.1), ('2027-06', 5.9), ('2027-07', 20.3), ('2027-08', 57.9), ('2027-09', 73.2), ('2027-10', 65.7), ('2027-11', 28.2), ('2027-12', 19.3), ('2028-01', 15.4), ('2028-02', 9.8), ('2028-03', 6.3), ('2028-04', 10.4), ('2028-05', 8.6), ('2028-06', 51.9), ('2028-07', 112.0), ('2028-08', 156.5), ('2028-09', 152.9), ('2028-10', 133.2), ('2028-11', 107.9), ('2028-12', 76.8), ('2029-01', 63.5)]
+SUL [('2026-12', 12.4), ('2027-01', 5.0), ('2027-02', 1.0), ('2027-03', 0.6), ('2027-04', 1.3), ('2027-05', 2.2), ('2027-06', 5.9), ('2027-07', 20.3), ('2027-08', 57.9), ('2027-09', 73.2), ('2027-10', 64.6), ('2027-11', 28.2), ('2027-12', 19.3), ('2028-01', 16.1), ('2028-02', 11.4), ('2028-03', 9.2), ('2028-04', 12.9), ('2028-05', 9.3), ('2028-06', 52.0), ('2028-07', 112.1), ('2028-08', 156.5), ('2028-09', 152.9), ('2028-10', 133.2), ('2028-11', 108.1), ('2028-12', 77.6), ('2029-01', 69.1)]
+NORDESTE [('2026-12', 12.4), ('2027-01', 5.0), ('2027-02', 1.0), ('2027-03', 0.5), ('2027-04', 1.2), ('2027-05', 2.1), ('2027-06', 5.9), ('2027-07', 20.3), ('2027-08', 57.9), ('2027-09', 73.2), ('2027-10', 65.7), ('2027-11', 28.2), ('2027-12', 19.3), ('2028-01', 15.4), ('2028-02', 9.5), ('2028-03', 6.1), ('2028-04', 10.4), ('2028-05', 8.5), ('2028-06', 51.9), ('2028-07', 112.0), ('2028-08', 156.3), ('2028-09', 152.8), ('2028-10', 133.2), ('2028-11', 107.9), ('2028-12', 76.5), ('2029-01', 62.3)]
+NORTE [('2026-12', 12.4), ('2027-01', 5.0), ('2027-02', 1.0), ('2027-03', 0.5), ('2027-04', 1.2), ('2027-05', 2.1), ('2027-06', 5.9), ('2027-07', 20.3), ('2027-08', 57.9), ('2027-09', 73.2), ('2027-10', 65.7), ('2027-11', 28.2), ('2027-12', 19.3), ('2028-01', 15.4), ('2028-02', 9.5), ('2028-03', 6.1), ('2028-04', 10.4), ('2028-05', 8.5), ('2028-06', 51.9), ('2028-07', 112.0), ('2028-08', 156.3), ('2028-09', 152.8), ('2028-10', 133.2), ('2028-11', 107.9), ('2028-12', 76.5), ('2029-01', 62.3)]
+04/11 [('00', 57.31), ('18', 398.43), ('19', 404.39), ('20', 394.2), ('21', 220.67)] 109.87
+SE [('01', 242.4), ('02', 332.49), ('03', 322.74), ('04', 258.83), ('05', 184.31), ('06', 189.31), ('07', 132.56), ('08', 138.98), ('09', 113.42), ('10', 80.43), ('11', 100.77), ('12', 77.42)]
+S [('01', 250.54), ('02', 352.92), ('03', 462.1), ('04', 313.38), ('05', 209.46), ('06', 196.06), ('07', 125.44), ('08', 137.13), ('09', 110.02), ('10', 80.4), ('11', 86.32), ('12', 77.21)]
+NE [('01', 221.02), ('02', 330.87), ('03', 257.75), ('04', 188.85), ('05', 142.05), ('06', 179.71), ('07', 129.98), ('08', 131.68), ('09', 105.62), ('10', 81.21), ('11', 87.21), ('12', 77.05)]
+N [('01', 230.8), ('02', 331.12), ('03', 246.94), ('04', 181.75), ('05', 146.83), ('06', 187.8), ('07', 137.28), ('08', 158.86), ('09', 122.66), ('10', 94.96), ('11', 108.8), ('12', 88.24)]
+dias acima do teto estrutural [('S', '2026-03-04', 887), ('S', '2026-03-05', 919)]
+2026-01-01 2026-12-30 359
+faltam ['2026-01-21', '2026-05-30', '2026-08-09', '2026-09-05', '2026-12-06']
+== semanas
+SE;SUDESTE;2026-01-02;163.88;162.82;164.14;166.44
+SE;SUDESTE;2026-01-09;119.10;117.98;119.65;120.16
+SE;SUDESTE;2026-01-16;296.18;293.89;296.38;300.56
+SE;SUDESTE;2026-01-23;323.80;320.33;325.49;327.02
+SE;SUDESTE;2026-01-30;308.90;297.48;314.89;318.49
+Wed Dec 30 01:55:27 UTC 2026
