@@ -1,0 +1,8 @@
+operação de 2026-09-16 | geração 17328 linhas | intercâmbio 96 | elos de 2026-09-16 | áreas de carga 25
+coletores 827 internas 1759
+fotos em 459 s; sem solução: nenhuma
+curvas de barra em 661 s; sem curva: 0
+fluxo.json 1.34 MB
+pv.json 1.61 MB
+tensões de 0.937 a 1.142 pu | maior erro de intercâmbio 120 MW | referência I.SOLTUHE014 2041
+menor folga por hora [(0, 0.155, 'MT'), (4, 0.263, 'PA'), (8, 0.354, 'AM'), (12, 0.3, 'AM'), (16, 0.26, 'AM'), (20, 0.181, 'AM')]
