@@ -3,7 +3,7 @@ name: Atualiza os dados do ONS
 on:
   schedule:
     - cron: "7 20 * * *"    # 17h07 em Brasília: reservatórios do dia
-    - cron: "23 22 * * *"   # 19h23 em Brasília: geração, carga e intercâmbio do dia anterior
+    - cron: "23 22 * * *"   # 19h23 em Brasília: geração, carga e intercâmbio do dia anterior e CMO do dia seguinte
   workflow_dispatch:
   push:
     branches: [main]
@@ -28,6 +28,11 @@ jobs:
       - name: Busca os dados no ONS e refaz os arquivos
         id: dados
         run: python3 atualizador/atualiza.py
+      - name: Busca os preços (DESSEM, DECOMP e NEWAVE)
+        continue-on-error: true
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils >/dev/null || true
+          python3 atualizador/precos.py
       - name: Grava e publica se algo mudou
         env:
           GH_TOKEN: ${{ github.token }}
